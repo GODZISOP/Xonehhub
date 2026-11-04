@@ -80,18 +80,18 @@ export default function HeroSection({ onOpenQuote }: HeroSectionProps) {
         </motion.div>
 
         {/* Main Headline Resting on the Background */}
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-4xl mx-auto px-1 sm:px-0">
           <motion.h1
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="font-display font-extrabold text-4xl sm:text-5xl md:text-6xl lg:text-[4.25rem] tracking-tight leading-[1.14] text-[#0f0f17]"
+            className="font-display font-extrabold text-[1.85rem] xs:text-3xl sm:text-5xl md:text-6xl lg:text-[4.25rem] tracking-tight leading-[1.16] text-[#0f0f17]"
           >
             Enhance your digital growth
             <br className="hidden sm:inline" />{" "}
-            <span className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 align-baseline mt-2">
+            <span className="inline-flex flex-wrap items-center justify-center gap-x-1.5 sm:gap-x-2 gap-y-1.5 align-baseline mt-2">
               {/* Left Pointer Speech Tag: 'Simple' */}
-              <span className="relative inline-flex items-center gap-1 px-3 py-1 rounded-full bg-purple-100/90 backdrop-blur-sm text-purple-700 text-xs sm:text-sm font-semibold tracking-wide border border-purple-200/90 shadow-xs animate-bounce-subtle">
+              <span className="relative inline-flex items-center gap-1 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-purple-100/90 backdrop-blur-sm text-purple-700 text-xs sm:text-sm font-semibold tracking-wide border border-purple-200/90 shadow-xs animate-bounce-subtle">
                 <span>Simple</span>
                 <ArrowUpRight className="w-3 h-3 text-purple-600" />
                 <svg
@@ -103,15 +103,15 @@ export default function HeroSection({ onOpenQuote }: HeroSectionProps) {
                 </svg>
               </span>
 
-              <span className="text-[#0f0f17] font-bold">with</span>
+              <span className="text-[#0f0f17] font-bold text-sm sm:text-base md:text-2xl">with</span>
 
               {/* Purple Pill Capsule Container for X-One Hub */}
-              <span className="inline-flex items-center px-4 sm:px-6 py-1 sm:py-1.5 rounded-2xl bg-gradient-to-r from-purple-600 via-indigo-600 to-purple-700 text-white font-extrabold shadow-[0_8px_25px_rgba(124,58,237,0.35)] mx-1 transform -rotate-1 hover:rotate-0 transition-transform">
+              <span className="inline-flex items-center px-3.5 sm:px-6 py-0.5 sm:py-1.5 rounded-2xl bg-gradient-to-r from-purple-600 via-indigo-600 to-purple-700 text-white font-extrabold text-sm sm:text-xl md:text-2xl shadow-[0_8px_25px_rgba(124,58,237,0.35)] mx-0.5 sm:mx-1 transform -rotate-1 hover:rotate-0 transition-transform">
                 <span>X-One Hub</span>
               </span>
 
               {/* Right Pointer Speech Tag: 'Reliable' */}
-              <span className="relative inline-flex items-center gap-1 px-3 py-1 rounded-full bg-purple-100/90 backdrop-blur-sm text-purple-700 text-xs sm:text-sm font-semibold tracking-wide border border-purple-200/90 shadow-xs animate-bounce-subtle">
+              <span className="relative inline-flex items-center gap-1 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-purple-100/90 backdrop-blur-sm text-purple-700 text-xs sm:text-sm font-semibold tracking-wide border border-purple-200/90 shadow-xs animate-bounce-subtle">
                 <CheckCircle2 className="w-3 h-3 text-purple-600" />
                 <span>Reliable</span>
                 <svg
@@ -131,7 +131,7 @@ export default function HeroSection({ onOpenQuote }: HeroSectionProps) {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.2, ease: "easeOut" }}
-          className="mt-6 text-base sm:text-lg md:text-xl text-slate-600 max-w-2xl font-light leading-relaxed"
+          className="mt-5 sm:mt-6 text-sm xs:text-base sm:text-lg md:text-xl text-slate-600 max-w-2xl font-light leading-relaxed px-2 sm:px-0"
         >
           From Amazon store management &amp; high-ROI advertising to US company formation,
           verified Stripe &amp; global banking setups, and brand design. We handle the hard work so your business scales fast.
@@ -142,10 +142,10 @@ export default function HeroSection({ onOpenQuote }: HeroSectionProps) {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.35, ease: "easeOut" }}
-          className="mt-7 flex flex-wrap items-center justify-center gap-4"
+          className="mt-6 sm:mt-7 flex flex-col xs:flex-row items-center justify-center gap-3 sm:gap-4 w-full max-w-md mx-auto"
         >
           <MagneticButton onClick={onOpenQuote} dataCursor="Talk">
-            <button className="group relative overflow-hidden px-8 py-3.5 rounded-full bg-gradient-to-r from-purple-600 via-indigo-600 to-purple-700 text-white font-display font-bold text-sm sm:text-base tracking-wide shadow-[0_10px_35px_rgba(124,58,237,0.35)] hover:shadow-[0_15px_45px_rgba(124,58,237,0.5)] transition-all duration-300 flex items-center gap-2.5">
+            <button className="w-full xs:w-auto group relative overflow-hidden px-7 sm:px-8 py-3 sm:py-3.5 rounded-full bg-gradient-to-r from-purple-600 via-indigo-600 to-purple-700 text-white font-display font-bold text-sm sm:text-base tracking-wide shadow-[0_10px_35px_rgba(124,58,237,0.35)] hover:shadow-[0_15px_45px_rgba(124,58,237,0.5)] transition-all duration-300 flex items-center justify-center gap-2.5">
               <span className="relative z-10 flex items-center gap-2">
                 <span>Contact Us</span>
                 <ArrowUpRight className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
@@ -156,7 +156,7 @@ export default function HeroSection({ onOpenQuote }: HeroSectionProps) {
 
           <Link
             href="/services"
-            className="px-7 py-3.5 rounded-full border border-purple-200 hover:border-purple-400 bg-white/90 backdrop-blur-md hover:bg-purple-50 text-slate-700 hover:text-purple-800 font-semibold text-sm transition-all duration-300 shadow-sm flex items-center gap-2 group"
+            className="w-full xs:w-auto px-6 sm:px-7 py-3 sm:py-3.5 rounded-full border border-purple-200 hover:border-purple-400 bg-white/90 backdrop-blur-md hover:bg-purple-50 text-slate-700 hover:text-purple-800 font-semibold text-sm transition-all duration-300 shadow-sm flex items-center justify-center gap-2 group"
             data-cursor="Services"
           >
             <span>Explore All Services</span>

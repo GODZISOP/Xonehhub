@@ -257,12 +257,12 @@ function ParallaxCardItem({
         </div>
 
         {/* Card Body */}
-        <div className="p-5 sm:p-6">
-          <div className="flex items-center gap-3 mb-2.5">
-            <div className="w-9 h-9 rounded-xl bg-purple-50 border border-purple-200 flex items-center justify-center text-purple-700 group-hover:bg-purple-600 group-hover:text-white transition-colors duration-300 shrink-0">
+        <div className="p-3.5 xs:p-4 sm:p-6">
+          <div className="flex items-center gap-2.5 sm:gap-3 mb-2.5">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-purple-50 border border-purple-200 flex items-center justify-center text-purple-700 group-hover:bg-purple-600 group-hover:text-white transition-colors duration-300 shrink-0">
               <Icon className="w-4 h-4" />
             </div>
-            <h3 className="font-display font-bold text-lg sm:text-xl text-[#0f0f17] group-hover:text-purple-700 transition-colors leading-tight">
+            <h3 className="font-display font-bold text-base sm:text-xl text-[#0f0f17] group-hover:text-purple-700 transition-colors leading-tight">
               {service.title}
             </h3>
           </div>
@@ -318,21 +318,23 @@ function ParallaxCardItem({
   );
 }
 
-// Single Parallax Column Component with exact Olivier Larose kinematics
+// Single Parallax Column Component with responsive kinematics
 function ParallaxColumn({
   services,
   y,
   topClass,
+  visibilityClass = "flex",
   onSelect,
 }: {
   services: ParallaxServiceItem[];
   y: any;
   topClass: string;
+  visibilityClass?: string;
   onSelect?: (name: string) => void;
 }) {
   return (
     <motion.div
-      className={`relative flex h-full w-full sm:w-1/2 lg:w-1/4 flex-col gap-6 sm:gap-8 ${topClass} will-change-transform transform-gpu`}
+      className={`relative ${visibilityClass} h-full w-[calc(50%-8px)] sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] shrink-0 flex-col gap-4 sm:gap-6 md:gap-8 ${topClass} will-change-transform transform-gpu`}
       style={{ y }}
     >
       {services.map((service) => (
@@ -361,13 +363,14 @@ export function Skiper30({
     offset: ["start end", "end start"],
   });
 
-  const { height } = dimension;
+  const { height, width } = dimension;
+  const isMobile = width > 0 && width < 768;
 
-  // Exact Olivier Larose differential parallax multipliers
-  const y1 = useTransform(scrollYProgress, [0, 1], [0, height * 1.8]);
-  const y2 = useTransform(scrollYProgress, [0, 1], [0, height * 3.1]);
-  const y3 = useTransform(scrollYProgress, [0, 1], [0, height * 1.2]);
-  const y4 = useTransform(scrollYProgress, [0, 1], [0, height * 2.8]);
+  // Responsive differential parallax multipliers (gentler on mobile to avoid content shooting off)
+  const y1 = useTransform(scrollYProgress, [0, 1], [0, height * (isMobile ? 0.6 : 1.8)]);
+  const y2 = useTransform(scrollYProgress, [0, 1], [0, height * (isMobile ? 1.0 : 3.1)]);
+  const y3 = useTransform(scrollYProgress, [0, 1], [0, height * (isMobile ? 0.5 : 1.2)]);
+  const y4 = useTransform(scrollYProgress, [0, 1], [0, height * (isMobile ? 0.9 : 2.8)]);
 
   // Lenis Smooth Scroll Integration
   useEffect(() => {
@@ -425,31 +428,35 @@ export function Skiper30({
       {/* Parallax Container with Olivier Larose kinematics */}
       <div
         ref={containerRef}
-        className="relative box-border flex h-[210vh] md:h-[235vh] gap-4 sm:gap-6 md:gap-8 overflow-hidden p-4 sm:p-6 md:p-8 pt-16 sm:pt-20"
+        className="relative box-border flex h-[150vh] sm:h-[190vh] md:h-[235vh] gap-3 sm:gap-6 md:gap-8 overflow-hidden p-3 sm:p-6 md:p-8 pt-16 sm:pt-20"
       >
-        {/* ── 4 PARALLAX COLUMNS WITH CARD CONTENT ── */}
+        {/* ── 4 PARALLAX COLUMNS WITH CARD CONTENT (Responsive 2 cols on mobile, 4 on desktop) ── */}
         <ParallaxColumn
           services={col1}
           y={y1}
-          topClass="-top-[35%] sm:-top-[42%]"
+          topClass="-top-[20%] sm:-top-[35%] md:-top-[42%]"
+          visibilityClass="flex"
           onSelect={onSelectService}
         />
         <ParallaxColumn
           services={col2}
           y={y2}
-          topClass="-top-[75%] sm:-top-[85%]"
+          topClass="-top-[45%] sm:-top-[70%] md:-top-[85%]"
+          visibilityClass="flex"
           onSelect={onSelectService}
         />
         <ParallaxColumn
           services={col3}
           y={y3}
-          topClass="-top-[30%] sm:-top-[38%]"
+          topClass="-top-[15%] sm:-top-[30%] md:-top-[38%]"
+          visibilityClass="hidden sm:flex"
           onSelect={onSelectService}
         />
         <ParallaxColumn
           services={col4}
           y={y4}
-          topClass="-top-[60%] sm:-top-[70%]"
+          topClass="-top-[35%] sm:-top-[55%] md:-top-[70%]"
+          visibilityClass="hidden lg:flex"
           onSelect={onSelectService}
         />
       </div>

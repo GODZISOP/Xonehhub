@@ -189,7 +189,7 @@ export function HoverMember({
       </div>
 
       {/* ── 2. FULLY VISIBLE, SCALED TYPOGRAPHY (NO CLIPPING, NO CUTOFF) ── */}
-      <div className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-center py-2 min-h-[90px] sm:min-h-[120px] md:min-h-[150px]">
+      <div className="relative w-full max-w-7xl mx-auto px-2 sm:px-6 flex items-center justify-center py-2 min-h-[60px] xs:min-h-[80px] sm:min-h-[110px] md:min-h-[140px] overflow-hidden">
         <AnimatePresence mode="wait">
           <motion.h2
             key={currentTitle}
@@ -197,7 +197,7 @@ export function HoverMember({
             animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
             exit={{ y: -25, opacity: 0, filter: "blur(4px)" }}
             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-            className={`font-display font-black text-4xl sm:text-6xl md:text-7xl lg:text-[6.8vw] xl:text-[7.5vw] leading-[1.08] tracking-tighter uppercase text-center transition-colors duration-300 ${
+            className={`font-display font-black text-2xl xs:text-3xl sm:text-5xl md:text-6xl lg:text-[6.8vw] xl:text-[7.5vw] leading-[1.08] tracking-tighter uppercase text-center transition-colors duration-300 break-words max-w-full px-2 ${
               activeItem
                 ? "text-purple-600 drop-shadow-[0_8px_25px_rgba(124,58,237,0.2)]"
                 : "text-slate-300"

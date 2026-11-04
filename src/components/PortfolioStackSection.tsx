@@ -224,24 +224,24 @@ export default function PortfolioStackSection({ onOpenQuote }: PortfolioStackSec
             As the user scrolls, each card stays sticky at the top,
             so the next card appears to slide directly over the previous one like a deck of cards!
         */}
-        <div className="relative pb-24">
+        <div className="relative pb-16 sm:pb-24">
           {portfolioProjects.map((project, index) => {
-            // Calculating progressive sticky top offset: each card leaves a 28px deck tab visible
-            const stickyTop = `calc(88px + ${index * 28}px)`;
-
             return (
               <div
                 key={project.id}
-                className="sticky mb-20 sm:mb-28 last:mb-0 transition-all duration-300"
-                style={{
-                  top: stickyTop,
-                  zIndex: index + 10,
-                }}
+                className="sticky mb-12 sm:mb-20 md:mb-28 last:mb-0 transition-all duration-300 top-[calc(68px+var(--stack-offset-mobile))] sm:top-[calc(88px+var(--stack-offset-desktop))]"
+                style={
+                  {
+                    "--stack-offset-mobile": `${index * 14}px`,
+                    "--stack-offset-desktop": `${index * 28}px`,
+                    zIndex: index + 10,
+                  } as React.CSSProperties
+                }
               >
                 {/* Main Card Element with Deck Elevation & Overlap Shadows */}
                 <div className="rounded-3xl bg-white border border-purple-200 shadow-[0_-12px_35px_rgba(124,58,237,0.08),0_25px_60px_rgba(124,58,237,0.14)] hover:shadow-[0_-15px_40px_rgba(124,58,237,0.12),0_30px_70px_rgba(124,58,237,0.2)] transition-all duration-500 overflow-hidden group">
                   {/* Top Bar / Chrome Header with Stacking Tab Indicator */}
-                  <div className="px-5 sm:px-8 py-3.5 bg-slate-50/90 border-b border-purple-100 flex items-center justify-between">
+                  <div className="px-4 sm:px-8 py-3 sm:py-3.5 bg-slate-50/90 border-b border-purple-100 flex items-center justify-between">
                     <div className="flex items-center gap-2 sm:gap-3">
                       {/* Chrome Window Dots */}
                       <span className="w-2.5 h-2.5 rounded-full bg-red-400/80 inline-block" />
@@ -266,31 +266,31 @@ export default function PortfolioStackSection({ onOpenQuote }: PortfolioStackSec
                   </div>
 
                   {/* Card Content Grid */}
-                  <div className="p-6 sm:p-8 md:p-10 lg:p-12">
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                  <div className="p-4 sm:p-8 md:p-10 lg:p-12">
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-center">
                       {/* Left: Project Details, Metrics & CTAs */}
                       <div className="lg:col-span-6 flex flex-col justify-between">
                         <div>
                           <div className="flex items-center gap-2 mb-3">
                             <span
-                              className={`font-mono text-xs uppercase tracking-wider px-3 py-1 rounded-full font-semibold border ${project.badgeBg}`}
+                              className={`font-mono text-[11px] sm:text-xs uppercase tracking-wider px-3 py-1 rounded-full font-semibold border ${project.badgeBg}`}
                             >
                               {project.category}
                             </span>
                           </div>
 
-                          <h3 className="font-display font-extrabold text-2xl sm:text-3xl md:text-4xl text-[#0f0f17] group-hover:text-purple-700 transition-colors">
+                          <h3 className="font-display font-extrabold text-xl sm:text-3xl md:text-4xl text-[#0f0f17] group-hover:text-purple-700 transition-colors leading-tight">
                             {project.title}
                           </h3>
 
-                          <p className="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed font-light">
+                          <p className="mt-2.5 sm:mt-3 text-slate-600 text-xs sm:text-base leading-relaxed font-light">
                             {project.description}
                           </p>
                         </div>
 
                         {/* Deliverables Checklist */}
-                        <div className="mt-6 pt-5 border-t border-purple-100">
-                          <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-2.5 font-bold">
+                        <div className="mt-5 sm:mt-6 pt-4 sm:pt-5 border-t border-purple-100">
+                          <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-2 font-bold">
                             Engineered Deliverables
                           </div>
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -304,18 +304,18 @@ export default function PortfolioStackSection({ onOpenQuote }: PortfolioStackSec
                         </div>
 
                         {/* Validated Campaign Performance Results */}
-                        <div className="mt-6 pt-5 border-t border-purple-100">
-                          <div className="flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-purple-800 font-bold mb-3">
+                        <div className="mt-5 sm:mt-6 pt-4 sm:pt-5 border-t border-purple-100">
+                          <div className="flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-purple-800 font-bold mb-2.5 sm:mb-3">
                             <TrendingUp className="w-3.5 h-3.5 text-purple-600" />
                             <span>Validated Impact Metrics</span>
                           </div>
-                          <div className="grid grid-cols-3 gap-2.5">
+                          <div className="grid grid-cols-1 xs:grid-cols-3 gap-2 sm:gap-2.5">
                             {project.results.map((res, i) => (
                               <div
                                 key={i}
                                 className="px-3 py-2 rounded-xl bg-purple-50/70 border border-purple-100 flex flex-col"
                               >
-                                <span className="font-display font-black text-sm sm:text-base text-purple-900">
+                                <span className="font-display font-black text-sm sm:text-base text-purple-900 break-words">
                                   {res.value}
                                 </span>
                                 <span className="text-[10px] text-slate-500 font-mono mt-0.5 leading-tight">
@@ -327,7 +327,7 @@ export default function PortfolioStackSection({ onOpenQuote }: PortfolioStackSec
                         </div>
 
                         {/* Action Buttons */}
-                        <div className="mt-8 flex flex-wrap items-center gap-3">
+                        <div className="mt-6 sm:mt-8 flex flex-col xs:flex-row items-stretch xs:items-center gap-2.5 sm:gap-3">
                           <button
                             onClick={() => setActiveModalProject(project)}
                             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-purple-600 hover:bg-purple-700 text-white font-semibold text-xs sm:text-sm shadow-[0_4px_15px_rgba(124,58,237,0.25)] transition-all group/btn"
