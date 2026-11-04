@@ -339,7 +339,7 @@ export function AnimatedFooter({
     const pointer = { x: 0, y: 0 };
     const drift = { x: 0, y: 0 };
     // Reveal "curtain": hands start pushed off the edges and slide to 0.
-    const curtain = { offset: revealOnScroll ? 125 : 0 };
+    const curtain = { offset: revealOnScroll ? 60 : 0 };
 
     const hoverHand = (hand: Hand, clientX: number, clientY: number) => {
       const rect = hand.canvas.getBoundingClientRect();
@@ -402,18 +402,18 @@ export function AnimatedFooter({
     const chars = gsap.utils.toArray<HTMLElement>(root.querySelectorAll("[data-af-char]"));
 
     const animateIn = () => {
-      gsap.to(curtain, { offset: 0, duration: 1, ease: "power3.out", overwrite: true });
+      gsap.to(curtain, { offset: 0, duration: 0.6, ease: "power2.out", overwrite: true });
       gsap.to(chars, {
         yPercent: 0,
-        duration: 1,
-        ease: "power3.out",
-        stagger: { each: 0.04, from: "center" },
+        duration: 0.6,
+        ease: "power2.out",
+        stagger: { each: 0.025, from: "center" },
         overwrite: true,
       });
     };
 
     const animateOut = () => {
-      gsap.to(curtain, { offset: 125, duration: 0.4, ease: "power2.in", overwrite: true });
+      gsap.to(curtain, { offset: 60, duration: 0.4, ease: "power2.in", overwrite: true });
       gsap.to(chars, {
         yPercent: 125,
         duration: 0.4,
@@ -451,25 +451,23 @@ export function AnimatedFooter({
       // container in the docs). Plays in when the footer crosses into view and
       // reverses when you scroll back up.
       let isRevealed = false;
+      // Trigger 500px BEFORE reaching footer so hands and text are already in place when user arrives
       observer = new IntersectionObserver(
         (entries) => {
           for (const entry of entries) {
             if (entry.isIntersecting && !isRevealed) {
               isRevealed = true;
               animateIn();
-            } else if (!entry.isIntersecting && isRevealed) {
-              isRevealed = false;
-              animateOut();
             }
           }
         },
-        { root: null, threshold: 0.01, rootMargin: "200px 0px 0px 0px" },
+        { root: null, threshold: 0.01, rootMargin: "200px 0px 500px 0px" },
       );
       observer.observe(root);
 
-      // Check if already in viewport on mount (e.g. refreshed or scrolled)
+      // Check if already in or near viewport on mount (e.g. refreshed or scrolled)
       const rect = root.getBoundingClientRect();
-      if (rect.top < window.innerHeight + 200 && rect.bottom > 0) {
+      if (rect.top < window.innerHeight + 500 && rect.bottom > -200) {
         isRevealed = true;
         animateIn();
       }
