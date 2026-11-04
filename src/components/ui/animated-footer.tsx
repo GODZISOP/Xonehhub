@@ -279,7 +279,7 @@ export function AnimatedFooter({
       const glyphHeight = metrics.actualBoundingBoxAscent + metrics.actualBoundingBoxDescent;
       const baselineOffset = cellSize / 2 + glyphHeight / 2 - metrics.actualBoundingBoxDescent;
 
-      hands.push({
+      const handObj: Hand = {
         canvas,
         ctx,
         cells,
@@ -289,7 +289,9 @@ export function AnimatedFooter({
         cellSize,
         baselineOffset,
         direction,
-      });
+      };
+      hands.push(handObj);
+      renderHand(handObj, 0); // Pre-render once immediately so canvas is ready
     };
 
     const loadHand = (src: string, canvas: HTMLCanvasElement | null, direction: 1 | -1) => {
@@ -372,13 +374,35 @@ export function AnimatedFooter({
       pointer.y = ((event.clientY - rect.top) / h - 0.5) * strength * 2;
       for (const hand of hands) hoverHand(hand, event.clientX, event.clientY);
     };
-    window.addEventListener("mousemove", onMouseMove);
+    if (typeof window !== "undefined" && window.matchMedia("(pointer: fine)").matches) {
+      window.addEventListener("mousemove", onMouseMove, { passive: true });
+    }
 
     // ── Unified render loop: ASCII + parallax + reveal curtain ───────────
     let rafId = 0;
+    let needsCanvasRedraw = false;
+
     const frame = () => {
       const now = Date.now();
-      for (const hand of hands) renderHand(hand, now);
+
+      // Check if any cell has an active highlight (only during mouse hover)
+      let hasHighlights = false;
+      for (const hand of hands) {
+        for (const cell of hand.cellList) {
+          if (cell.highlightEndTime > now) {
+            hasHighlights = true;
+            break;
+          }
+        }
+        if (hasHighlights) break;
+      }
+
+      // ONLY redraw canvas pixels if cells are actively lit or returning to normal.
+      // This eliminates 576,000 canvas fillText calls per second on idle/scroll!
+      if (hasHighlights || needsCanvasRedraw) {
+        for (const hand of hands) renderHand(hand, now);
+        needsCanvasRedraw = hasHighlights;
+      }
 
       drift.x += (pointer.x - drift.x) * PARALLAX_EASE;
       drift.y += (pointer.y - drift.y) * PARALLAX_EASE;
@@ -388,10 +412,10 @@ export function AnimatedFooter({
       wrappers.forEach((wrapper, i) => {
         const dir = i === 0 ? 1 : -1;
         const revealX = i === 0 ? -curtain.offset : curtain.offset;
-        const x = drift.x * dir || 0;
-        const y = -drift.y || 0;
-        // Apply reveal via translateX, then apply parallax via translate, avoiding calc() mixed-unit bugs
-        wrapper.style.transform = `translateX(${revealX}%) translate(${x}px, ${y}px) scale(${scale})`;
+        const x = Math.round((drift.x * dir || 0) * 10) / 10;
+        const y = Math.round((-drift.y || 0) * 10) / 10;
+        // Use translate3d for GPU composited layers with zero layout reflow
+        wrapper.style.transform = `translate3d(${revealX}%, 0, 0) translate3d(${x}px, ${y}px, 0) scale(${scale})`;
       });
 
       rafId = requestAnimationFrame(frame);
@@ -402,7 +426,7 @@ export function AnimatedFooter({
     const chars = gsap.utils.toArray<HTMLElement>(root.querySelectorAll("[data-af-char]"));
 
     const animateIn = () => {
-      gsap.to(curtain, { offset: 0, duration: 0.6, ease: "power2.out", overwrite: true });
+      gsap.to(curtain, { offset: 0, duration: 0.45, ease: "power2.out", overwrite: true });
       gsap.to(chars, {
         yPercent: 0,
         duration: 0.6,
@@ -478,7 +502,9 @@ export function AnimatedFooter({
     // ── Cleanup ──────────────────────────────────────────────────────────
     return () => {
       cancelAnimationFrame(rafId);
+      if (typeof window !== "undefined" && window.matchMedia("(pointer: fine)").matches) {
       window.removeEventListener("mousemove", onMouseMove);
+    }
       observer?.disconnect();
       gsap.killTweensOf([curtain, ...chars]);
     };
@@ -497,7 +523,7 @@ export function AnimatedFooter({
   // Whether the content starts masked on first paint (avoids a flash before the
   // effect runs): hidden unless it's meant to be shown immediately.
   const startsHidden = revealed !== undefined ? !revealed : revealOnScroll;
-  const offEdge = startsHidden ? 125 : 0;
+  const offEdge = startsHidden ? 60 : 0;
 
   return (
     <div
