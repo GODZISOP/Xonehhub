@@ -349,22 +349,22 @@ export default function SolutionsSection({ onSelectService }: SolutionsSectionPr
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.6, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-          className="p-8 sm:p-10 rounded-3xl bg-gradient-to-r from-purple-700 via-indigo-700 to-purple-800 text-white flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl"
+          className="p-5 xs:p-6 sm:p-10 rounded-3xl bg-gradient-to-r from-purple-700 via-indigo-700 to-purple-800 text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 shadow-xl"
         >
           <div className="space-y-2">
             <span className="text-xs font-mono uppercase tracking-widest text-purple-200 font-bold flex items-center gap-2">
               Complete Catalog — 15 Services Total
             </span>
-            <h3 className="font-display font-black text-2xl sm:text-3xl text-white">
+            <h3 className="font-display font-black text-xl sm:text-3xl text-white">
               Looking for More Services?
             </h3>
-            <p className="text-sm text-purple-100 font-light max-w-xl leading-relaxed">
+            <p className="text-xs sm:text-sm text-purple-100 font-light max-w-xl leading-relaxed">
               Explore all services across Amazon Growth, US LLC Formation (Wyoming, Florida, Texas), Brand Registry, Trademark, and Global Payment Gateways. Click below to inspect our full catalog.
             </p>
           </div>
           <Link
             href="/services"
-            className="px-8 py-4 rounded-full bg-white text-purple-800 font-display font-bold text-sm hover:bg-purple-50 transition-all shrink-0 shadow-lg flex items-center gap-2 group"
+            className="w-full sm:w-auto justify-center px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-white text-purple-800 font-display font-bold text-xs sm:text-sm hover:bg-purple-50 transition-all shrink-0 shadow-lg flex items-center gap-2 group"
           >
             <span>See All 15 Services</span>
             <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />

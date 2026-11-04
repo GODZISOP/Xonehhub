@@ -154,7 +154,7 @@ export function Preloader_004({
             </div>
 
             {/* Main Brand Title */}
-            <h1 className="font-display font-black text-4xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight text-white mb-4">
+            <h1 className="font-display font-black text-3xl xs:text-4xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight text-white mb-4">
               X-ONE <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-violet-300 to-indigo-400">HUB</span>
             </h1>
 

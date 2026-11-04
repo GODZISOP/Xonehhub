@@ -53,7 +53,7 @@ const services = [
   "Digital Marketing",
   "Amazon Store Management",
   "Graphic Design & Branding",
-  "Web Development",
+  "US LLC & Global Banking",
   "Complete Brand Architecture",
   "Other / Custom",
 ];
@@ -90,17 +90,17 @@ export default function ContactPage() {
       {/* Header */}
       <section className="relative pt-36 pb-16 bg-white overflow-hidden border-b border-purple-100">
         <div className="ambient-glow w-[500px] h-[500px] -top-20 left-1/2 -translate-x-1/2 bg-purple-200/50" />
-        <div className="relative max-w-7xl mx-auto px-6 md:px-10 z-10 text-center">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 md:px-10 z-10 text-center">
           <div className="flex items-center justify-center gap-2 text-xs font-mono text-slate-500 mb-6">
             <Link href="/" className="hover:text-purple-700 transition-colors">Home</Link>
             <span>/</span>
             <span className="text-purple-700 font-semibold">Contact Us</span>
           </div>
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-50 border border-purple-200 text-purple-700 font-mono text-xs font-bold uppercase tracking-widest mb-5">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-50 border border-purple-200 text-purple-700 font-mono text-xs font-bold uppercase tracking-widest mb-5">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
             Direct Studio Access
           </div>
-          <h1 className="font-display font-black text-4xl sm:text-6xl text-[#0f0f17] tracking-tight">
+          <h1 className="font-display font-black text-3xl xs:text-4xl sm:text-6xl text-[#0f0f17] tracking-tight">
             Let&apos;s Build Something <span className="gradient-text-purple">Iconic</span>
           </h1>
           <p className="mt-5 text-slate-600 text-base sm:text-lg max-w-xl mx-auto font-light">

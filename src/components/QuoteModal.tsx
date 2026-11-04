@@ -35,7 +35,7 @@ export default function QuoteModal({
     "Digital Marketing",
     "Amazon Store Management",
     "Graphic Design",
-    "Web Development",
+    "US LLC & Global Banking",
     "Full Brand Overhaul",
   ];
 
@@ -83,7 +83,7 @@ export default function QuoteModal({
       />
 
       {/* Modal Dialog */}
-      <div className="relative w-full max-w-2xl bg-[#0b0b14] border border-purple-500/30 rounded-3xl p-6 sm:p-10 shadow-[0_25px_80px_rgba(0,0,0,0.95)] z-10 my-8 max-h-[92vh] overflow-y-auto">
+      <div className="relative w-full max-w-2xl bg-[#0b0b14] border border-purple-500/30 rounded-3xl p-4 xs:p-6 sm:p-10 shadow-[0_25px_80px_rgba(0,0,0,0.95)] z-10 my-8 max-h-[92vh] overflow-y-auto">
         <button
           onClick={resetForm}
           className="absolute top-6 right-6 p-2 rounded-full bg-white/5 border border-white/10 text-zinc-400 hover:text-white hover:bg-white/10 transition-colors"

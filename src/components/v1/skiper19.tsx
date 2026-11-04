@@ -59,11 +59,10 @@ export const LinePath: React.FC<LinePathProps> = ({
 
   return (
     <svg
-      width="1278"
-      height="2680"
       viewBox="0 0 1278 2680"
       fill="none"
-      overflow="visible"
+      overflow="hidden"
+      preserveAspectRatio="xMidYMid meet"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
     >

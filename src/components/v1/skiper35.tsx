@@ -161,7 +161,7 @@ export const Skiper35: React.FC<Skiper35Props> = ({
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -10 }}
                     transition={{ duration: 0.35, ease: "easeOut" }}
-                    className="relative z-10 w-full h-full p-6 sm:p-8 md:p-10 flex flex-col justify-between text-white"
+                    className="relative z-10 w-full h-full p-4 xs:p-5 sm:p-8 md:p-10 flex flex-col justify-between text-white"
                   >
                     {/* Top Row: Badges & Rating */}
                     <div className="flex flex-wrap items-center justify-between gap-3">

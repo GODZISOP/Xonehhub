@@ -103,19 +103,19 @@ export default function FaqSection() {
               >
                 <button
                   onClick={() => toggleFaq(idx)}
-                  className="w-full p-6 text-left flex items-center justify-between gap-4 select-none"
+                  className="w-full p-4 sm:p-6 text-left flex items-center justify-between gap-3 sm:gap-4 select-none"
                   aria-expanded={isOpen}
                 >
-                  <div className="flex items-center gap-3.5">
+                  <div className="flex items-center gap-2.5 sm:gap-3.5">
                     <span className="font-mono text-xs font-bold text-purple-600 bg-purple-50 w-7 h-7 rounded-lg flex items-center justify-center shrink-0 border border-purple-100">
                       0{idx + 1}
                     </span>
-                    <span className="font-display font-bold text-base sm:text-lg text-[#0f0f17]">
+                    <span className="font-display font-bold text-sm sm:text-lg text-[#0f0f17]">
                       {faq.question}
                     </span>
                   </div>
                   <div
-                    className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-transform duration-300 ${
+                    className={`w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center shrink-0 transition-transform duration-300 ${
                       isOpen ? "bg-purple-600 text-white rotate-180" : "bg-purple-50 text-purple-700"
                     }`}
                   >
@@ -131,7 +131,7 @@ export default function FaqSection() {
                       exit={{ height: 0, opacity: 0 }}
                       transition={{ duration: 0.3, ease: "easeInOut" }}
                     >
-                      <div className="px-6 pb-6 pt-1 text-slate-600 text-sm sm:text-base font-light leading-relaxed border-t border-purple-100/60 mt-1">
+                      <div className="px-4 sm:px-6 pb-5 sm:pb-6 pt-1 text-slate-600 text-xs sm:text-base font-light leading-relaxed border-t border-purple-100/60 mt-1">
                         {faq.answer}
                       </div>
                     </motion.div>

@@ -92,7 +92,7 @@ export default function WhySection() {
           className="w-full text-center pt-8 pb-10 select-none overflow-hidden"
           style={{ perspective: "700px" }}
         >
-          <div className="font-display font-black text-4xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight uppercase inline-flex flex-wrap justify-center items-center gap-x-1 sm:gap-x-2">
+          <div className="font-display font-black text-2xl xs:text-3xl sm:text-5xl md:text-7xl lg:text-8xl tracking-tight uppercase inline-flex flex-wrap justify-center items-center gap-x-0.5 sm:gap-x-2">
             {titleChars.map((char, index) => (
               <CharacterV1
                 key={index}
@@ -183,7 +183,7 @@ export default function WhySection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.7, ease: "easeOut" }}
-              className="p-8 sm:p-10 rounded-3xl border border-purple-100 bg-[#faf8ff] shadow-[0_15px_40px_rgba(124,58,237,0.05)] relative overflow-hidden"
+              className="p-5 xs:p-6 sm:p-10 rounded-3xl border border-purple-100 bg-[#faf8ff] shadow-[0_15px_40px_rgba(124,58,237,0.05)] relative overflow-hidden"
             >
               <div className="absolute top-0 right-0 p-8 text-8xl font-display font-black text-purple-600/5 select-none pointer-events-none">
                 X
@@ -222,7 +222,7 @@ export default function WhySection() {
                     viewport={{ once: true, amount: 0.15 }}
                     transition={{ duration: 0.5, delay: idx * 0.1, ease: "easeOut" }}
                     whileHover={{ y: -6, transition: { duration: 0.2 } }}
-                    className="p-6 rounded-2xl border border-purple-100 bg-white hover:border-purple-300 hover:shadow-[0_15px_35px_rgba(124,58,237,0.08)] transition-all duration-300 group"
+                    className="p-4 sm:p-6 rounded-2xl border border-purple-100 bg-white hover:border-purple-300 hover:shadow-[0_15px_35px_rgba(124,58,237,0.08)] transition-all duration-300 group"
                   >
                     <div className="w-11 h-11 rounded-xl bg-purple-50 border border-purple-200 flex items-center justify-center text-purple-700 group-hover:scale-110 group-hover:bg-purple-600 group-hover:text-white transition-all duration-300">
                       <Icon className="w-5 h-5" />
@@ -256,7 +256,7 @@ export default function WhySection() {
             className="absolute inset-0 bg-black/50 backdrop-blur-sm"
             onClick={() => setVisionsModalOpen(false)}
           />
-          <div className="relative w-full max-w-2xl rounded-3xl bg-white border border-purple-200 shadow-2xl p-6 sm:p-10 z-10 animate-fade-in max-h-[90vh] overflow-y-auto">
+          <div className="relative w-full max-w-2xl rounded-3xl bg-white border border-purple-200 shadow-2xl p-4 sm:p-10 z-10 animate-fade-in max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between pb-6 border-b border-purple-100">
               <div className="flex items-center gap-2">
                 <h3 className="font-display font-black text-2xl text-[#0f0f17]">

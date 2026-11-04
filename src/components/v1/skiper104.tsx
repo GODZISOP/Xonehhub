@@ -166,7 +166,7 @@ export const ScrollRevealCard: React.FC<ScrollRevealCardProps> = ({
           stiffness: 320,
           damping: 24,
         }}
-        className={`relative p-8 rounded-3xl border bg-white transition-all duration-300 flex flex-col justify-between overflow-hidden cursor-pointer ${
+        className={`relative p-5 xs:p-6 sm:p-8 rounded-3xl border bg-white transition-all duration-300 flex flex-col justify-between overflow-hidden cursor-pointer ${
           isHovered
             ? "border-purple-400 shadow-[0_25px_60px_rgba(124,58,237,0.22)] ring-2 ring-purple-400/30"
             : isReached

@@ -20,7 +20,7 @@ const stats: StatItem[] = [
     suffix: "+",
     label: "Projects Completed",
     description: [
-      "Successfully launched across e-commerce, Amazon FBA, branding, and web development.",
+      "Successfully launched across e-commerce, Amazon FBA, branding, and US LLC & banking.",
       "Every project delivered on time with high standards and clean execution.",
       "From new startups to established brands expanding globally.",
     ],
@@ -132,7 +132,7 @@ export default function StatisticsSection() {
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.6, delay: idx * 0.15, ease: "easeOut" }}
                 whileHover={{ y: -8, transition: { duration: 0.25 } }}
-                className="group relative p-8 sm:p-10 rounded-3xl border border-purple-100 bg-[#faf8ff] hover:bg-white hover:border-purple-300 hover:shadow-[0_20px_50px_rgba(124,58,237,0.12)] transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-sm"
+                className="group relative p-5 xs:p-6 sm:p-8 md:p-10 rounded-3xl border border-purple-100 bg-[#faf8ff] hover:bg-white hover:border-purple-300 hover:shadow-[0_20px_50px_rgba(124,58,237,0.12)] transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-sm"
                 data-cursor="Metrics"
               >
                 {/* Horizontal glowing indicator line */}
@@ -149,7 +149,7 @@ export default function StatisticsSection() {
                   </div>
 
                   {/* Oversized Number with Count-Up */}
-                  <div className="font-display font-black text-6xl sm:text-7xl xl:text-8xl text-[#0f0f17] tracking-tight leading-none group-hover:scale-105 transition-transform duration-500 origin-left">
+                  <div className="font-display font-black text-5xl xs:text-6xl sm:text-7xl xl:text-8xl text-[#0f0f17] tracking-tight leading-none group-hover:scale-105 transition-transform duration-500 origin-left">
                     <span className="gradient-text-purple">{counts[idx]}</span>
                     <span className="text-purple-600">{stat.suffix}</span>
                   </div>

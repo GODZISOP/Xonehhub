@@ -205,27 +205,27 @@ export default function CtaSection({ onOpenQuote }: CtaSectionProps) {
             className="lg:col-span-8"
           >
             <div className="bg-white rounded-3xl border border-purple-100 shadow-[0_15px_40px_rgba(124,58,237,0.06)] overflow-hidden">
-              <div className="px-8 pt-8 pb-6 border-b border-purple-100">
+              <div className="px-5 sm:px-8 pt-6 sm:pt-8 pb-5 sm:pb-6 border-b border-purple-100">
                 <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-purple-700 mb-2">
                   Free Project Inquiry
                 </div>
-                <h3 className="font-display font-black text-2xl text-[#0f0f17]">
+                <h3 className="font-display font-black text-xl sm:text-2xl text-[#0f0f17]">
                   Send Us Your Requirements
                 </h3>
-                <p className="mt-1 text-sm text-slate-600 font-light">
+                <p className="mt-1 text-xs sm:text-sm text-slate-600 font-light">
                   Tell us what you need and we will prepare a clear roadmap and quote for your project.
                 </p>
               </div>
 
               {submitted ? (
-                <div className="p-12 text-center">
+                <div className="p-8 sm:p-12 text-center">
                   <div className="w-16 h-16 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center mx-auto mb-5">
                     <CheckCircle2 className="w-8 h-8 text-emerald-600" />
                   </div>
-                  <h4 className="font-display font-black text-2xl text-[#0f0f17]">
+                  <h4 className="font-display font-black text-xl sm:text-2xl text-[#0f0f17]">
                     Message Sent Successfully!
                   </h4>
-                  <p className="mt-2 text-sm text-slate-600 font-light max-w-sm mx-auto">
+                  <p className="mt-2 text-xs sm:text-sm text-slate-600 font-light max-w-sm mx-auto">
                     Thank you for reaching out. We will review your requirements and respond within 4 business hours.
                   </p>
                   <button
@@ -239,7 +239,7 @@ export default function CtaSection({ onOpenQuote }: CtaSectionProps) {
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="p-8 space-y-5">
+                <form onSubmit={handleSubmit} className="p-5 sm:p-8 space-y-4 sm:space-y-5">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
                       <label className="block text-xs font-mono font-bold uppercase tracking-wider text-slate-600 mb-2">

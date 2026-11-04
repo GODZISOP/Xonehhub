@@ -108,7 +108,7 @@ export default function AboutPage() {
         <div className="ambient-glow w-[600px] h-[600px] -top-20 -left-32 bg-purple-200/50" />
         <div className="ambient-glow w-[500px] h-[500px] top-1/2 -right-20 bg-violet-200/40" />
 
-        <div className="relative max-w-7xl mx-auto px-6 md:px-10 z-10">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 md:px-10 z-10">
           {/* Breadcrumb */}
           <div className="flex items-center gap-2 text-xs font-mono text-slate-500 mb-6">
             <Link href="/" className="hover:text-purple-700 transition-colors">
@@ -118,17 +118,17 @@ export default function AboutPage() {
             <span className="text-purple-700 font-semibold">About Us</span>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-50 border border-purple-200 text-purple-700 font-mono text-xs font-bold uppercase tracking-widest mb-5 shadow-sm">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-50 border border-purple-200 text-purple-700 font-mono text-xs font-bold uppercase tracking-widest mb-5 shadow-sm">
                 <MapPin className="w-3.5 h-3.5 text-purple-600" />
                 Operating From Pakistan · Serving Clients Worldwide
               </div>
-              <h1 className="font-display font-black text-4xl sm:text-6xl text-[#0f0f17] tracking-tight leading-tight">
+              <h1 className="font-display font-black text-3xl xs:text-4xl sm:text-6xl text-[#0f0f17] tracking-tight leading-tight">
                 Helping You Launch &amp; Scale <br />
                 <span className="gradient-text-purple">Your Global Business.</span>
               </h1>
-              <p className="mt-6 text-slate-600 text-lg font-light leading-relaxed max-w-xl">
+              <p className="mt-6 text-slate-600 text-base sm:text-lg font-light leading-relaxed max-w-xl">
                 Based in Pakistan, X-One Hub helps entrepreneurs, online sellers, and founders take their business international. We handle your official US LLC formation, verified US bank and Stripe accounts, and full Amazon store management — without confusion or wasted time.
               </p>
 

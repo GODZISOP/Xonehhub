@@ -68,7 +68,7 @@ export default function AllServicesPage() {
       {/* ── Hero Header ── */}
       <section className="relative pt-36 pb-20 bg-white overflow-hidden border-b border-slate-200">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-30%,rgba(124,58,237,0.08),transparent)]" />
-        <div className="relative max-w-7xl mx-auto px-6 md:px-10 z-10 text-center">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 md:px-10 z-10 text-center">
           {/* Breadcrumb */}
           <div className="flex items-center justify-center gap-2 text-xs font-mono text-slate-400 mb-6">
             <Link href="/" className="hover:text-purple-700 transition-colors">Home</Link>
@@ -76,20 +76,20 @@ export default function AllServicesPage() {
             <span className="text-purple-700 font-semibold">All Services</span>
           </div>
 
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-50 border border-purple-200 text-purple-700 font-mono text-xs font-bold uppercase tracking-widest mb-5">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-50 border border-purple-200 text-purple-700 font-mono text-xs font-bold uppercase tracking-widest mb-5">
             {servicesData.length} Services Available
           </div>
 
-          <h1 className="font-display font-black text-5xl sm:text-6xl md:text-7xl text-[#0f0f17] tracking-tight">
+          <h1 className="font-display font-black text-3xl xs:text-4xl sm:text-6xl md:text-7xl text-[#0f0f17] tracking-tight">
             Everything We <span className="gradient-text-purple">Do For You</span>
           </h1>
 
-          <p className="mt-5 text-slate-600 text-lg max-w-2xl mx-auto font-light leading-relaxed">
+          <p className="mt-5 text-slate-600 text-base sm:text-lg max-w-2xl mx-auto font-light leading-relaxed">
             From Amazon store setup and brand approvals to US LLC formation and tier-1 US business bank accounts. Click any service to see exactly what&apos;s included.
           </p>
 
           {/* Stats Strip */}
-          <div className="mt-10 inline-grid grid-cols-3 gap-8 sm:gap-14 bg-white border border-purple-100 rounded-2xl px-10 py-5 shadow-sm">
+          <div className="mt-8 sm:mt-10 inline-grid grid-cols-3 gap-3 sm:gap-14 bg-white border border-purple-100 rounded-2xl px-4 sm:px-10 py-4 sm:py-5 shadow-sm">
             <div>
               <div className="font-display font-black text-2xl text-purple-700">120+</div>
               <div className="text-xs text-slate-500 font-mono mt-0.5">Projects Done</div>

@@ -516,14 +516,14 @@ export function AnimatedFooter({
       <div className="pointer-events-none absolute inset-0 flex items-center justify-between">
         <div
           ref={leftWrapRef}
-          className="relative w-2/5 min-w-[200px] will-change-transform"
+          className="relative w-2/5 min-w-[110px] sm:min-w-[160px] md:min-w-[200px] will-change-transform"
           style={{ transform: `translateX(-${offEdge}%)` }}
         >
           <canvas ref={leftCanvasRef} className="block h-auto w-full" />
         </div>
         <div
           ref={rightWrapRef}
-          className="relative w-2/5 min-w-[200px] will-change-transform"
+          className="relative w-2/5 min-w-[110px] sm:min-w-[160px] md:min-w-[200px] will-change-transform"
           style={{ transform: `translateX(${offEdge}%)` }}
         >
           <canvas ref={rightCanvasRef} className="block h-auto w-full" />
@@ -531,7 +531,7 @@ export function AnimatedFooter({
       </div>
 
       {/* Display headings */}
-      <div className="absolute inset-x-0 bottom-0 flex items-end justify-center gap-4 p-8">
+      <div className="absolute inset-x-0 bottom-0 flex items-end justify-center gap-2 sm:gap-4 p-4 sm:p-6 md:p-8">
         {headingLines.map((word, wi) => (
           <h2
             key={`${word}-${wi}`}

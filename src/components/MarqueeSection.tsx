@@ -10,7 +10,7 @@ export default function MarqueeSection() {
     "Amazon Store Management ➺ ",
     "Brand Identity ➺ ",
     phrase,
-    "Web Development ➺ ",
+    "US LLC Formation ➺ ",
     "Creative Direction ➺ ",
   ];
 
@@ -36,7 +36,7 @@ export default function MarqueeSection() {
           {[...rowOneItems, ...rowOneItems].map((text, i) => (
             <span
               key={`row1-${i}`}
-              className="inline-flex items-center mx-4 md:mx-8 font-display font-black text-3xl sm:text-5xl md:text-6xl uppercase tracking-tighter text-[#0f0f17] hover:text-purple-700 transition-colors duration-300"
+              className="inline-flex items-center mx-3 sm:mx-6 md:mx-8 font-display font-black text-2xl xs:text-3xl sm:text-5xl md:text-6xl uppercase tracking-tighter text-[#0f0f17] hover:text-purple-700 transition-colors duration-300"
             >
               {text.includes("➺") ? (
                 <>
@@ -57,7 +57,7 @@ export default function MarqueeSection() {
           {[...rowTwoItems, ...rowTwoItems].map((text, i) => (
             <span
               key={`row2-${i}`}
-              className="inline-flex items-center mx-4 md:mx-8 font-display font-black text-3xl sm:text-5xl md:text-6xl uppercase tracking-tighter text-transparent hover:text-purple-600 transition-colors duration-300"
+              className="inline-flex items-center mx-3 sm:mx-6 md:mx-8 font-display font-black text-2xl xs:text-3xl sm:text-5xl md:text-6xl uppercase tracking-tighter text-transparent hover:text-purple-600 transition-colors duration-300"
               style={{
                 WebkitTextStroke: "1px rgba(124, 58, 237, 0.45)",
               }}

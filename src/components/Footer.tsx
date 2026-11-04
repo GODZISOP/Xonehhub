@@ -21,7 +21,7 @@ export default function Footer({ onOpenQuote }: FooterProps) {
 
       <div className="relative max-w-7xl mx-auto px-6 md:px-10 z-10">
         {/* ── VengeanceUI Animated ASCII Hands & Reveal Heading (Above content, seamless without box) ── */}
-        <div className="relative w-full h-[320px] sm:h-[400px] md:h-[480px] overflow-hidden mb-12">
+        <div className="relative w-full h-[220px] xs:h-[280px] sm:h-[380px] md:h-[480px] overflow-hidden mb-12">
           <AnimatedFooter
             headingLines={["XONEHUB"]}
             leftImage="/animated-footer/hand-left.jpg"

@@ -30,7 +30,7 @@ const milestones: MilestoneItem[] = [
     title: "Safe Account Setup & Approval",
     tagline: "We check all your documents first so your Amazon account opens safely with zero rejection.",
     icon: ShieldCheck,
-    positionClass: "top-[12%] left-4 sm:left-10 lg:left-16",
+    positionClass: "top-[10%] left-3 right-3 sm:right-auto sm:left-6 lg:left-16",
     accentBg: "bg-purple-500/10 border-purple-500/20 text-purple-900",
     badgeText: "100% Safe Setup",
   },
@@ -39,7 +39,7 @@ const milestones: MilestoneItem[] = [
     title: "Brand Approvals & Invoices",
     tagline: "Get official permission to sell big brands with real invoices and direct approval letters.",
     icon: Award,
-    positionClass: "top-[32%] right-4 sm:right-10 lg:right-20",
+    positionClass: "top-[30%] left-3 right-3 sm:left-auto sm:right-6 lg:right-20",
     accentBg: "bg-indigo-500/10 border-indigo-500/20 text-indigo-950",
     badgeText: "Official Approvals",
   },
@@ -48,7 +48,7 @@ const milestones: MilestoneItem[] = [
     title: "High-Quality Photos & Graphics",
     tagline: "Clear product images, 3D box renders, and clean designs that turn visitors into buyers.",
     icon: Camera,
-    positionClass: "top-[52%] left-4 sm:left-12 lg:left-24",
+    positionClass: "top-[50%] left-3 right-3 sm:right-auto sm:left-8 lg:left-24",
     accentBg: "bg-fuchsia-500/10 border-fuchsia-500/20 text-fuchsia-950",
     badgeText: "Boosts Conversions",
   },
@@ -57,7 +57,7 @@ const milestones: MilestoneItem[] = [
     title: "Targeted Ads & Top Rankings",
     tagline: "We run smart ad campaigns that bring real buyers to your products while keeping costs low.",
     icon: TrendingUp,
-    positionClass: "top-[72%] right-4 sm:right-12 lg:right-24",
+    positionClass: "top-[70%] left-3 right-3 sm:left-auto sm:right-8 lg:right-24",
     accentBg: "bg-purple-600/10 border-purple-600/20 text-purple-950",
     badgeText: "Profitable Ads",
   },
@@ -66,7 +66,7 @@ const milestones: MilestoneItem[] = [
     title: "Steady Growth & Daily Sales",
     tagline: "Smooth inventory management, repeat customers, and consistent profits every month.",
     icon: Zap,
-    positionClass: "top-[90%] left-1/2 -translate-x-1/2",
+    positionClass: "top-[90%] left-3 right-3 sm:left-1/2 sm:-translate-x-1/2",
     accentBg: "bg-purple-700/15 border-purple-700/30 text-purple-950",
     badgeText: "Long-Term Growth",
   },
@@ -228,7 +228,7 @@ export default function SvgFollowScrollSection() {
       </div>
 
       {/* ── Floating Milestone Story Markers Along The Curved Route ── */}
-      <div className="relative w-full h-[200vh] lg:h-[220vh] max-w-7xl mx-auto px-6 z-20 pointer-events-none">
+      <div className="relative w-full h-[200vh] lg:h-[220vh] max-w-7xl mx-auto px-4 sm:px-6 z-20 pointer-events-none">
         {milestones.map((m) => (
           <motion.div
             key={m.number}
@@ -236,7 +236,7 @@ export default function SvgFollowScrollSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: false, amount: 0.3 }}
             transition={{ duration: 0.5, delay: 0.05 }}
-            className={`absolute ${m.positionClass} max-w-sm w-full p-5 sm:p-6 rounded-2xl bg-white/95 backdrop-blur-md border shadow-xl shadow-purple-950/5 pointer-events-auto transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 ${m.accentBg}`}
+            className={`absolute ${m.positionClass} w-auto sm:w-full max-w-sm p-4 sm:p-6 rounded-2xl bg-white/95 backdrop-blur-md border shadow-xl shadow-purple-950/5 pointer-events-auto transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 ${m.accentBg}`}
           >
             <div className="flex items-center justify-between mb-3">
               <div className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-purple-600 text-white shadow-md shadow-purple-600/30">

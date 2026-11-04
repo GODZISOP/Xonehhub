@@ -13,7 +13,7 @@ export const WHEEL_ITEMS = [
   "Amazon Brands",
   "High-ROI PPC Campaigns",
   "Complete Brand Identities",
-  "Modern Web Architectures",
+  "US LLCs & Global Banking",
 ];
 
 interface WheelRowProps {
@@ -85,9 +85,9 @@ const WheelRow: React.FC<WheelRowProps> = ({
         filter,
         scale,
       }}
-      className="flex items-center text-left select-none cursor-pointer origin-left transition-colors duration-300"
+      className="flex items-center justify-center md:justify-start text-center md:text-left select-none cursor-pointer origin-center md:origin-left transition-colors duration-300 w-full"
     >
-      <span className="font-display font-black text-2xl sm:text-3xl md:text-4xl lg:text-5xl tracking-tight text-white whitespace-nowrap drop-shadow-[0_0_25px_rgba(168,85,247,0.35)]">
+      <span className="font-display font-black text-xl xs:text-2xl sm:text-3xl md:text-4xl lg:text-5xl tracking-tight text-white whitespace-nowrap drop-shadow-[0_0_25px_rgba(168,85,247,0.35)]">
         {text}
       </span>
     </motion.div>
@@ -152,10 +152,10 @@ export const Skiper44: React.FC<Skiper44Props> = ({ className = "" }) => {
         <div className="absolute inset-0 bg-[radial-gradient(#272733_1px,transparent_1px)] [background-size:28px_28px] opacity-20 pointer-events-none" />
 
         {/* ── Main Stage: "We Scale" + Rolling Wheel ── */}
-        <div className="relative z-20 max-w-6xl w-full mx-auto px-6 sm:px-10 flex flex-col md:flex-row items-center justify-center gap-4 sm:gap-6 md:gap-8 overflow-hidden">
+        <div className="relative z-20 max-w-6xl w-full mx-auto px-4 sm:px-10 flex flex-col md:flex-row items-center justify-center gap-3 sm:gap-6 md:gap-8 overflow-hidden">
           {/* Left: Fixed "We Scale" */}
-          <div className="shrink-0 flex items-center">
-            <h2 className="font-display font-black text-3xl sm:text-4xl md:text-5xl lg:text-6xl tracking-tight text-white whitespace-nowrap leading-none select-none">
+          <div className="shrink-0 flex items-center justify-center">
+            <h2 className="font-display font-black text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl tracking-tight text-white whitespace-nowrap leading-none select-none">
               We Scale
             </h2>
           </div>
