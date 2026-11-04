@@ -257,22 +257,22 @@ function ParallaxCardItem({
         </div>
 
         {/* Card Body */}
-        <div className="p-3.5 xs:p-4 sm:p-6">
-          <div className="flex items-center gap-2.5 sm:gap-3 mb-2.5">
-            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-purple-50 border border-purple-200 flex items-center justify-center text-purple-700 group-hover:bg-purple-600 group-hover:text-white transition-colors duration-300 shrink-0">
+        <div className="p-3 xs:p-4 sm:p-6">
+          <div className="flex items-center gap-3 mb-2.5">
+            <div className="w-9 h-9 rounded-xl bg-purple-50 border border-purple-200 flex items-center justify-center text-purple-700 group-hover:bg-purple-600 group-hover:text-white transition-colors duration-300 shrink-0">
               <Icon className="w-4 h-4" />
             </div>
-            <h3 className="font-display font-bold text-base sm:text-xl text-[#0f0f17] group-hover:text-purple-700 transition-colors leading-tight">
+            <h3 className="font-display font-bold text-xs xs:text-sm sm:text-xl text-[#0f0f17] group-hover:text-purple-700 transition-colors leading-tight break-words">
               {service.title}
             </h3>
           </div>
 
-          <p className="text-slate-600 text-xs sm:text-sm leading-relaxed mb-4 font-light">
+          <p className="text-slate-600 text-[11px] sm:text-sm leading-relaxed mb-2 sm:mb-4 line-clamp-2 sm:line-clamp-none font-light">
             {service.tagline}
           </p>
 
           {/* Capabilities */}
-          <div className="space-y-1.5 mb-4">
+          <div className="hidden sm:block space-y-1.5 mb-4">
             {service.capabilities.slice(0, 3).map((cap, i) => (
               <div key={i} className="flex items-start gap-1.5 text-[11px] sm:text-xs text-slate-700">
                 <CheckCircle2 className="w-3.5 h-3.5 text-purple-600 shrink-0 mt-0.5" />
@@ -296,7 +296,7 @@ function ParallaxCardItem({
       </div>
 
       {/* Card Action Footer */}
-      <div className="p-5 sm:p-6 pt-0 flex items-center justify-between gap-2">
+      <div className="p-3 xs:p-4 sm:p-6 pt-0 flex flex-col xs:flex-row items-stretch xs:items-center justify-between gap-1.5 xs:gap-2">
         <Link
           href={`/services/${service.slug}`}
           className="text-xs font-semibold text-purple-700 hover:text-purple-900 flex items-center gap-1 group/link"
@@ -318,7 +318,7 @@ function ParallaxCardItem({
   );
 }
 
-// Single Parallax Column Component with responsive kinematics
+// Single Parallax Column Component with exact Olivier Larose kinematics
 function ParallaxColumn({
   services,
   y,
@@ -334,7 +334,7 @@ function ParallaxColumn({
 }) {
   return (
     <motion.div
-      className={`relative ${visibilityClass} h-full w-[calc(50%-8px)] sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] shrink-0 flex-col gap-4 sm:gap-6 md:gap-8 ${topClass} will-change-transform transform-gpu`}
+      className={`relative ${visibilityClass} h-full w-[calc(50%-6px)] sm:w-1/2 lg:w-1/4 shrink-0 flex-col gap-4 sm:gap-8 ${topClass} will-change-transform transform-gpu`}
       style={{ y }}
     >
       {services.map((service) => (
@@ -363,14 +363,13 @@ export function Skiper30({
     offset: ["start end", "end start"],
   });
 
-  const { height, width } = dimension;
-  const isMobile = width > 0 && width < 768;
+  const { height } = dimension;
 
-  // Responsive differential parallax multipliers (gentler on mobile to avoid content shooting off)
-  const y1 = useTransform(scrollYProgress, [0, 1], [0, height * (isMobile ? 0.6 : 1.8)]);
-  const y2 = useTransform(scrollYProgress, [0, 1], [0, height * (isMobile ? 1.0 : 3.1)]);
-  const y3 = useTransform(scrollYProgress, [0, 1], [0, height * (isMobile ? 0.5 : 1.2)]);
-  const y4 = useTransform(scrollYProgress, [0, 1], [0, height * (isMobile ? 0.9 : 2.8)]);
+  // Exact Olivier Larose differential parallax multipliers
+  const y1 = useTransform(scrollYProgress, [0, 1], [0, height * 1.8]);
+  const y2 = useTransform(scrollYProgress, [0, 1], [0, height * 3.1]);
+  const y3 = useTransform(scrollYProgress, [0, 1], [0, height * 1.2]);
+  const y4 = useTransform(scrollYProgress, [0, 1], [0, height * 2.8]);
 
   // Lenis Smooth Scroll Integration
   useEffect(() => {
@@ -428,34 +427,32 @@ export function Skiper30({
       {/* Parallax Container with Olivier Larose kinematics */}
       <div
         ref={containerRef}
-        className="relative box-border flex h-[150vh] sm:h-[190vh] md:h-[235vh] gap-3 sm:gap-6 md:gap-8 overflow-hidden p-3 sm:p-6 md:p-8 pt-16 sm:pt-20"
+        className="relative box-border flex h-[210vh] md:h-[235vh] gap-3 sm:gap-6 md:gap-8 overflow-hidden p-2.5 sm:p-6 md:p-8 pt-14 sm:pt-20"
       >
-        {/* ── 4 PARALLAX COLUMNS WITH CARD CONTENT (Responsive 2 cols on mobile, 4 on desktop) ── */}
+        {/* ── 4 PARALLAX COLUMNS WITH CARD CONTENT ── */}
         <ParallaxColumn
           services={col1}
           y={y1}
-          topClass="-top-[20%] sm:-top-[35%] md:-top-[42%]"
-          visibilityClass="flex"
+          topClass="-top-[35%] sm:-top-[42%]"
           onSelect={onSelectService}
         />
         <ParallaxColumn
           services={col2}
           y={y2}
-          topClass="-top-[45%] sm:-top-[70%] md:-top-[85%]"
-          visibilityClass="flex"
+          topClass="-top-[75%] sm:-top-[85%]"
           onSelect={onSelectService}
         />
         <ParallaxColumn
           services={col3}
           y={y3}
-          topClass="-top-[15%] sm:-top-[30%] md:-top-[38%]"
+          topClass="-top-[30%] sm:-top-[38%]"
           visibilityClass="hidden sm:flex"
           onSelect={onSelectService}
         />
         <ParallaxColumn
           services={col4}
           y={y4}
-          topClass="-top-[35%] sm:-top-[55%] md:-top-[70%]"
+          topClass="-top-[60%] sm:-top-[70%]"
           visibilityClass="hidden lg:flex"
           onSelect={onSelectService}
         />

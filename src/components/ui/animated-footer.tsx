@@ -463,13 +463,13 @@ export function AnimatedFooter({
             }
           }
         },
-        { root: null, threshold: 0.1, rootMargin: "0px 0px -20px 0px" },
+        { root: null, threshold: 0.01, rootMargin: "200px 0px 0px 0px" },
       );
       observer.observe(root);
 
       // Check if already in viewport on mount (e.g. refreshed or scrolled)
       const rect = root.getBoundingClientRect();
-      if (rect.top < window.innerHeight && rect.bottom > 0) {
+      if (rect.top < window.innerHeight + 200 && rect.bottom > 0) {
         isRevealed = true;
         animateIn();
       }

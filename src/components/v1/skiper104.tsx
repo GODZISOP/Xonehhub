@@ -318,8 +318,8 @@ export const Skiper104: React.FC<Skiper104Props> = ({
 
   return (
     <div ref={containerRef} className={`w-full relative ${className}`}>
-      {/* ── 1. CONNECTED HORIZONTAL TIMELINE: LINE KE UPAR 1 -> 2 -> 3 -> 4 ── */}
-      <div className="relative mb-10 px-4 sm:px-8">
+      {/* ── 1. CONNECTED HORIZONTAL TIMELINE: DESKTOP ONLY (md:block) ── */}
+      <div className="hidden md:block relative mb-10 px-4 sm:px-8">
         {/* Continuous Horizontal Base Track */}
         <div className="absolute left-8 right-8 top-1/2 -translate-y-1/2 h-[3px] bg-purple-100 rounded-full z-0 overflow-hidden">
           {/* Animated Purple Fill Line */}
@@ -344,9 +344,9 @@ export const Skiper104: React.FC<Skiper104Props> = ({
         </div>
       </div>
 
-      {/* ── 2. PROCESS CARDS GRID ── */}
+      {/* ── 2. PROCESS CARDS GRID: DESKTOP ONLY (hidden md:grid) ── */}
       <div
-        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative z-10"
+        className="hidden md:grid md:grid-cols-2 lg:grid-cols-4 gap-6 relative z-10"
         style={{ perspective: "1100px" }}
       >
         {steps.map((step, idx) => (
@@ -360,6 +360,74 @@ export const Skiper104: React.FC<Skiper104Props> = ({
             setHoveredIndex={setHoveredIndex}
           />
         ))}
+      </div>
+
+      {/* ── 3. PHONE / MOBILE ALIGNED TIMELINE LAYOUT (block md:hidden) ── */}
+      <div className="block md:hidden relative px-1">
+        {/* Continuous Vertical Connecting Line */}
+        <div className="absolute left-[20px] top-4 bottom-4 w-[2px] bg-purple-100 z-0">
+          <motion.div
+            style={{ scaleY: smoothProgress }}
+            className="w-full h-full bg-gradient-to-b from-purple-600 via-indigo-600 to-purple-600 origin-top shadow-[0_0_8px_rgba(124,58,237,0.6)]"
+          />
+        </div>
+
+        {/* Vertical Step Cards */}
+        <div className="space-y-5 relative z-10">
+          {steps.map((step, idx) => {
+            const Icon = step.icon;
+            return (
+              <motion.div
+                key={step.num}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: false, amount: 0.2 }}
+                transition={{ duration: 0.4 }}
+                className="relative flex items-start gap-3.5"
+              >
+                {/* Connected Step Number Badge on the Line */}
+                <div className="shrink-0 w-10 h-10 rounded-xl bg-gradient-to-tr from-purple-700 via-purple-600 to-indigo-600 text-white font-mono font-bold text-sm flex items-center justify-center shadow-md shadow-purple-600/30 border-2 border-white ring-2 ring-purple-100 z-10">
+                  {idx + 1}
+                </div>
+
+                {/* Step Card with Full Opacity and Clean Mobile Spacing */}
+                <div className="flex-1 p-5 rounded-2xl bg-white border border-purple-100 shadow-[0_8px_25px_rgba(124,58,237,0.06)] hover:border-purple-300 transition-all">
+                  <div className="flex items-center justify-between mb-2.5">
+                    <span className="font-mono text-xs font-bold text-purple-700 bg-purple-50 px-2.5 py-1 rounded-md border border-purple-100">
+                      STEP {step.num}
+                    </span>
+                    <div className="w-8 h-8 rounded-lg bg-purple-50 flex items-center justify-center text-purple-700">
+                      <Icon className="w-4 h-4" />
+                    </div>
+                  </div>
+
+                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 block mb-1">
+                    {step.serviceCategory}
+                  </span>
+
+                  <h3 className="font-display font-bold text-base text-[#0f0f17]">
+                    {step.title}
+                  </h3>
+
+                  <p className="mt-2 text-slate-600 text-xs sm:text-sm leading-relaxed font-light">
+                    {step.desc}
+                  </p>
+
+                  <div className="mt-4 pt-3 border-t border-purple-50 flex items-center justify-between text-xs font-mono">
+                    <span className="text-purple-700 font-semibold">{step.badge}</span>
+                    <Link
+                      href={step.href}
+                      className="text-purple-600 hover:text-purple-800 font-semibold flex items-center gap-1"
+                    >
+                      <span>Explore</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
       </div>
     </div>
   );
