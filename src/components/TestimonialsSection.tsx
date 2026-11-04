@@ -4,7 +4,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import SectionLabel from "./ui/SectionLabel";
 import { Skiper35, DEFAULT_TESTIMONIALS } from "./v1/skiper35";
-import { Sparkles, MousePointerClick } from "lucide-react";
+import { MousePointerClick } from "lucide-react";
 
 export default function TestimonialsSection() {
   return (
@@ -65,7 +65,6 @@ export default function TestimonialsSection() {
           </div>
           <div>All testimonials verified via direct founder partnerships</div>
           <div className="flex items-center gap-1.5 text-purple-700 font-bold">
-            <Sparkles className="w-3.5 h-3.5" />
             <span>Award-Winning Creative Execution</span>
           </div>
         </motion.div>

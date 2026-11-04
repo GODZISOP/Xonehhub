@@ -2,7 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
-import { ArrowUp, Mail, Phone, MessageCircle, MapPin, Sparkles } from "lucide-react";
+import { ArrowUp, Mail, Phone, MessageCircle, MapPin } from "lucide-react";
 import AnimatedFooter from "@/components/ui/animated-footer";
 
 interface FooterProps {

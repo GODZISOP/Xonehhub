@@ -7,7 +7,7 @@ import SectionLabel from "./ui/SectionLabel";
 import {
   ShieldCheck,
   Award,
-  Sparkles,
+  Camera,
   TrendingUp,
   Zap,
   ArrowDown,
@@ -47,7 +47,7 @@ const milestones: MilestoneItem[] = [
     number: "03",
     title: "High-Quality Photos & Graphics",
     tagline: "Clear product images, 3D box renders, and clean designs that turn visitors into buyers.",
-    icon: Sparkles,
+    icon: Camera,
     positionClass: "top-[52%] left-4 sm:left-12 lg:left-24",
     accentBg: "bg-fuchsia-500/10 border-fuchsia-500/20 text-fuchsia-950",
     badgeText: "Boosts Conversions",

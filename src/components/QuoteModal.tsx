@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import confetti from "canvas-confetti";
-import { X, Sparkles, Send, CheckCircle2, MessageCircle, Mail } from "lucide-react";
+import { X, Send, CheckCircle2, MessageCircle, Mail } from "lucide-react";
 
 interface QuoteModalProps {
   isOpen: boolean;
@@ -95,7 +95,6 @@ export default function QuoteModal({
         {!submitted ? (
           <div>
             <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-purple-400">
-              <Sparkles className="w-4 h-4" />
               <span>Direct Studio Inquiry</span>
             </div>
 

@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import SectionLabel from "./ui/SectionLabel";
-import { ChevronDown, HelpCircle, MessageCircle, Sparkles } from "lucide-react";
+import { ChevronDown, HelpCircle, MessageCircle } from "lucide-react";
 
 interface FaqItem {
   question: string;
@@ -37,9 +37,9 @@ const faqs: FaqItem[] = [
       "Yes! We provide full monthly Amazon advertising management. We optimize search terms, eliminate wasted ad spend, lower your ACOS, and scale profitable sales with regular transparent reports.",
   },
   {
-    question: "How fast can you build my website or Shopify store?",
+    question: "How fast can you set up my US Bank and Stripe account?",
     answer:
-      "Standard custom Shopify stores and business websites typically take 1 to 2 weeks from start to launch, including full branding, responsive mobile design, product catalog upload, and payment gateway connection.",
+      "Once your US LLC documents and EIN are issued, we set up and guide your Stripe and US business bank accounts (such as Mercury, Wise, or Relay) within 2 to 5 business days, ensuring full verification and compliance.",
   },
 ];
 

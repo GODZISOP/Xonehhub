@@ -4,7 +4,7 @@ import React, { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence, useMotionValue, useSpring } from "framer-motion";
-import { ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 export interface HoverMemberItem {
   id: string;
@@ -170,7 +170,6 @@ export function HoverMember({
               </span>
               {activeItem.highlight && (
                 <span className="hidden sm:inline-flex items-center gap-1 text-slate-500 font-semibold">
-                  <Sparkles className="w-3.5 h-3.5 text-purple-600" />
                   <span>{activeItem.highlight}</span>
                 </span>
               )}

@@ -8,7 +8,6 @@ import Lenis from "lenis";
 import {
   ArrowUpRight,
   CheckCircle2,
-  Sparkles,
   FileCheck2,
   ShoppingCart,
   Package,
@@ -20,6 +19,7 @@ import {
   Camera,
   Palette,
   Briefcase,
+  CreditCard,
 } from "lucide-react";
 
 // Service data structure for Oliver Parallax
@@ -172,18 +172,18 @@ export const defaultParallaxServices: ParallaxServiceItem[] = [
   },
 
   {
-    id: "web-development",
-    slug: "web-development",
+    id: "stripe-setup",
+    slug: "stripe-account-setup",
     number: "10",
-    category: "Digital Growth",
-    title: "Shopify & Web Storefronts",
-    tagline: "High-speed custom storefronts engineered for conversion",
-    description: "Bespoke Shopify 2.0 and Next.js storefronts with sub-second page loads and mobile-first UX.",
-    image: "/images/service-web.jpg",
-    icon: Code2,
-    highlight: "Sub-Second Speed",
-    tags: ["Shopify 2.0", "Next.js Architecture", "High Conversion"],
-    capabilities: ["Custom theme engineering", "Optimized checkout funnels", "Core Web Vitals speed optimization"],
+    category: "Bank Account Creation",
+    title: "Stripe & Global Payment Gateways",
+    tagline: "Accept 135+ currencies worldwide with a verified Stripe gateway",
+    description: "Verified international Stripe setup, US LLC document verification, and automated 2-day payouts.",
+    image: "/images/stripe-account-setup.jpg",
+    icon: CreditCard,
+    highlight: "135+ Currencies",
+    tags: ["Verified Stripe", "US LLC Ready", "Automated Payouts"],
+    capabilities: ["Global payment processing", "Chargeback protection", "Multi-currency bank linking"],
   },
   {
     id: "trademark-filing",
@@ -419,7 +419,6 @@ export function Skiper30({
 
       {/* Floating subtle indicator badge */}
       <div className="absolute top-4 left-1/2 -translate-x-1/2 z-30 pointer-events-none flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-purple-200 text-purple-700 text-xs font-mono font-semibold shadow-sm">
-        <Sparkles className="w-3.5 h-3.5 text-purple-600" />
         <span>SCROLL TO EXPLORE PARALLAX GALLERY</span>
       </div>
 

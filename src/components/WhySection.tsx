@@ -7,12 +7,11 @@ import MagneticButton from "./ui/MagneticButton";
 import { CharacterV1, CharacterV3, ScrollParagraph3D } from "./v1/skiper31";
 import {
   ArrowUpRight,
-  Flame,
-  Layers,
-  Eye,
-  Zap,
+  Building2,
+  ShoppingCart,
+  TrendingUp,
+  CreditCard,
   X,
-  Sparkles,
   CheckCircle2,
 } from "lucide-react";
 
@@ -37,32 +36,32 @@ export default function WhySection() {
 
   const pillars = [
     {
-      icon: Layers,
-      title: "Clean & Purposeful",
-      desc: "We don't do guesswork or random designs. Every page layout, button, and image is designed to turn your website visitors into paying buyers.",
+      icon: Building2,
+      title: "US Company & Tax ID",
+      desc: "We form your US LLC in Wyoming, Florida, or Texas, get your IRS EIN, and handle the paperwork so you can run your business from anywhere.",
     },
     {
-      icon: Flame,
-      title: "Fast & High Converting",
-      desc: "Our stores load fast on all smartphones, our Amazon listings are built to win, and our marketing campaigns bring consistent daily sales.",
+      icon: ShoppingCart,
+      title: "Amazon Store & FBA Setup",
+      desc: "From verified Seller Central setup and winning product research to high-converting A+ listings, we get your store ready to sell.",
     },
     {
-      icon: Eye,
-      title: "Memorable Branding",
-      desc: "Standing out is what wins customers. We create unique logos, packaging, and clean aesthetics that make your business look trusted and established.",
+      icon: TrendingUp,
+      title: "Targeted Amazon Ads",
+      desc: "We run Sponsored PPC ads with low ad spend and high daily sales. We find winning keywords and eliminate wasted budget.",
     },
     {
-      icon: Zap,
-      title: "Direct & Fast Communication",
-      desc: "You speak directly to the creators doing the work. No endless account managers or delays. Fast updates, weekly milestones, and honest support.",
+      icon: CreditCard,
+      title: "Stripe & US Bank Accounts",
+      desc: "We help you open verified US bank accounts and Stripe payment gateways so you can receive global customer payments with zero hassle.",
     },
   ];
 
   const pillarBadges = [
-    { label: "Purposeful", icon: Layers },
-    { label: "Converting", icon: Flame },
-    { label: "Branding", icon: Eye },
-    { label: "Fast Comms", icon: Zap },
+    { label: "US LLC Setup", icon: Building2 },
+    { label: "Amazon FBA", icon: ShoppingCart },
+    { label: "Amazon PPC", icon: TrendingUp },
+    { label: "Stripe & Banking", icon: CreditCard },
   ];
 
   return (
@@ -145,13 +144,13 @@ export default function WhySection() {
               <h2 className="font-display font-black text-3xl sm:text-4xl md:text-5xl text-[#0f0f17] tracking-tight leading-[1.18]">
                 <div className="block">
                   <ScrollParagraph3D
-                    text="Built For Founders Who"
+                    text="Built For Sellers Who"
                     scrollYProgress={smoothProgress}
                   />
                 </div>
                 <div className="block text-purple-600 font-extrabold mt-1 sm:mt-2">
                   <ScrollParagraph3D
-                    text="Value Real Results."
+                    text="Want Real Sales."
                     scrollYProgress={smoothProgress}
                   />
                 </div>
@@ -159,7 +158,7 @@ export default function WhySection() {
               <div className="mt-6">
                 <ScrollParagraph3D
                   as="p"
-                  text="We combine great creative design with real commercial performance. Built for ambitious founders who want reliable growth without complications."
+                  text="We help you register your US business, launch your Amazon store, and collect payments worldwide. Simple steps, zero confusion, and real results."
                   scrollYProgress={smoothProgress}
                   className="text-slate-600 text-base md:text-lg leading-relaxed font-light"
                 />
@@ -198,13 +197,13 @@ export default function WhySection() {
                 </div>
                 <div className="text-purple-600">
                   <ScrollParagraph3D
-                    text="We build solutions that look beautiful and actually sell."
+                    text="We set up your US company, Amazon store, and payments the right way."
                     scrollYProgress={smoothProgress}
                   />
                 </div>
                 <div className="text-slate-900 text-xl sm:text-2xl md:text-3xl font-semibold">
                   <ScrollParagraph3D
-                    text="No wasted budgets, no confusing jargon."
+                    text="No wasted budget, no confusing paperwork."
                     scrollYProgress={smoothProgress}
                   />
                 </div>
@@ -260,7 +259,6 @@ export default function WhySection() {
           <div className="relative w-full max-w-2xl rounded-3xl bg-white border border-purple-200 shadow-2xl p-6 sm:p-10 z-10 animate-fade-in max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between pb-6 border-b border-purple-100">
               <div className="flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-purple-600" />
                 <h3 className="font-display font-black text-2xl text-[#0f0f17]">
                   The X-ONE HUB Mission
                 </h3>

@@ -7,7 +7,6 @@ import SectionLabel from "./ui/SectionLabel";
 import {
   ArrowUpRight,
   TrendingUp,
-  Sparkles,
   CheckCircle2,
   X,
   Globe,
@@ -214,7 +213,6 @@ export default function PortfolioStackSection({ onOpenQuote }: PortfolioStackSec
               onClick={onOpenQuote}
               className="px-6 py-3 rounded-full bg-gradient-to-r from-purple-600 via-indigo-600 to-purple-700 hover:from-purple-700 hover:to-indigo-800 text-white text-xs sm:text-sm font-semibold tracking-wide transition-all shadow-[0_8px_20px_rgba(124,58,237,0.3)] flex items-center gap-2 group"
             >
-              <Sparkles className="w-4 h-4 text-purple-200" />
               <span>Start Your Project</span>
               <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </button>
@@ -334,7 +332,6 @@ export default function PortfolioStackSection({ onOpenQuote }: PortfolioStackSec
                             onClick={() => setActiveModalProject(project)}
                             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-purple-600 hover:bg-purple-700 text-white font-semibold text-xs sm:text-sm shadow-[0_4px_15px_rgba(124,58,237,0.25)] transition-all group/btn"
                           >
-                            <Sparkles className="w-3.5 h-3.5 text-purple-200" />
                             <span>Read Full Case Study</span>
                             <ArrowUpRight className="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
                           </button>

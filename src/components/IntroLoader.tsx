@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
-import { Sparkles, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 interface IntroLoaderProps {
   onComplete?: () => void;
@@ -181,7 +181,6 @@ export default function IntroLoader({ onComplete }: IntroLoaderProps) {
 
       {/* Ambient Sound Equalizer Aesthetic Badge in top-left */}
       <div className="absolute top-6 left-6 z-30 hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/80 border border-purple-200 backdrop-blur-md shadow-sm">
-        <Sparkles className="w-3.5 h-3.5 text-purple-600" />
         <span className="font-mono text-[10px] uppercase tracking-wider text-slate-600">
           Studio Experience • 60 FPS
         </span>

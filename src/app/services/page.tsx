@@ -15,7 +15,6 @@ import {
   Tag,
   FileCheck2,
   Globe2,
-  Sparkles,
   CheckCircle2,
   ChevronRight,
   CreditCard,
@@ -78,7 +77,6 @@ export default function AllServicesPage() {
           </div>
 
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-50 border border-purple-200 text-purple-700 font-mono text-xs font-bold uppercase tracking-widest mb-5">
-            <Sparkles className="w-3.5 h-3.5" />
             {servicesData.length} Services Available
           </div>
 
@@ -150,7 +148,7 @@ export default function AllServicesPage() {
         <div className="max-w-7xl mx-auto px-6 md:px-10">
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
             {visible.map((service) => {
-              const Icon = ICON_MAP[service.slug] || Sparkles;
+              const Icon = ICON_MAP[service.slug] || Briefcase;
               const colors = CATEGORY_COLORS[service.category] || CATEGORY_COLORS["Creative Studio"];
 
               return (

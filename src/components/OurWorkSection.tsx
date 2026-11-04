@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import SectionLabel from "./ui/SectionLabel";
-import { ArrowUpRight, TrendingUp, Sparkles, CheckCircle2, X, ExternalLink, Globe } from "lucide-react";
+import { ArrowUpRight, TrendingUp, CheckCircle2, X, ExternalLink, Globe } from "lucide-react";
 
 interface ProjectData {
   id: string;
@@ -312,7 +312,6 @@ export default function OurWorkSection({ onOpenQuote }: OurWorkSectionProps) {
                           onClick={() => setActiveModalProject(project)}
                           className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-purple-600 hover:bg-purple-700 text-white font-semibold text-xs sm:text-sm shadow-[0_5px_20px_rgba(124,58,237,0.25)] transition-all group/btn"
                         >
-                          <Sparkles className="w-4 h-4 text-purple-200" />
                           <span>Explore Case Study</span>
                           <ArrowUpRight className="w-4 h-4 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
                         </button>

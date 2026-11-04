@@ -134,7 +134,7 @@ export default function HeroSection({ onOpenQuote }: HeroSectionProps) {
           className="mt-6 text-base sm:text-lg md:text-xl text-slate-600 max-w-2xl font-light leading-relaxed"
         >
           From Amazon store management &amp; high-ROI advertising to US company formation,
-          custom Shopify storefronts, and brand design. We handle the hard work so your business scales fast.
+          verified Stripe &amp; global banking setups, and brand design. We handle the hard work so your business scales fast.
         </motion.p>
 
         {/* CTA Buttons Resting on Background */}

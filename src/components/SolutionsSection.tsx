@@ -15,8 +15,8 @@ import {
   BarChart3,
   Building2,
   Code2,
+  CreditCard,
   CheckCircle2,
-  Sparkles,
 } from "lucide-react";
 
 interface ServiceItem {
@@ -136,23 +136,23 @@ const services: ServiceItem[] = [
     ],
   },
   {
-    id: "web-development",
-    slug: "web-development",
+    id: "stripe-setup",
+    slug: "stripe-account-setup",
     number: "06",
-    category: "Digital Growth",
-    title: "Shopify & Web Storefronts",
-    tagline: "High-speed custom e-commerce storefronts engineered for conversion",
+    category: "Bank Account Creation",
+    title: "Stripe & US Banking Setup",
+    tagline: "Accept global payments & automate payouts with verified Stripe setup",
     description:
-      "We design bespoke Shopify 2.0 and Next.js digital storefronts with sub-second page loads, conversion-optimized checkout funnels, and mobile-first UX.",
-    image: "/images/service-web.jpg",
-    icon: Code2,
-    highlight: "Sub-Second Speed",
-    tags: ["Shopify 2.0", "Next.js Architecture", "Mobile First", "High Conversion"],
+      "We handle document compliance, US LLC integration, and complete verification for your international Stripe and US business bank accounts.",
+    image: "/images/stripe-account-setup.jpg",
+    icon: CreditCard,
+    highlight: "135+ Currencies",
+    tags: ["Verified Stripe", "US Bank Linking", "Automated Payouts", "100% Compliant"],
     capabilities: [
-      "Bespoke Shopify 2.0 custom theme engineering",
-      "High-conversion mobile checkout and upsell drawers",
-      "Sub-second Core Web Vitals speed optimization",
-      "Omnichannel payment gateways & analytics setup",
+      "End-to-end verified Stripe account creation & activation",
+      "US LLC & EIN documentation linking and verification",
+      "Multi-currency processing across 135+ countries",
+      "Seamless merchant checkout & payouts integration",
     ],
   },
 ];
@@ -281,7 +281,7 @@ export default function SolutionsSection({ onSelectService }: SolutionsSectionPr
     { ...services[2], name: services[2].title, shortName: "FBA AUTOMATION" },
     { ...services[3], name: services[3].title, shortName: "AMAZON PPC" },
     { ...services[4], name: services[4].title, shortName: "WYOMING LLC" },
-    { ...services[5], name: services[5].title, shortName: "SHOPIFY STORES" },
+    { ...services[5], name: services[5].title, shortName: "STRIPE & BANKING" },
   ];
 
   // Only the top 3 featured services are displayed in the main card grid
@@ -353,14 +353,13 @@ export default function SolutionsSection({ onSelectService }: SolutionsSectionPr
         >
           <div className="space-y-2">
             <span className="text-xs font-mono uppercase tracking-widest text-purple-200 font-bold flex items-center gap-2">
-              <Sparkles className="w-3.5 h-3.5" />
               Complete Catalog — 15 Services Total
             </span>
             <h3 className="font-display font-black text-2xl sm:text-3xl text-white">
               Looking for More Services?
             </h3>
             <p className="text-sm text-purple-100 font-light max-w-xl leading-relaxed">
-              Explore all 15 services across Amazon Growth, US LLC Formation (Wyoming, Florida, Texas), Brand Registry, Trademark, and Digital Web Development. Click below to inspect our full catalog.
+              Explore all services across Amazon Growth, US LLC Formation (Wyoming, Florida, Texas), Brand Registry, Trademark, and Global Payment Gateways. Click below to inspect our full catalog.
             </p>
           </div>
           <Link

@@ -1,85 +1,103 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import SiteLayout from "@/components/SiteLayout";
 import {
-  Award,
   Globe2,
-  Lightbulb,
-  Rocket,
   Users,
-  Target,
-  Flame,
-  Eye,
-  ArrowUpRight,
-  Sparkles,
+  ShieldCheck,
   CheckCircle2,
+  Building2,
+  ShoppingCart,
+  TrendingUp,
+  CreditCard,
+  ArrowUpRight,
+  MessageCircle,
+  MapPin,
+  Clock,
 } from "lucide-react";
 
 const team = [
   {
-    name: "Creative Direction Lead",
-    role: "Brand Architecture & Visual Identity",
-    bio: "10+ years crafting editorial brand systems for consumer-facing firms across US, UK, and UAE markets.",
-    initials: "CD",
+    name: "Corporate & Tax Specialist",
+    role: "US LLC & IRS EIN Setup",
+    bio: "Registers official state LLCs (Wyoming, Florida, Texas), arranges registered agent services, and secures direct IRS EIN tax numbers for non-US founders.",
+    initials: "CS",
     color: "purple",
   },
   {
-    name: "Performance Marketing Lead",
-    role: "Paid Acquisition & Viral Media",
-    bio: "Managed $14M+ in ad spend across Meta, Google, and TikTok with an average blended 4.8x ROAS.",
-    initials: "PM",
+    name: "Amazon Compliance Lead",
+    role: "Seller Central & Approvals",
+    bio: "Guides international sellers through Amazon video verification, utility bill reviews, Brand Registry, and category ungating approvals.",
+    initials: "AC",
     color: "indigo",
   },
   {
-    name: "Engineering Architect",
-    role: "Next.js & Shopify Platform Engineering",
-    bio: "Delivers sub-400ms storefronts with measurable Core Web Vitals improvements and zero downtime launches.",
-    initials: "EA",
+    name: "Amazon PPC & Growth Manager",
+    role: "Advertising & Listing Optimization",
+    bio: "Creates and manages Sponsored Products & Brands campaigns, lowers ACoS, and improves daily sales for FBA and Wholesale stores.",
+    initials: "AM",
     color: "violet",
   },
   {
-    name: "Amazon Operations Head",
-    role: "FBA Strategy & PPC Management",
-    bio: "Scaled 30+ brand storefronts from zero to category Top-10 BSR positions on Amazon US and Europe.",
-    initials: "AO",
+    name: "Banking & Payments Specialist",
+    role: "Stripe & US Bank Verification",
+    bio: "Assists non-resident sellers with verified Stripe accounts, Wise Business, and US merchant bank accounts for smooth global payouts.",
+    initials: "BP",
     color: "purple",
   },
 ];
 
 const values = [
   {
-    icon: Flame,
-    title: "Form Meets Firepower",
-    desc: "We refuse to choose between beauty and performance. Every deliverable we ship is engineered to be visually arresting AND commercially relentless.",
+    icon: ShieldCheck,
+    title: "100% Legal & Compliant",
+    desc: "We file genuine state documents for US LLCs, direct IRS EINs, and verified bank accounts that never get flagged or suspended.",
   },
   {
-    icon: Eye,
-    title: "Obsessive Art Direction",
-    desc: "Every pixel, every kerning gap, every micro-interaction is a conscious decision. We treat design as an exact science mapped to human attention.",
+    icon: CheckCircle2,
+    title: "Transparent & Honest Costs",
+    desc: "No hidden charges or surprise renewal fees. We explain every state fee, filing requirement, and delivery timeline clearly from day one.",
   },
   {
-    icon: Target,
-    title: "Quantifiable Outcomes",
-    desc: "Our KPIs aren't impressions. They're ROAS, TACoS, checkout conversion rates, BSR rankings, and organic keyword positions.",
+    icon: ShoppingCart,
+    title: "Real E-Commerce Experience",
+    desc: "We don't just register accounts — we know how Amazon FBA, wholesale suppliers, product hunting, and ad campaigns work in the real market.",
   },
   {
-    icon: Globe2,
-    title: "Global Studio Agility",
-    desc: "Direct access to our lead architects. Zero account-manager telephone games. Daily progress updates, rapid iterations, and radically transparent execution.",
+    icon: Users,
+    title: "Direct Support & Fast Updates",
+    desc: "You talk directly with the specialists working on your documents and store. Fast updates on WhatsApp and regular milestone check-ins.",
   },
 ];
 
 const milestones = [
-  { year: "2019", event: "Founded in Karachi — first brand identity commission." },
-  { year: "2020", event: "Launched Amazon PPC practice, scaled first client to $500K GMV." },
-  { year: "2021", event: "Web development practice launched — first Next.js storefront shipped in 22 days." },
-  { year: "2022", event: "Crossed 50 active global clients across US, UK, UAE, and Australia." },
-  { year: "2023", event: "Achieved $14M+ in verified client revenue generated across all practices." },
-  { year: "2024", event: "Opened digital marketing arm — first campaign yielded +347% organic reach in 30 days." },
-  { year: "2025", event: "Crossed 120+ projects, 80+ worldwide clients, 100% satisfaction record maintained." },
+  {
+    year: "2020",
+    event: "Started in Karachi, Pakistan — helping local entrepreneurs launch their first Amazon wholesale and FBA stores.",
+  },
+  {
+    year: "2021",
+    event: "Introduced official US LLC registration (Wyoming & Florida) and IRS EIN processing for non-resident sellers.",
+  },
+  {
+    year: "2022",
+    event: "Launched Stripe & US business bank account setup support so Pakistani and global founders can receive payments worldwide.",
+  },
+  {
+    year: "2023",
+    event: "Expanded Amazon PPC management and A+ Content visual design to help brand owners win the Buy Box and scale profitably.",
+  },
+  {
+    year: "2024",
+    event: "Helped 150+ sellers and founders successfully open verified US companies, Amazon stores, and international bank accounts.",
+  },
+  {
+    year: "2025",
+    event: "Operating as a trusted full-service partner for Amazon growth, US corporate setup, and global payments.",
+  },
 ];
 
 export default function AboutPage() {
@@ -93,7 +111,9 @@ export default function AboutPage() {
         <div className="relative max-w-7xl mx-auto px-6 md:px-10 z-10">
           {/* Breadcrumb */}
           <div className="flex items-center gap-2 text-xs font-mono text-slate-500 mb-6">
-            <Link href="/" className="hover:text-purple-700 transition-colors">Home</Link>
+            <Link href="/" className="hover:text-purple-700 transition-colors">
+              Home
+            </Link>
             <span>/</span>
             <span className="text-purple-700 font-semibold">About Us</span>
           </div>
@@ -101,28 +121,41 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7">
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-50 border border-purple-200 text-purple-700 font-mono text-xs font-bold uppercase tracking-widest mb-5 shadow-sm">
-                <Award className="w-3.5 h-3.5" />
-                Award-Winning Creative Studio
+                <MapPin className="w-3.5 h-3.5 text-purple-600" />
+                Operating From Pakistan · Serving Clients Worldwide
               </div>
               <h1 className="font-display font-black text-4xl sm:text-6xl text-[#0f0f17] tracking-tight leading-tight">
-                We Build Brands That <span className="gradient-text-purple">Demand Attention.</span>
+                Helping You Launch &amp; Scale <br />
+                <span className="gradient-text-purple">Your Global Business.</span>
               </h1>
               <p className="mt-6 text-slate-600 text-lg font-light leading-relaxed max-w-xl">
-                X-One Hub is an elite creative agency and digital growth studio. We bridge the chasm between raw artistic vision and ruthless commercial conversion — built for founders who refuse to be forgotten.
+                Based in Pakistan, X-One Hub helps entrepreneurs, online sellers, and founders take their business international. We handle your official US LLC formation, verified US bank and Stripe accounts, and full Amazon store management — without confusion or wasted time.
               </p>
 
               <div className="mt-10 grid grid-cols-3 gap-6 max-w-sm">
                 <div>
-                  <div className="font-display font-black text-3xl text-purple-700">120<span className="text-purple-400">+</span></div>
-                  <div className="text-xs text-slate-500 font-mono uppercase tracking-wider mt-1">Projects</div>
+                  <div className="font-display font-black text-3xl text-purple-700">
+                    150<span className="text-purple-400">+</span>
+                  </div>
+                  <div className="text-xs text-slate-500 font-mono uppercase tracking-wider mt-1">
+                    US LLCs &amp; Banks
+                  </div>
                 </div>
                 <div>
-                  <div className="font-display font-black text-3xl text-purple-700">80<span className="text-purple-400">+</span></div>
-                  <div className="text-xs text-slate-500 font-mono uppercase tracking-wider mt-1">Clients</div>
+                  <div className="font-display font-black text-3xl text-purple-700">
+                    80<span className="text-purple-400">+</span>
+                  </div>
+                  <div className="text-xs text-slate-500 font-mono uppercase tracking-wider mt-1">
+                    Amazon Stores
+                  </div>
                 </div>
                 <div>
-                  <div className="font-display font-black text-3xl text-purple-700">100<span className="text-purple-400">%</span></div>
-                  <div className="text-xs text-slate-500 font-mono uppercase tracking-wider mt-1">Satisfaction</div>
+                  <div className="font-display font-black text-3xl text-purple-700">
+                    100<span className="text-purple-400">%</span>
+                  </div>
+                  <div className="text-xs text-slate-500 font-mono uppercase tracking-wider mt-1">
+                    Direct Support
+                  </div>
                 </div>
               </div>
             </div>
@@ -130,7 +163,7 @@ export default function AboutPage() {
             <div className="lg:col-span-5 relative aspect-[4/3] rounded-3xl overflow-hidden border border-purple-200 shadow-[0_20px_50px_rgba(124,58,237,0.12)] bg-purple-50">
               <Image
                 src="/images/agency-studio.jpg"
-                alt="X ONE HUB Studio"
+                alt="X ONE HUB Workspace"
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 45vw"
@@ -138,27 +171,28 @@ export default function AboutPage() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0f0f17]/60 via-transparent to-transparent" />
               <div className="absolute bottom-5 left-5 text-white">
-                <div className="text-xs font-mono text-purple-200 font-bold uppercase tracking-wider">Studio HQ</div>
-                <div className="font-display font-bold text-lg">X ONE HUB</div>
+                <div className="text-xs font-mono text-purple-200 font-bold uppercase tracking-wider">
+                  Operating Hub
+                </div>
+                <div className="font-display font-bold text-lg">X ONE HUB · Pakistan</div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Manifesto Block */}
+      {/* Purpose / Simple Mission */}
       <section className="py-20 bg-[#faf8ff] border-b border-purple-100">
         <div className="max-w-7xl mx-auto px-6 md:px-10">
           <div className="max-w-4xl mx-auto text-center">
             <span className="font-mono text-xs uppercase tracking-widest text-purple-700 font-bold bg-purple-100 px-3.5 py-1.5 rounded-full">
-              OUR MANIFESTO
+              WHY WE STARTED
             </span>
-            <blockquote className="mt-8 font-display font-black text-3xl sm:text-5xl text-[#0f0f17] leading-tight tracking-tight">
-              &ldquo;What we do isn&apos;t ordinary —<br />
-              <span className="gradient-text-purple">it&apos;s layered, intentional,<br />and built to perform.&rdquo;</span>
+            <blockquote className="mt-8 font-display font-black text-2xl sm:text-4xl text-[#0f0f17] leading-tight tracking-tight">
+              &ldquo;Starting a global business from Pakistan or abroad shouldn&apos;t feel impossible.&rdquo;
             </blockquote>
             <p className="mt-6 text-slate-600 text-base font-light max-w-2xl mx-auto leading-relaxed">
-              We believe the modern digital landscape is saturated with template mediocrity. Millions of brands spend fortunes on traffic that lands on generic storefronts with zero emotional resonance. We exist to solve that.
+              For founders outside the US, dealing with US state filings, IRS tax documents, international bank verifications, and strict Amazon Seller Central policies can be overwhelming. We started X-One Hub to provide honest guidance, proper legal filings, and step-by-step assistance so you never have to worry about rejected documents or account suspensions.
             </p>
           </div>
         </div>
@@ -169,10 +203,10 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-6 md:px-10">
           <div className="text-center mb-14">
             <span className="font-mono text-xs uppercase tracking-widest text-purple-700 font-bold bg-purple-100 px-3.5 py-1.5 rounded-full">
-              WHAT WE STAND FOR
+              HOW WE WORK
             </span>
             <h2 className="mt-4 font-display font-black text-3xl sm:text-4xl text-[#0f0f17]">
-              Core Studio Values
+              Our Guiding Principles
             </h2>
           </div>
 
@@ -205,7 +239,7 @@ export default function AboutPage() {
         <div className="max-w-4xl mx-auto px-6 md:px-10">
           <div className="text-center mb-14">
             <span className="font-mono text-xs uppercase tracking-widest text-purple-700 font-bold bg-purple-100 px-3.5 py-1.5 rounded-full">
-              STUDIO HISTORY
+              OUR BACKGROUND
             </span>
             <h2 className="mt-4 font-display font-black text-3xl sm:text-4xl text-[#0f0f17]">
               Our Journey
@@ -222,7 +256,9 @@ export default function AboutPage() {
                   {m.year.slice(2)}
                 </div>
                 <div className="flex-1 p-5 rounded-2xl bg-white border border-purple-100 shadow-sm hover:border-purple-300 transition-all mt-0.5">
-                  <div className="font-mono text-xs font-bold text-purple-700 mb-1">{m.year}</div>
+                  <div className="font-mono text-xs font-bold text-purple-700 mb-1">
+                    {m.year}
+                  </div>
                   <p className="text-sm text-slate-700 leading-relaxed">{m.event}</p>
                 </div>
               </div>
@@ -236,13 +272,13 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-6 md:px-10">
           <div className="text-center mb-14">
             <span className="font-mono text-xs uppercase tracking-widest text-purple-700 font-bold bg-purple-100 px-3.5 py-1.5 rounded-full">
-              CREATIVE LEADERSHIP
+              DEDICATED SPECIALISTS
             </span>
             <h2 className="mt-4 font-display font-black text-3xl sm:text-4xl text-[#0f0f17]">
-              Meet the Studio Leads
+              Meet Our Team
             </h2>
             <p className="mt-3 text-slate-600 text-sm font-light max-w-md mx-auto">
-              Senior architects with direct accountability on every project — no juniors left unsupervised.
+              Real people with hands-on experience in US corporate filings, Amazon scaling, and payment setups.
             </p>
           </div>
 
@@ -274,26 +310,28 @@ export default function AboutPage() {
       <section className="py-20 bg-gradient-to-br from-purple-800 to-indigo-900 text-white text-center relative overflow-hidden">
         <div className="ambient-glow w-[600px] h-[600px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white/10" />
         <div className="relative max-w-2xl mx-auto px-6 z-10">
-          <Sparkles className="w-8 h-8 text-purple-300 mx-auto mb-4" />
           <h2 className="font-display font-black text-3xl sm:text-4xl">
-            Ready to Work With X-One Hub?
+            Ready to Launch Your Business?
           </h2>
           <p className="mt-3 text-purple-200 text-sm font-light">
-            Let&apos;s build something iconic together.
+            Contact us today on WhatsApp or email for honest advice and clear pricing.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
+            <a
+              href="https://wa.me/923322568950"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-7 py-3.5 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white font-display font-bold text-sm tracking-wide shadow-lg transition-all flex items-center gap-2"
+            >
+              <MessageCircle className="w-4 h-4" />
+              <span>Chat on WhatsApp</span>
+            </a>
             <Link
               href="/services"
               className="px-7 py-3.5 rounded-full bg-white text-purple-800 font-display font-bold text-sm tracking-wide shadow-lg hover:bg-purple-50 transition-all flex items-center gap-2"
             >
               <span>Explore All Services</span>
               <ArrowUpRight className="w-4 h-4" />
-            </Link>
-            <Link
-              href="/contact"
-              className="px-7 py-3.5 rounded-full border border-white/30 hover:border-white text-white font-semibold text-sm transition-all"
-            >
-              Contact Us
             </Link>
           </div>
         </div>

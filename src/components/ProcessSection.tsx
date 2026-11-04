@@ -23,8 +23,8 @@ export default function ProcessSection() {
       icon: Palette,
       serviceCategory: "Creative Studio",
       title: "Branding & Store Design",
-      desc: "We design your custom logo, print-ready product packaging, and build a fast Shopify 2.0 storefront or Amazon A+ Brand Store.",
-      href: "/services/graphic-design",
+      desc: "We design your custom logo, 3D product renders, print-ready packaging, and build your high-converting Amazon A+ Brand Store.",
+      href: "/services/a-plus-content",
       badge: "PHASE 2",
     },
     {

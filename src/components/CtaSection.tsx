@@ -12,7 +12,6 @@ import {
   Send,
   CheckCircle2,
   ArrowUpRight,
-  Sparkles,
 } from "lucide-react";
 
 const contactMethods = [
@@ -52,7 +51,7 @@ const serviceOptions = [
   "A+ Content & Brand Store",
   "US LLC Formation (Wyoming / Florida / Texas)",
   "Graphic Design & Branding",
-  "Custom Shopify Store / Web Development",
+  "Global Payment Gateways (Stripe / US Banking)",
   "Digital Marketing (Meta / TikTok Ads)",
   "Full Brand Architecture",
   "Other / Custom Requirement",
@@ -208,7 +207,6 @@ export default function CtaSection({ onOpenQuote }: CtaSectionProps) {
             <div className="bg-white rounded-3xl border border-purple-100 shadow-[0_15px_40px_rgba(124,58,237,0.06)] overflow-hidden">
               <div className="px-8 pt-8 pb-6 border-b border-purple-100">
                 <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-purple-700 mb-2">
-                  <Sparkles className="w-3.5 h-3.5" />
                   Free Project Inquiry
                 </div>
                 <h3 className="font-display font-black text-2xl text-[#0f0f17]">

@@ -1189,7 +1189,7 @@ export const servicesData: ServiceDetail[] = [
     ],
     whatWeDoTitle: "Everything you need. Nothing you don't.",
     whatWeDo:
-      "Get your Stripe Account set up correctly and securely to streamline your global payments — all in one platform. We collect your business details and handle the rigorous verification process with Stripe securely. We configure checkout forms and integrate Stripe into your Shopify, WooCommerce, Amazon, or custom site.",
+      "Get your Stripe Account set up correctly and securely to streamline your global payments — all in one platform. We collect your business details and handle the rigorous verification process with Stripe securely. We configure checkout forms and integrate Stripe into your Amazon, WooCommerce, or custom sites.",
     howItWorks: [
       {
         step: "01",
@@ -1199,7 +1199,7 @@ export const servicesData: ServiceDetail[] = [
       {
         step: "02",
         title: "Enable Payment Gateways",
-        desc: "We configure your checkout forms and integrate Stripe securely into your Shopify, WooCommerce, or custom site.",
+        desc: "We configure your checkout forms and integrate Stripe securely into your Amazon, WooCommerce, or custom site.",
       },
       {
         step: "03",
@@ -1217,7 +1217,7 @@ export const servicesData: ServiceDetail[] = [
     ],
     whoIsItFor: [
       "Amazon sellers seeking verified payout integration",
-      "E-commerce store owners (Shopify, WooCommerce, Custom)",
+      "E-commerce business owners & digital brands",
       "Non-resident founders needing global credit card processing",
     ],
     pricingNote: "Professional turnkey account setup and documentation verification.",

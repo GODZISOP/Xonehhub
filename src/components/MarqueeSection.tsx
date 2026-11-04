@@ -16,7 +16,7 @@ export default function MarqueeSection() {
 
   const rowTwoItems = [
     "We Help Brands Get Noticed ➺ ",
-    "Shopify Storefronts ➺ ",
+    "Stripe & Bank Accounts ➺ ",
     "High-Converting Funnels ➺ ",
     "Visual Architecture ➺ ",
     phrase,

@@ -11,7 +11,6 @@ import Footer from "@/components/Footer";
 import {
   ArrowUpRight,
   CheckCircle2,
-  Sparkles,
   ChevronDown,
   ChevronRight,
   MessageCircle,
@@ -63,7 +62,6 @@ export default function ServiceDetailClient({ service }: ServiceDetailClientProp
 
             {/* Badge */}
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-50 border border-purple-200 text-purple-700 text-xs sm:text-sm font-semibold mb-6">
-              <Sparkles className="w-4 h-4 text-purple-600" />
               <span>Guaranteed Non-Resident Identity Verification &amp; Approval</span>
             </div>
 
@@ -476,7 +474,6 @@ export default function ServiceDetailClient({ service }: ServiceDetailClientProp
 
             {/* Badge */}
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-50 border border-purple-200 text-purple-700 text-xs sm:text-sm font-semibold mb-6">
-              <Sparkles className="w-4 h-4 text-purple-600" />
               <span>Guaranteed Amazon Brand Approvals</span>
             </div>
 
@@ -1703,7 +1700,6 @@ export default function ServiceDetailClient({ service }: ServiceDetailClientProp
             <div className="lg:col-span-7">
               <div className="flex items-center gap-2 flex-wrap mb-4">
                 <span className={`inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-widest px-3 py-1.5 rounded-full border ${catColor}`}>
-                  <Sparkles className="w-3 h-3" />
                   {service.category}
                 </span>
                 <span className="text-xs font-mono text-white bg-purple-600 px-3 py-1.5 rounded-full font-bold">
@@ -1745,7 +1741,6 @@ export default function ServiceDetailClient({ service }: ServiceDetailClientProp
                   onClick={() => setQuoteModalOpen(true)}
                   className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-purple-600 hover:bg-purple-700 text-white font-display font-bold text-sm shadow-[0_8px_25px_rgba(124,58,237,0.35)] hover:shadow-[0_12px_35px_rgba(124,58,237,0.5)] transition-all"
                 >
-                  <Sparkles className="w-4 h-4 text-purple-200" />
                   <span>Contact Us</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </button>
