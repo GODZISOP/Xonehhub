@@ -26,9 +26,10 @@ export default function Home() {
   const [quoteModalOpen, setQuoteModalOpen] = useState(false);
 
   useEffect(() => {
+    // Generous fallback timer so preloader completes naturally via onComplete
     const timer = setTimeout(() => {
       setShowPreloader(false);
-    }, 2400);
+    }, 4500);
     return () => clearTimeout(timer);
   }, []);
   const [selectedService, setSelectedService] = useState<string | undefined>(undefined);
