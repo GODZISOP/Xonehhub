@@ -185,9 +185,9 @@ export async function createWhopCheckoutSession(
     cleanMetadata.project_notes = input.notes.slice(0, 250);
   }
 
-  // 1. If a custom amount was provided without a fixed planId, attempt dynamic inline plan creation
+  // 1. If a custom amount was provided without a fixed planId, create a hidden one-time plan first, then create a checkout_configuration
   if (!input.planId && input.customAmount && input.customAmount >= 1) {
-    const dynamicRes = await fetch(`${WHOP_API_BASE}/checkout_configurations`, {
+    const planRes = await fetch(`${WHOP_API_BASE}/plans`, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${apiKey}`,
@@ -196,35 +196,65 @@ export async function createWhopCheckoutSession(
       },
       body: JSON.stringify({
         account_id: accountId,
-        redirect_url: returnUrl,
-        metadata: cleanMetadata,
-        plan: {
-          company_id: accountId,
-          plan_type: "one_time",
-          initial_price: Number(input.customAmount.toFixed(2)),
-          currency: "usd",
-          visibility: "hidden",
-        },
+        product_id: "prod_yVuNtIFkI7NMO",
+        billing_type: "one_time",
+        initial_price: Number(input.customAmount.toFixed(2)),
+        currency: "usd",
+        visibility: "hidden",
+        title: input.serviceTitle.slice(0, 100),
       }),
       cache: "no-store",
     });
 
-    if (dynamicRes.ok) {
-      const data = (await dynamicRes.json()) as WhopApiCheckoutConfigResponse;
+    if (!planRes.ok) {
+      const errJson = await planRes.json().catch(() => null);
+      throw new Error(
+        errJson?.error?.message ||
+          "Unable to create dynamic Whop plan for this amount."
+      );
+    }
+
+    const createdPlan = (await planRes.json()) as {
+      id: string;
+      purchase_url?: string;
+    };
+
+    const ccRes = await fetch(`${WHOP_API_BASE}/checkout_configurations`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({
+        account_id: accountId,
+        variant_id: createdPlan.id,
+        redirect_url: returnUrl,
+        metadata: cleanMetadata,
+      }),
+      cache: "no-store",
+    });
+
+    if (ccRes.ok) {
+      const ccData = (await ccRes.json()) as WhopApiCheckoutConfigResponse;
       return {
-        sessionId: data.id,
-        planId: data.variant?.id || "",
-        purchaseUrl: data.purchase_url,
+        sessionId: ccData.id,
+        planId: createdPlan.id,
+        purchaseUrl: ccData.purchase_url,
         returnUrl,
         mode: "dynamic_amount",
       };
     }
 
-    const errJson = await dynamicRes.json().catch(() => null);
-    const errMsg =
-      errJson?.error?.message ||
-      "Custom dynamic amount requires plan:create permission on your Whop API key. Please select an active package tier or enable plan:create in Whop Developer settings.";
-    throw new Error(errMsg);
+    return {
+      sessionId: createdPlan.id,
+      planId: createdPlan.id,
+      purchaseUrl:
+        createdPlan.purchase_url ||
+        `https://whop.com/checkout/${createdPlan.id}`,
+      returnUrl,
+      mode: "dynamic_amount",
+    };
   }
 
   // 2. Existing Plan ID checkout session creation (strictly validated against account's own plans)
