@@ -55,7 +55,7 @@ export default function PayPage() {
   return (
     <SiteLayout>
       {/* Header Banner */}
-      <section className="relative pt-32 sm:pt-36 pb-12 bg-white border-b border-slate-200 overflow-hidden">
+      <section className="relative pt-24 sm:pt-28 pb-6 sm:pb-8 bg-white border-b border-slate-200 overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_50%_-20%,rgba(124,58,237,0.09),transparent)]" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 md:px-10 z-10">
           {/* Breadcrumb */}
@@ -75,14 +75,13 @@ export default function PayPage() {
                 <ShieldCheck className="w-3.5 h-3.5" />
                 <span>Official Whop Verified Checkout</span>
               </div>
-              <h1 className="font-display font-black text-3xl sm:text-5xl text-[#0f0f17] tracking-tight">
+              <h1 className="font-display font-black text-2xl sm:text-4xl text-[#0f0f17] tracking-tight">
                 Secure Client{" "}
                 <span className="gradient-text-purple">Payment Portal</span>
               </h1>
-              <p className="mt-3 text-slate-600 text-sm sm:text-base max-w-2xl font-light leading-relaxed">
+              <p className="mt-2 text-slate-600 text-xs sm:text-sm max-w-2xl font-light leading-relaxed">
                 Select your X ONE HUB service package below and complete your
-                payment securely without leaving our website. All transactions
-                are protected by Whop&apos;s global PCI-DSS infrastructure.
+                payment securely via Whop&apos;s global PCI-DSS infrastructure.
               </p>
             </div>
           </div>
@@ -90,8 +89,8 @@ export default function PayPage() {
       </section>
 
       {/* Main Checkout Section */}
-      <section className="py-12 sm:py-16 bg-[#faf8ff]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10">
+      <section className="py-8 sm:py-10 bg-[#faf8ff]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 md:px-8">
           <Suspense
             fallback={
               <div className="rounded-3xl bg-white border border-purple-100 p-16 flex flex-col items-center justify-center gap-3 text-slate-500">

@@ -139,20 +139,20 @@ export default function PaymentPortalClient({
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       {/* ── LEFT COLUMN: Order Configuration OR Embedded Whop Checkout ── */}
       <div className="lg:col-span-7">
         {!activeSession ? (
           <form
             onSubmit={handleStartCheckout}
-            className="rounded-3xl bg-white border border-purple-100 shadow-[0_20px_60px_rgba(124,58,237,0.08)] p-6 sm:p-9 space-y-7"
+            className="rounded-2xl bg-white border border-purple-100 shadow-[0_12px_40px_rgba(124,58,237,0.07)] p-5 sm:p-6 space-y-4"
           >
-            <div className="flex items-center justify-between border-b border-slate-100 pb-5">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-3.5">
               <div>
-                <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-purple-600">
+                <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-purple-600">
                   Step 1 of 2 • Billing Details
                 </span>
-                <h2 className="mt-1 font-display font-black text-2xl sm:text-3xl text-[#0f0f17]">
+                <h2 className="mt-0.5 font-display font-black text-xl sm:text-2xl text-[#0f0f17]">
                   Configure Your Order
                 </h2>
               </div>
@@ -686,18 +686,18 @@ export default function PaymentPortalClient({
       </div>
 
       {/* ── RIGHT COLUMN: Order Summary & Trust Guarantees ── */}
-      <div className="lg:col-span-5 space-y-6">
-        <div className="rounded-3xl bg-gradient-to-br from-[#0d0b18] via-[#151029] to-[#0a0910] text-white p-7 sm:p-8 shadow-2xl border border-purple-500/20">
-          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-purple-300 mb-3">
+      <div className="lg:col-span-5 space-y-4">
+        <div className="rounded-2xl bg-gradient-to-br from-[#0d0b18] via-[#151029] to-[#0a0910] text-white p-5 sm:p-6 shadow-xl border border-purple-500/20">
+          <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-widest text-purple-300 mb-2">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Official Merchant Summary</span>
           </div>
 
-          <h3 className="font-display font-black text-xl sm:text-2xl text-white leading-snug">
+          <h3 className="font-display font-black text-lg sm:text-xl text-white leading-snug">
             {selectedService}
           </h3>
 
-          <div className="mt-6 pt-5 border-t border-white/10 space-y-3 text-sm">
+          <div className="mt-4 pt-4 border-t border-white/10 space-y-2.5 text-xs sm:text-sm">
             <div className="flex items-center justify-between text-zinc-300">
               <span>Merchant of Record</span>
               <span className="font-mono font-bold text-white">XONEHUB (Whop Verified)</span>
