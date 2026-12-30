@@ -29,11 +29,12 @@ export default function PayNowButton({
     setLoading(true);
     try {
       const pricing = getServicePrice(serviceSlug);
+      // Try dynamic exact-amount checkout first (requires plan:create on API key)
       const res = await fetch("/api/whop/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          planId: pricing.whopPlanId,
+          customAmount: pricing.price,
           serviceTitle,
         }),
       });
@@ -44,7 +45,21 @@ export default function PayNowButton({
         return;
       }
 
-      // Fallback to hosted checkout for the plan if session creation fails
+      // Fallback to existing plan session if dynamic plan:create isn't enabled yet
+      const fallbackRes = await fetch("/api/whop/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          planId: pricing.whopPlanId,
+          serviceTitle,
+        }),
+      });
+      const fallbackData = await fallbackRes.json();
+      if (fallbackRes.ok && fallbackData?.ok && fallbackData?.session?.purchaseUrl) {
+        window.location.href = fallbackData.session.purchaseUrl;
+        return;
+      }
+
       window.location.href = `https://whop.com/checkout/${pricing.whopPlanId}`;
     } catch {
       const pricing = getServicePrice(serviceSlug);
