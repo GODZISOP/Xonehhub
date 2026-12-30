@@ -311,7 +311,10 @@ export function AnimatedFooter({
         }
       };
       image.onload = init;
-      image.onerror = (err) => console.error("Failed to load ASCII hand:", src, err);
+      image.onerror = () => {
+        // Non-fatal fallback: avoid triggering Next.js dev error overlay if navigation aborts image fetch
+        console.warn("ASCII hand image could not be loaded:", src);
+      };
       image.src = src;
       if (image.complete && image.naturalWidth > 0) init();
     };

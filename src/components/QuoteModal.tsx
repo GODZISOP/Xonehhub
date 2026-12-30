@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import confetti from "canvas-confetti";
-import { X, Send, CheckCircle2, MessageCircle, Mail } from "lucide-react";
+import { X, Send, CheckCircle2, MessageCircle, Mail, CreditCard } from "lucide-react";
 
 interface QuoteModalProps {
   isOpen: boolean;
@@ -237,6 +237,14 @@ export default function QuoteModal({
 
             {/* Direct Connect Options */}
             <div className="mt-8 space-y-3 max-w-md mx-auto">
+              <a
+                href={`/pay${selectedServices[0] ? `?service=${encodeURIComponent(selectedServices[0])}` : ""}`}
+                className="w-full py-3.5 px-6 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-medium text-sm flex items-center justify-center gap-2.5 transition-colors shadow-[0_0_25px_rgba(168,85,247,0.35)]"
+              >
+                <CreditCard className="w-4 h-4" />
+                <span>Proceed to Secure Online Payment (Whop)</span>
+              </a>
+
               <a
                 href={`https://wa.me/923322568950?text=${whatsappMessage}`}
                 target="_blank"

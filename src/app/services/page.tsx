@@ -5,6 +5,8 @@ import Link from "next/link";
 import Image from "next/image";
 import SiteLayout from "@/components/SiteLayout";
 import { servicesData, ServiceDetail } from "@/data/servicesData";
+import { getServicePrice } from "@/data/servicePricing";
+import PayNowButton from "@/components/PayNowButton";
 import {
   ArrowUpRight,
   ShoppingCart,
@@ -209,13 +211,12 @@ function ServiceCard({
   Icon: React.ElementType;
   colors: { bg: string; badge: string; dot: string };
 }) {
+  const pricing = getServicePrice(service.slug);
+
   return (
-    <Link
-      href={`/services/${service.slug}`}
-      className="group flex flex-col rounded-3xl bg-white border border-slate-200 shadow-sm hover:border-purple-300 hover:shadow-[0_15px_40px_rgba(124,58,237,0.12)] transition-all duration-300 overflow-hidden"
-    >
+    <div className="group flex flex-col rounded-3xl bg-white border border-slate-200 shadow-sm hover:border-purple-300 hover:shadow-[0_15px_40px_rgba(124,58,237,0.12)] transition-all duration-300 overflow-hidden">
       {/* Themed Hero Image Banner */}
-      <div className="relative h-44 w-full overflow-hidden bg-slate-900/10">
+      <Link href={`/services/${service.slug}`} className="relative h-44 w-full overflow-hidden bg-slate-900/10 block">
         <Image
           src={service.heroImage}
           alt={service.title}
@@ -241,18 +242,28 @@ function ServiceCard({
             {service.category}
           </span>
         </div>
-      </div>
+      </Link>
 
       {/* Top Band */}
       <div className="px-7 pt-5 pb-4 border-b border-slate-100">
-        <div>
-          <h2 className="font-display font-black text-lg text-[#0f0f17] group-hover:text-purple-700 transition-colors leading-tight">
-            {service.title}
-          </h2>
-          <p className="mt-1.5 text-xs text-slate-600 font-light leading-relaxed line-clamp-2">
-            {service.tagline}
-          </p>
+        <div className="flex items-start justify-between gap-3">
+          <Link href={`/services/${service.slug}`} className="flex-1 min-w-0">
+            <h2 className="font-display font-black text-lg text-[#0f0f17] group-hover:text-purple-700 transition-colors leading-tight">
+              {service.title}
+            </h2>
+          </Link>
+          <div className="shrink-0 text-right">
+            <span className="font-display font-black text-lg text-purple-700 block leading-none">
+              {pricing.formatted}
+            </span>
+            <span className="text-[10px] font-mono text-slate-400 uppercase">
+              {pricing.billingLabel}
+            </span>
+          </div>
         </div>
+        <p className="mt-1.5 text-xs text-slate-600 font-light leading-relaxed line-clamp-2">
+          {service.tagline}
+        </p>
       </div>
 
       {/* Body */}
@@ -267,16 +278,21 @@ function ServiceCard({
         </ul>
 
         {/* Footer */}
-        <div className="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between">
-          <div className="text-xs font-mono text-slate-500">
-            <span className="font-bold text-purple-700">{service.priceBadge}</span>
-          </div>
-          <div className="flex items-center gap-1.5 text-xs font-semibold text-purple-700 group-hover:gap-2.5 transition-all">
+        <div className="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between gap-3">
+          <Link
+            href={`/services/${service.slug}`}
+            className="flex items-center gap-1 text-xs font-semibold text-purple-700 hover:text-purple-900 transition-all"
+          >
             <span>View Details</span>
-            <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-          </div>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </Link>
+          <PayNowButton
+            serviceSlug={service.slug}
+            serviceTitle={service.title}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-purple-600 hover:bg-purple-700 disabled:opacity-70 text-white font-display font-bold text-xs shadow-sm transition-all cursor-pointer"
+          />
         </div>
       </div>
-    </Link>
+    </div>
   );
 }

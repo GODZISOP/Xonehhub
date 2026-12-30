@@ -4,6 +4,8 @@ import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ServiceDetail, servicesData } from "@/data/servicesData";
+import { getServicePrice } from "@/data/servicePricing";
+import PayNowButton from "@/components/PayNowButton";
 import CustomCursor from "@/components/ui/CustomCursor";
 import QuoteModal from "@/components/QuoteModal";
 import Navbar from "@/components/Navbar";
@@ -21,6 +23,7 @@ import {
   Receipt,
   Unlock,
   Check,
+  CreditCard,
 } from "lucide-react";
 
 interface ServiceDetailClientProps {
@@ -1736,13 +1739,19 @@ export default function ServiceDetailClient({ service }: ServiceDetailClientProp
               </div>
 
               {/* CTA Buttons */}
-              <div className="mt-8 flex flex-wrap gap-4">
+              <div className="mt-8 flex flex-wrap gap-3.5">
+                <PayNowButton
+                  serviceSlug={service.slug}
+                  serviceTitle={service.title}
+                  label={`Pay Now (${getServicePrice(service.slug).formatted})`}
+                  iconSize="w-4 h-4"
+                  className="inline-flex items-center gap-2 px-7 py-4 rounded-full bg-purple-600 hover:bg-purple-700 disabled:opacity-70 text-white font-display font-bold text-sm shadow-[0_8px_25px_rgba(124,58,237,0.35)] hover:shadow-[0_12px_35px_rgba(124,58,237,0.5)] transition-all cursor-pointer"
+                />
                 <button
                   onClick={() => setQuoteModalOpen(true)}
-                  className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-purple-600 hover:bg-purple-700 text-white font-display font-bold text-sm shadow-[0_8px_25px_rgba(124,58,237,0.35)] hover:shadow-[0_12px_35px_rgba(124,58,237,0.5)] transition-all"
+                  className="inline-flex items-center gap-2 px-6 py-4 rounded-full bg-purple-50 hover:bg-purple-100 border border-purple-200 text-purple-800 font-display font-bold text-sm transition-all"
                 >
-                  <span>Contact Us</span>
-                  <ArrowUpRight className="w-4 h-4" />
+                  <span>Get Quote</span>
                 </button>
                 <a
                   href="https://wa.me/923322568950"
@@ -1957,14 +1966,21 @@ export default function ServiceDetailClient({ service }: ServiceDetailClientProp
                   </div>
 
                   <div className="space-y-2.5">
+                    <PayNowButton
+                      serviceSlug={service.slug}
+                      serviceTitle={service.title}
+                      label={`Pay Now — ${getServicePrice(service.slug).formatted}`}
+                      iconSize="w-4 h-4"
+                      className="w-full py-3.5 rounded-xl bg-purple-500 hover:bg-purple-400 disabled:opacity-70 text-white font-display font-bold text-sm flex items-center justify-center gap-2 shadow-[0_4px_20px_rgba(124,58,237,0.4)] transition-all hover:scale-[1.02] cursor-pointer"
+                    />
                     <a
                       href={`https://wa.me/923322568950?text=${encodeURIComponent(`Hi Xonehub, I want to get started with ${service.title}.`)}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full py-3.5 rounded-xl bg-purple-500 hover:bg-purple-400 text-white font-display font-bold text-sm flex items-center justify-center gap-2 shadow-[0_4px_20px_rgba(124,58,237,0.4)] transition-all hover:scale-[1.02]"
+                      className="w-full py-3 rounded-xl bg-emerald-600/90 hover:bg-emerald-500 text-white font-display font-bold text-xs flex items-center justify-center gap-2 transition-all"
                     >
                       <span>Get Started on WhatsApp</span>
-                      <ArrowUpRight className="w-4 h-4" />
+                      <ArrowUpRight className="w-3.5 h-3.5" />
                     </a>
                     <button
                       onClick={() => setQuoteModalOpen(true)}

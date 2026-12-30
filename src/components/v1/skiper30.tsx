@@ -5,6 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
 import Lenis from "lenis";
+import { getServicePrice } from "@/data/servicePricing";
+import PayNowButton from "@/components/PayNowButton";
 import {
   ArrowUpRight,
   CheckCircle2,
@@ -297,22 +299,25 @@ function ParallaxCardItem({
 
       {/* Card Action Footer */}
       <div className="p-3 xs:p-4 sm:p-6 pt-0 flex flex-col xs:flex-row items-stretch xs:items-center justify-between gap-1.5 xs:gap-2">
-        <Link
-          href={`/services/${service.slug}`}
-          className="text-xs font-semibold text-purple-700 hover:text-purple-900 flex items-center gap-1 group/link"
-        >
-          <span>Full Details</span>
-          <ArrowUpRight className="w-3.5 h-3.5 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform" />
-        </Link>
-
-        {onSelect && (
-          <button
-            onClick={() => onSelect(service.title)}
-            className="px-3.5 py-1.5 rounded-full bg-purple-600 hover:bg-purple-700 text-white font-semibold text-xs tracking-wide transition-all shadow-sm"
+        <div className="flex items-center gap-2">
+          <span className="font-display font-black text-sm sm:text-base text-purple-700">
+            {getServicePrice(service.slug).formatted}
+          </span>
+          <Link
+            href={`/services/${service.slug}`}
+            className="text-xs font-semibold text-slate-600 hover:text-purple-900 flex items-center gap-0.5 group/link"
           >
-            Get Quote
-          </button>
-        )}
+            <span>Details</span>
+            <ArrowUpRight className="w-3 h-3 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform" />
+          </Link>
+        </div>
+
+        <PayNowButton
+          serviceSlug={service.slug}
+          serviceTitle={service.title}
+          iconSize="w-3 h-3"
+          className="inline-flex items-center justify-center gap-1 px-3.5 py-1.5 rounded-full bg-purple-600 hover:bg-purple-700 disabled:opacity-70 text-white font-semibold text-xs tracking-wide transition-all shadow-sm cursor-pointer"
+        />
       </div>
     </div>
   );

@@ -1,0 +1,268 @@
+import "server-only";
+
+/**
+ * Strictly server-only Whop configuration & API helper.
+ * Importing this file in any Client Component will fail at build time
+ * via `server-only`, guaranteeing zero secret leakage to the browser bundle.
+ */
+
+const WHOP_API_BASE = "https://api.whop.com/api/v1";
+
+export function getWhopServerConfig() {
+  const apiKey = process.env.WHOP_API_KEY?.trim();
+  const accountId = process.env.WHOP_ACCOUNT_ID?.trim();
+  const webhookSecret = process.env.WHOP_WEBHOOK_SECRET?.trim() || "";
+  const siteUrl = (
+    process.env.NEXT_PUBLIC_SITE_URL || "https://xonehub.com"
+  ).replace(/\/$/, "");
+
+  if (!apiKey || !accountId) {
+    throw new Error(
+      "Missing WHOP_API_KEY or WHOP_ACCOUNT_ID in server environment variables."
+    );
+  }
+
+  return {
+    apiKey,
+    accountId,
+    webhookSecret,
+    siteUrl,
+  };
+}
+
+export interface SafeWhopPlan {
+  id: string;
+  productTitle: string;
+  productId: string;
+  title: string;
+  description: string | null;
+  amount: number;
+  formattedPrice: string;
+  currency: string;
+  billingType: string;
+}
+
+interface WhopApiPlanItem {
+  id: string;
+  visibility?: string;
+  billing_type?: string;
+  release_method?: string;
+  currency?: string;
+  title?: string | null;
+  description?: string | null;
+  initial_price?: number;
+  formatted_price?: string;
+  product?: {
+    id: string;
+    title: string;
+  } | null;
+}
+
+interface WhopApiCheckoutConfigResponse {
+  id: string;
+  purchase_url: string;
+  redirect_url: string | null;
+  variant?: {
+    id: string;
+    initial_price?: number;
+    currency?: string;
+  };
+}
+
+/**
+ * Fetches live plans from Whop for the configured business account
+ * and strips all internal fields so only safe display metadata is returned.
+ */
+export async function listSafeWhopPlans(): Promise<SafeWhopPlan[]> {
+  const { apiKey, accountId } = getWhopServerConfig();
+
+  const url = `${WHOP_API_BASE}/plans?account_id=${encodeURIComponent(
+    accountId
+  )}&first=50`;
+
+  const res = await fetch(url, {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      Accept: "application/json",
+    },
+    cache: "no-store",
+  });
+
+  if (!res.ok) {
+    const errText = await res.text().catch(() => "Unknown Whop error");
+    console.error("[Whop] Failed to fetch plans:", res.status, errText);
+    throw new Error("Unable to load payment plans from Whop.");
+  }
+
+  const json = (await res.json()) as { data?: WhopApiPlanItem[] };
+  const items = Array.isArray(json.data) ? json.data : [];
+
+  return items
+    .filter((item) => item.release_method === "buy_now" && (item.initial_price ?? 0) > 0)
+    .map((item) => {
+      const productTitle = item.product?.title || "X ONE HUB Service";
+      const displayTitle =
+        item.title?.trim() ||
+        (item.description?.trim() && item.description.trim() !== "www.xonehub.com"
+          ? `${productTitle} — ${item.description.trim()}`
+          : productTitle);
+
+      const amount = Number(item.initial_price ?? 0);
+
+      return {
+        id: item.id,
+        productId: item.product?.id || "",
+        productTitle,
+        title: displayTitle,
+        description: item.description || null,
+        amount,
+        formattedPrice:
+          item.formatted_price ||
+          new Intl.NumberFormat("en-US", {
+            style: "currency",
+            currency: (item.currency || "usd").toUpperCase(),
+          }).format(amount),
+        currency: (item.currency || "usd").toUpperCase(),
+        billingType: item.billing_type || "one_time",
+      };
+    });
+}
+
+export interface CreateCheckoutSessionInput {
+  planId?: string;
+  customAmount?: number;
+  serviceTitle: string;
+  clientName?: string;
+  clientEmail?: string;
+  clientPhone?: string;
+  notes?: string;
+  originUrl?: string;
+}
+
+export interface CreatedCheckoutSession {
+  sessionId: string;
+  planId: string;
+  purchaseUrl: string;
+  returnUrl: string;
+  mode: "embedded_session" | "dynamic_amount";
+}
+
+/**
+ * Creates a secure server-side Whop Checkout Configuration (`ch_...`).
+ * - First attempts dynamic inline pricing if `customAmount` is requested (works automatically once `plan:create` scope is enabled on the API key).
+ * - Otherwise creates a verified `checkout_configuration` for an existing `plan_...` ID with full client & service metadata attached.
+ */
+export async function createWhopCheckoutSession(
+  input: CreateCheckoutSessionInput
+): Promise<CreatedCheckoutSession> {
+  const { apiKey, accountId, siteUrl } = getWhopServerConfig();
+  // Whop strictly requires redirect_url / returnUrl to start with https://
+  const baseOrigin =
+    input.originUrl && input.originUrl.startsWith("https://")
+      ? input.originUrl.replace(/\/$/, "")
+      : siteUrl;
+  const returnUrl = `${baseOrigin}/pay/success?service=${encodeURIComponent(
+    input.serviceTitle
+  )}`;
+
+  const cleanMetadata: Record<string, string> = {
+    source: "xonehub.com",
+    service_title: input.serviceTitle.slice(0, 120),
+  };
+
+  if (input.clientName) {
+    cleanMetadata.client_name = input.clientName.slice(0, 100);
+  }
+  if (input.clientEmail) {
+    cleanMetadata.client_email = input.clientEmail.slice(0, 120);
+  }
+
+  if (input.clientPhone) {
+    cleanMetadata.client_phone = input.clientPhone.slice(0, 40);
+  }
+  if (input.notes) {
+    cleanMetadata.project_notes = input.notes.slice(0, 250);
+  }
+
+  // 1. If a custom amount was provided without a fixed planId, attempt dynamic inline plan creation
+  if (!input.planId && input.customAmount && input.customAmount >= 1) {
+    const dynamicRes = await fetch(`${WHOP_API_BASE}/checkout_configurations`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({
+        account_id: accountId,
+        redirect_url: returnUrl,
+        metadata: cleanMetadata,
+        plan: {
+          company_id: accountId,
+          plan_type: "one_time",
+          initial_price: Number(input.customAmount.toFixed(2)),
+          currency: "usd",
+          visibility: "hidden",
+        },
+      }),
+      cache: "no-store",
+    });
+
+    if (dynamicRes.ok) {
+      const data = (await dynamicRes.json()) as WhopApiCheckoutConfigResponse;
+      return {
+        sessionId: data.id,
+        planId: data.variant?.id || "",
+        purchaseUrl: data.purchase_url,
+        returnUrl,
+        mode: "dynamic_amount",
+      };
+    }
+
+    const errJson = await dynamicRes.json().catch(() => null);
+    const errMsg =
+      errJson?.error?.message ||
+      "Custom dynamic amount requires plan:create permission on your Whop API key. Please select an active package tier or enable plan:create in Whop Developer settings.";
+    throw new Error(errMsg);
+  }
+
+  // 2. Existing Plan ID checkout session creation (strictly validated against account's own plans)
+  if (!input.planId || !/^plan_[A-Za-z0-9]+$/.test(input.planId)) {
+    throw new Error("Invalid Whop plan identifier.");
+  }
+
+  const res = await fetch(`${WHOP_API_BASE}/checkout_configurations`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      "Content-Type": "application/json",
+      Accept: "application/json",
+    },
+    body: JSON.stringify({
+      account_id: accountId,
+      variant_id: input.planId,
+      redirect_url: returnUrl,
+      metadata: cleanMetadata,
+    }),
+    cache: "no-store",
+  });
+
+  if (!res.ok) {
+    const errJson = await res.json().catch(() => null);
+    console.error("[Whop] Checkout session error:", res.status, errJson);
+    throw new Error(
+      errJson?.error?.message || "Failed to initialize secure Whop checkout session."
+    );
+  }
+
+  const data = (await res.json()) as WhopApiCheckoutConfigResponse;
+
+  return {
+    sessionId: data.id,
+    planId: data.variant?.id || input.planId,
+    purchaseUrl: data.purchase_url,
+    returnUrl,
+    mode: "embedded_session",
+  };
+}
