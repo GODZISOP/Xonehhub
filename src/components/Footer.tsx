@@ -4,7 +4,6 @@ import React from "react";
 import Image from "next/image";
 import { ArrowUp, Mail, Phone, MessageCircle, MapPin } from "lucide-react";
 import AnimatedFooter from "@/components/ui/animated-footer";
-import PayNowButton from "@/components/PayNowButton";
 
 interface FooterProps {
   onOpenQuote: () => void;
@@ -53,19 +52,13 @@ export default function Footer({ onOpenQuote }: FooterProps) {
               Crafting category-defining brand identities, high-converting digital storefronts, and performance marketing architectures for visionary founders worldwide.
             </p>
 
-            <div className="pt-2 flex flex-wrap items-center gap-3">
+            <div className="pt-2 flex items-center gap-3">
               <button
                 onClick={onOpenQuote}
                 className="px-5 py-2.5 rounded-full bg-purple-600 hover:bg-purple-500 text-white font-medium text-xs flex items-center gap-2 shadow-[0_0_20px_rgba(147,51,234,0.35)] transition-colors"
               >
                 <span>Contact Us</span>
               </button>
-              <PayNowButton
-                serviceSlug="test-1-usd"
-                serviceTitle="X ONE HUB — $1.00 Test Payment"
-                label="Test $1.00 Pay"
-                className="px-4 py-2.5 rounded-full border border-purple-500/40 bg-purple-500/10 hover:bg-purple-500/20 text-purple-200 font-medium text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
-              />
               <a
                 href="https://wa.me/923322568950"
                 target="_blank"
