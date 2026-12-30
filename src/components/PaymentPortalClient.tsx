@@ -240,113 +240,35 @@ export default function PaymentPortalClient({
               </select>
             </div>
 
-            {/* 2. Select Payment Tier / Package */}
+            {/* 2. Custom Amount (USD) */}
             <div>
-              <div className="flex items-center justify-between mb-2.5">
+              <div className="flex items-center justify-between mb-2">
                 <label className="block text-xs font-mono font-bold uppercase tracking-wider text-slate-600">
-                  2. Select Payment Package (USD) *
+                  2. Enter Amount to Pay (USD) *
                 </label>
                 <span className="text-[11px] font-mono text-purple-600 font-semibold">
                   Powered by Whop Payments
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {plans.map((plan) => {
-                  const isSelected = selectedPlanId === plan.id;
-                  return (
-                    <button
-                      type="button"
-                      key={plan.id}
-                      onClick={() => setSelectedPlanId(plan.id)}
-                      className={`text-left p-4 rounded-2xl border transition-all relative ${
-                        isSelected
-                          ? "bg-purple-50/90 border-purple-600 shadow-[0_6px_20px_rgba(124,58,237,0.14)]"
-                          : "bg-white border-slate-200 hover:border-purple-300"
-                      }`}
-                    >
-                      <div className="flex items-start justify-between gap-2">
-                        <span className="font-display font-black text-xl text-[#0f0f17]">
-                          {plan.formattedPrice}
-                        </span>
-                        <span
-                          className={`w-4 h-4 rounded-full border flex items-center justify-center mt-1 shrink-0 ${
-                            isSelected
-                              ? "border-purple-600 bg-purple-600 text-white"
-                              : "border-slate-300"
-                          }`}
-                        >
-                          {isSelected && <span className="w-1.5 h-1.5 rounded-full bg-white" />}
-                        </span>
-                      </div>
-                      <p className="mt-1 text-xs font-semibold text-slate-800 line-clamp-1">
-                        {plan.title}
-                      </p>
-                      <span className="mt-1 inline-block text-[10px] font-mono uppercase tracking-wider text-purple-700 bg-purple-100/80 px-2 py-0.5 rounded-md">
-                        {plan.billingType === "one_time" ? "One-Time Payment" : "Subscription"}
-                      </span>
-                    </button>
-                  );
-                })}
-
-                {/* Custom Amount Option */}
-                <button
-                  type="button"
-                  onClick={() => setSelectedPlanId("custom")}
-                  className={`text-left p-4 rounded-2xl border transition-all relative ${
-                    isCustomMode
-                      ? "bg-purple-50/90 border-purple-600 shadow-[0_6px_20px_rgba(124,58,237,0.14)]"
-                      : "bg-white border-slate-200 hover:border-purple-300"
-                  }`}
-                >
-                  <div className="flex items-start justify-between gap-2">
-                    <span className="font-display font-black text-lg text-[#0f0f17]">
-                      Custom Amount
-                    </span>
-                    <span
-                      className={`w-4 h-4 rounded-full border flex items-center justify-center mt-1 shrink-0 ${
-                        isCustomMode
-                          ? "border-purple-600 bg-purple-600 text-white"
-                          : "border-slate-300"
-                      }`}
-                    >
-                      {isCustomMode && <span className="w-1.5 h-1.5 rounded-full bg-white" />}
-                    </span>
-                  </div>
-                  <p className="mt-1 text-xs font-semibold text-slate-700">
-                    Enter any agreed USD amount
-                  </p>
-                  <span className="mt-1 inline-block text-[10px] font-mono uppercase tracking-wider text-purple-700 bg-purple-100/80 px-2 py-0.5 rounded-md">
-                    Dynamic USD Invoice
-                  </span>
-                </button>
+              <div className="relative">
+                <span className="absolute left-4 top-1/2 -translate-y-1/2 font-display font-bold text-slate-500">
+                  $
+                </span>
+                <input
+                  type="number"
+                  min="1"
+                  step="0.01"
+                  required
+                  value={customAmount}
+                  onChange={(e) => setCustomAmount(e.target.value)}
+                  placeholder="e.g. 500.00"
+                  className="w-full pl-8 pr-16 py-3 rounded-xl bg-[#faf8ff] border border-purple-200 text-[#0f0f17] font-mono font-bold text-sm focus:outline-none focus:border-purple-600 focus:bg-white transition-colors"
+                />
+                <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-mono text-slate-400">
+                  USD
+                </span>
               </div>
-
-              {isCustomMode && (
-                <div className="mt-3 p-4 rounded-2xl bg-[#faf8ff] border border-purple-200">
-                  <label className="block text-xs font-mono font-bold uppercase tracking-wider text-purple-800 mb-1.5">
-                    Enter Amount to Pay (USD) *
-                  </label>
-                  <div className="relative">
-                    <span className="absolute left-4 top-1/2 -translate-y-1/2 font-display font-bold text-slate-500">
-                      $
-                    </span>
-                    <input
-                      type="number"
-                      min="1"
-                      step="0.01"
-                      required={isCustomMode}
-                      value={customAmount}
-                      onChange={(e) => setCustomAmount(e.target.value)}
-                      placeholder="e.g. 500.00"
-                      className="w-full pl-8 pr-16 py-3 rounded-xl bg-white border border-purple-200 text-[#0f0f17] font-mono font-bold text-sm focus:outline-none focus:border-purple-600"
-                    />
-                    <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-mono text-slate-400">
-                      USD
-                    </span>
-                  </div>
-                </div>
-              )}
             </div>
 
             {/* 3. Client Information */}
