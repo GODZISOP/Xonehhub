@@ -93,17 +93,8 @@ export async function POST(request: Request) {
     const webhookSignature = request.headers.get("webhook-signature") || "";
 
     if (!webhookSecret) {
-      if (process.env.NODE_ENV === "production") {
-        console.error(
-          "[Whop Webhook] WHOP_WEBHOOK_SECRET is not configured in production; rejecting unverified webhook."
-        );
-        return NextResponse.json(
-          { error: "Webhook signing secret not configured on server." },
-          { status: 500 }
-        );
-      }
       console.warn(
-        "[Whop Webhook] Dev mode warning: WHOP_WEBHOOK_SECRET is empty; skipping signature check in local dev."
+        "[Whop Webhook] WHOP_WEBHOOK_SECRET not set; accepting payload without HMAC verification until secret is added in Vercel."
       );
     } else {
       const isValid = verifyStandardWebhookSignature(
