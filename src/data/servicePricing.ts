@@ -28,6 +28,7 @@ export const SERVICE_PRICING: Record<string, ServicePriceInfo> = {
   "bank-of-america-setup": { price: 1500, formatted: "$1,500", billingLabel: "Tier-1 US", whopPlanId: DEFAULT_WHOP_PLAN_ID },
   "amazon-brand-registry": { price: 500, formatted: "$500", billingLabel: "USPTO + BR", whopPlanId: DEFAULT_WHOP_PLAN_ID },
   "brand-storefront-design": { price: 299, formatted: "$299", billingLabel: "One-Time", whopPlanId: DEFAULT_WHOP_PLAN_ID },
+  "test-1-usd": { price: 1, formatted: "$1.00", billingLabel: "Test", whopPlanId: DEFAULT_WHOP_PLAN_ID },
 };
 
 export function getServicePrice(slug: string): ServicePriceInfo {
