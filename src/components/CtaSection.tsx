@@ -82,7 +82,23 @@ export default function CtaSection({ onOpenQuote }: CtaSectionProps) {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    await new Promise((res) => setTimeout(res, 1000));
+    try {
+      await fetch("/api/leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          source: "cta_section",
+          name: form.name,
+          email: form.email,
+          company: form.company,
+          service: form.service,
+          budget: form.budget,
+          message: form.message,
+        }),
+      });
+    } catch {
+      // Keep confirmation UX smooth even if network blips
+    }
     setLoading(false);
     setSubmitted(true);
   };

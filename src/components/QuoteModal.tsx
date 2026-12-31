@@ -47,9 +47,27 @@ export default function QuoteModal({
     );
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitted(true);
+
+    try {
+      await fetch("/api/leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          source: "quote_modal",
+          name,
+          email,
+          phone,
+          services: selectedServices,
+          budget,
+          message: details,
+        }),
+      });
+    } catch {
+      // Non-blocking save
+    }
 
     try {
       confetti({

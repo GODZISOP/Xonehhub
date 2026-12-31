@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import crypto from "node:crypto";
 import { getWhopServerConfig } from "@/lib/whop";
+import { recordWhopWebhookEvent } from "@/lib/supabase";
 
 /**
  * Cryptographic Standard Webhooks (HMAC-SHA256) verification for Whop Webhooks.
@@ -191,6 +192,18 @@ export async function POST(request: Request) {
       default: {
         console.info(`[Whop Webhook] Event received: ${eventType}`);
       }
+    }
+
+    // Persist webhook event & payment state to Supabase (non-blocking)
+    try {
+      await recordWhopWebhookEvent({
+        webhookId,
+        eventType,
+        data,
+        rawEvent: event,
+      });
+    } catch (dbErr) {
+      console.warn("[Whop Webhook] Non-fatal Supabase log error:", dbErr);
     }
 
     return NextResponse.json({ received: true }, { status: 200 });

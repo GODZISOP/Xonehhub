@@ -9,6 +9,7 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.121.0",
     "@types/canvas-confetti": "^1.9.0",
     "@whop/checkout": "^0.7.0",
     "canvas-confetti": "^1.9.4",

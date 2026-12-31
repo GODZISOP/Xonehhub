@@ -85,6 +85,15 @@ export default function PaymentPortalClient({
       if (!Number.isFinite(parsed) || parsed < 1) {
         throw new Error("Please enter a valid amount in USD ($1.00+).");
       }
+      if (!clientName.trim() || clientName.trim().length < 2) {
+        throw new Error("Please enter your full legal or business name.");
+      }
+      if (!clientEmail.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clientEmail.trim())) {
+        throw new Error("Please enter a valid email address.");
+      }
+      if (!clientPhone.trim() || clientPhone.trim().length < 6) {
+        throw new Error("Please enter your WhatsApp / phone number.");
+      }
 
       const res = await fetch("/api/whop/checkout", {
         method: "POST",
@@ -248,10 +257,11 @@ export default function PaymentPortalClient({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div>
                 <label className="block text-[11px] font-mono font-bold uppercase tracking-wider text-slate-600 mb-1">
-                  WhatsApp Number (Recommended)
+                  WhatsApp Number *
                 </label>
                 <input
                   type="tel"
+                  required
                   value={clientPhone}
                   onChange={(e) => setClientPhone(e.target.value)}
                   placeholder="+1 / +44 / +92 ..."
@@ -274,11 +284,32 @@ export default function PaymentPortalClient({
             </div>
 
             {errorMessage && (
-              <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-start gap-2.5">
-                <AlertCircle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
-                <div>
-                  <p className="font-semibold">Unable to start checkout</p>
-                  <p className="text-red-600/90">{errorMessage}</p>
+              <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs space-y-2.5">
+                <div className="flex items-start gap-2.5">
+                  <AlertCircle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
+                  <div>
+                    <p className="font-semibold">Unable to start checkout</p>
+                    <p className="text-red-600/90">{errorMessage}</p>
+                  </div>
+                </div>
+                <div className="flex flex-wrap items-center gap-2 pl-6">
+                  <button
+                    type="submit"
+                    disabled={isGenerating}
+                    className="px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white font-semibold text-[11px] cursor-pointer"
+                  >
+                    Retry Payment
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setErrorMessage(null);
+                      setActiveSession(null);
+                    }}
+                    className="px-3 py-1.5 rounded-lg bg-white border border-red-200 text-red-700 hover:bg-red-100 font-semibold text-[11px] cursor-pointer"
+                  >
+                    Cancel / Reset
+                  </button>
                 </div>
               </div>
             )}
@@ -319,6 +350,16 @@ export default function PaymentPortalClient({
                   <Lock className="w-3 h-3" />
                   <span>Session: {activeSession.sessionId.slice(0, 12)}...</span>
                 </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveSession(null);
+                    setErrorMessage(null);
+                  }}
+                  className="text-[11px] font-mono font-bold text-red-600 hover:text-red-700 bg-red-50 border border-red-200 px-2.5 py-1 rounded-full cursor-pointer"
+                >
+                  Cancel Checkout
+                </button>
               </div>
             </div>
 

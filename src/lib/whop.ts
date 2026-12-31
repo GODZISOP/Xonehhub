@@ -69,6 +69,67 @@ interface WhopApiCheckoutConfigResponse {
   };
 }
 
+export interface WhopApiPaymentRecord {
+  id: string;
+  status?: string;
+  substatus?: string;
+  currency?: string;
+  payment_method_type?: string | null;
+  payment_instrument?: {
+    payment_method_type?: string | null;
+    display_name?: string | null;
+    card?: { brand?: string | null; last4?: string | null } | null;
+  } | null;
+  total?:
+    | number
+    | {
+        amount?: string | number;
+        currency?: string;
+      };
+  user?: {
+    id?: string;
+    username?: string;
+    name?: string | null;
+    email?: string | null;
+  } | null;
+  member?: {
+    id?: string;
+    name?: string | null;
+    email?: string | null;
+  } | null;
+  plan?: { id?: string } | null;
+  metadata?: Record<string, unknown> | null;
+  created_at?: string;
+}
+
+/**
+ * Fetches historical & recent payments from Whop for the configured business account.
+ */
+export async function listWhopPayments(first = 50): Promise<WhopApiPaymentRecord[]> {
+  const { apiKey, accountId } = getWhopServerConfig();
+
+  const url = `${WHOP_API_BASE}/payments?account_id=${encodeURIComponent(
+    accountId
+  )}&first=${first}`;
+
+  const res = await fetch(url, {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      Accept: "application/json",
+    },
+    cache: "no-store",
+  });
+
+  if (!res.ok) {
+    const errText = await res.text().catch(() => "Unknown Whop error");
+    throw new Error(`Unable to fetch Whop payments (${res.status}): ${errText}`);
+  }
+
+  const json = (await res.json()) as { data?: WhopApiPaymentRecord[] };
+  return Array.isArray(json.data) ? json.data : [];
+}
+
 /**
  * Fetches live plans from Whop for the configured business account
  * and strips all internal fields so only safe display metadata is returned.

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createWhopCheckoutSession } from "@/lib/whop";
+import { recordInitiatedCheckout } from "@/lib/supabase";
 
 // Simple in-memory rate limit guard per IP (max 20 checkout generations per minute)
 const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
@@ -69,9 +70,23 @@ export async function POST(request: Request) {
         ? Number(body.customAmount)
         : undefined;
 
-    if (clientEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clientEmail)) {
+    if (!clientName || clientName.length < 2) {
+      return NextResponse.json(
+        { ok: false, error: "Please enter your full legal or business name." },
+        { status: 400 }
+      );
+    }
+
+    if (!clientEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clientEmail)) {
       return NextResponse.json(
         { ok: false, error: "Please enter a valid email address." },
+        { status: 400 }
+      );
+    }
+
+    if (!clientPhone || clientPhone.length < 6) {
+      return NextResponse.json(
+        { ok: false, error: "Please enter your WhatsApp or phone number." },
         { status: 400 }
       );
     }
@@ -100,6 +115,22 @@ export async function POST(request: Request) {
       notes,
       originUrl,
     });
+
+    // Save checkout initiation in Supabase (non-blocking)
+    try {
+      await recordInitiatedCheckout({
+        whopCheckoutId: session.sessionId,
+        whopPlanId: session.planId,
+        amountUsd: customAmount,
+        serviceTitle,
+        clientName,
+        clientEmail,
+        clientPhone,
+        notes,
+      });
+    } catch (dbErr) {
+      console.warn("[Whop Checkout] Non-fatal Supabase log error:", dbErr);
+    }
 
     return NextResponse.json(
       {
