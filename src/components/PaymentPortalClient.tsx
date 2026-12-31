@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { servicesData } from "@/data/servicesData";
+import { PARENT_SERVICE_HUBS } from "@/data/serviceCatalog";
 import {
   ShieldCheck,
   Lock,
@@ -37,18 +38,22 @@ interface PaymentPortalClientProps {
 export default function PaymentPortalClient({
   initialService,
 }: PaymentPortalClientProps) {
-  const [customAmount, setCustomAmount] = useState<string>("100");
+  const [customAmount, setCustomAmount] = useState<string>("");
   const [selectedService, setSelectedService] = useState<string>(() => {
     if (initialService) {
+      const lower = initialService.toLowerCase();
+      const foundHub = PARENT_SERVICE_HUBS.find(
+        (h) => h.slug === lower || h.title.toLowerCase() === lower
+      );
+      if (foundHub) return foundHub.title;
+
       const found = servicesData.find(
-        (s) =>
-          s.slug === initialService.toLowerCase() ||
-          s.title.toLowerCase() === initialService.toLowerCase()
+        (s) => s.slug === lower || s.title.toLowerCase() === lower
       );
       if (found) return found.title;
       return initialService;
     }
-    return servicesData[0]?.title || "Wyoming LLC Formation";
+    return "Amazon Account Creation";
   });
 
   const [clientName, setClientName] = useState("");
@@ -158,11 +163,20 @@ export default function PaymentPortalClient({
                 onChange={(e) => setSelectedService(e.target.value)}
                 className="w-full px-3.5 py-2.5 rounded-xl bg-[#faf8ff] border border-purple-200 text-[#0f0f17] font-medium text-sm focus:outline-none focus:border-purple-600 transition-colors"
               >
-                {servicesData.map((svc) => (
-                  <option key={svc.slug} value={svc.title}>
-                    {svc.number}. {svc.title} ({svc.category})
-                  </option>
-                ))}
+                <optgroup label="Core Service Pillars">
+                  {PARENT_SERVICE_HUBS.map((hub) => (
+                    <option key={hub.slug} value={hub.title}>
+                      {hub.title} ({hub.category})
+                    </option>
+                  ))}
+                </optgroup>
+                <optgroup label="Specific Services">
+                  {servicesData.map((svc) => (
+                    <option key={svc.slug} value={svc.title}>
+                      {svc.number}. {svc.title} ({svc.category})
+                    </option>
+                  ))}
+                </optgroup>
                 <option value="Custom Retainer / Agency Invoice">
                   Custom Retainer / Agency Invoice
                 </option>
@@ -191,7 +205,7 @@ export default function PaymentPortalClient({
                   required
                   value={customAmount}
                   onChange={(e) => setCustomAmount(e.target.value)}
-                  placeholder="e.g. 500.00"
+                  placeholder="Enter amount e.g. 500"
                   className="w-full pl-8 pr-14 py-2.5 rounded-xl bg-[#faf8ff] border border-purple-200 text-[#0f0f17] font-mono font-bold text-sm focus:outline-none focus:border-purple-600 focus:bg-white transition-colors"
                 />
                 <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-mono text-slate-400">

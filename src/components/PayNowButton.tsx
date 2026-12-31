@@ -16,7 +16,7 @@ export default function PayNowButton({
   serviceSlug,
   serviceTitle,
   className = "",
-  label = "Pay Now",
+  label = "Proceed to Checkout",
   iconSize = "w-3.5 h-3.5",
 }: PayNowButtonProps) {
   void serviceTitle;

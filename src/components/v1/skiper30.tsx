@@ -3,291 +3,96 @@
 import React, { useRef, useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform, MotionValue } from "framer-motion";
 import Lenis from "lenis";
-import { getServicePrice } from "@/data/servicePricing";
-import PayNowButton from "@/components/PayNowButton";
+import { CORE_SERVICES, CoreServicePillar } from "@/data/serviceCatalog";
 import {
   ArrowUpRight,
   CheckCircle2,
   FileCheck2,
   ShoppingCart,
-  Package,
-  BarChart3,
   Building2,
-  Code2,
-  ShieldCheck,
-  TrendingUp,
-  Camera,
-  Palette,
+  Tag,
   Briefcase,
-  CreditCard,
+  Landmark,
 } from "lucide-react";
 
-// Service data structure for Oliver Parallax
-export interface ParallaxServiceItem {
-  id: string;
-  slug: string;
-  number: string;
-  category: string;
-  title: string;
-  tagline: string;
-  description: string;
-  image: string;
-  icon: React.ElementType;
-  highlight: string;
-  tags: string[];
-  capabilities: string[];
-}
+const ICON_MAP: Record<string, React.ElementType> = {
+  "amazon-account-creation": ShoppingCart,
+  "account-management": Briefcase,
+  "bank-account-creation": Landmark,
+  "llc-formation": Building2,
+  "brand-approvals": Tag,
+  "trademark-brand-registry": FileCheck2,
+};
 
-export const defaultParallaxServices: ParallaxServiceItem[] = [
-  // ── Column 1: Amazon Scaling ──
-  {
-    id: "account-creation",
-    slug: "amazon-account-creation",
-    number: "01",
-    category: "Amazon Growth",
-    title: "Amazon Account Creation",
-    tagline: "End-to-end verified Amazon Seller Central registration",
-    description: "Verified business registration, EIN tax details, utility bills, and video verification support.",
-    image: "/images/amazon-account-creation.jpg",
-    icon: ShoppingCart,
-    highlight: "Guaranteed Setup",
-    tags: ["Seller Central", "EIN & Tax Help", "100% Compliant"],
-    capabilities: ["Full account verification", "Tax document assistance", "Video onboarding call prep"],
-  },
-  {
-    id: "amazon-ppc",
-    slug: "amazon-ppc-management",
-    number: "02",
-    category: "Amazon Growth",
-    title: "Amazon PPC Advertising",
-    tagline: "Lower your ad costs (TACoS) and maximize daily sales",
-    description: "Sponsored Products, Brands, and Display campaigns engineered for low ACOS and maximum ROAS.",
-    image: "/images/service-marketing.jpg",
-    icon: BarChart3,
-    highlight: "3x–8x ROAS",
-    tags: ["Sponsored Ads", "Low TACoS", "Keyword Harvesting"],
-    capabilities: ["Deep search query harvesting", "Negative keyword protection", "Transparent weekly reporting"],
-  },
-  {
-    id: "fba-automation",
-    slug: "fba-store-automation",
-    number: "03",
-    category: "Amazon Growth",
-    title: "FBA Store Automation",
-    tagline: "100% hands-free Amazon store management from sourcing to sales",
-    description: "Product hunting, supplier negotiation, shipping logistics, and daily inventory operations.",
-    image: "/images/amazon-wholesale-fba.jpg",
-    icon: Package,
-    highlight: "Turnkey Scale",
-    tags: ["100% Hands-Free", "Inventory Logistics", "Daily Operations"],
-    capabilities: ["Winning supplier sourcing", "FBA prep warehouse plans", "Account health & customer support"],
-  },
-
-  // ── Column 2: US Corporate & Expansion ──
-  {
-    id: "wyoming-llc",
-    slug: "wyoming-llc",
-    number: "04",
-    category: "US Corporate",
-    title: "Wyoming LLC Formation",
-    tagline: "Form your US company with zero state income tax & full privacy",
-    description: "Articles of Organization, 1-year Registered Agent, EIN tax ID, and US bank account guidance.",
-    image: "/images/wyoming-llc.jpg",
-    icon: Building2,
-    highlight: "0% State Tax",
-    tags: ["0% Income Tax", "EIN Tax ID", "US Bank Account"],
-    capabilities: ["Official Secretary of State filing", "1-Year Registered Agent & Address", "IRS EIN for international founders"],
-  },
-  {
-    id: "florida-llc",
-    slug: "florida-llc",
-    number: "05",
-    category: "US Corporate",
-    title: "Florida LLC Formation",
-    tagline: "Fast US company formation in America's top business hub",
-    description: "Premier corporate structure for e-commerce, international trade, and US merchant accounts.",
-    image: "/images/florida-llc.jpg",
-    icon: Briefcase,
-    highlight: "Top Trade Hub",
-    tags: ["Fast Registration", "International Friendly", "EIN Provided"],
-    capabilities: ["State registry certification", "Operating Agreement drafting", "US Stripe/Mercury bank prep"],
-  },
-  {
-    id: "brand-registry",
-    slug: "amazon-brand-registry",
-    number: "06",
-    category: "Amazon Growth",
-    title: "Amazon Brand Registry",
-    tagline: "Protect your IP and unlock exclusive conversion tools",
-    description: "Unlock Amazon A+ Content, Brand Story, Sponsored Brands ads, and hijack protection.",
-    image: "/images/trademark-brand-registry.jpg",
-    icon: ShieldCheck,
-    highlight: "Full Protection",
-    tags: ["Brand Registry", "A+ Tools Unlocked", "Hijack Shield"],
-    capabilities: ["USPTO Serial linkage", "Counterfeit protection", "Storefront builder access"],
-  },
-
-  // ── Column 3: Creative Studio & Brand Experience ──
-  {
-    id: "a-plus-content",
-    slug: "a-plus-content",
-    number: "07",
-    category: "Creative Studio",
-    title: "A+ Content & EBC",
-    tagline: "Boost customer trust and increase listing conversions up to 20%",
-    description: "Premium Enhanced Brand Content and visual storytelling designed to win the buy box.",
-    image: "/images/brand-approvals.jpg",
-    icon: FileCheck2,
-    highlight: "Conversion +20%",
-    tags: ["High-Res Visuals", "Comparison Charts", "Brand Story"],
-    capabilities: ["Custom comparison modules", "3D benefit infographics", "Mobile-optimized layouts"],
-  },
-  {
-    id: "storefront-design",
-    slug: "brand-storefront-design",
-    number: "08",
-    category: "Creative Studio",
-    title: "Brand Storefront Design",
-    tagline: "Multi-page curated shopping destination on Amazon",
-    description: "Bespoke Amazon Storefronts designed to increase average order value and cross-sell catalogs.",
-    image: "/images/amazon-private-label.jpg",
-    icon: Palette,
-    highlight: "AOV Booster",
-    tags: ["Custom Pages", "Cross-Sell Modules", "Brand Identity"],
-    capabilities: ["Interactive showcase banners", "Category curation", "Mobile shopper experience"],
-  },
-  {
-    id: "product-photography",
-    slug: "product-photography-3d",
-    number: "09",
-    category: "Creative Studio",
-    title: "Product 3D & Photography",
-    tagline: "Hyper-realistic 3D product renders and commercial photography",
-    description: "Studio-quality product renders, lifestyle staging, and packaging mockups that stop the scroll.",
-    image: "/images/hero-showcase.png",
-    icon: Camera,
-    highlight: "Studio Quality",
-    tags: ["3D Renders", "Lifestyle Staging", "Packaging Mockups"],
-    capabilities: ["360 product visual angles", "Photorealistic lighting", "High-res commercial assets"],
-  },
-
-  {
-    id: "stripe-setup",
-    slug: "stripe-account-setup",
-    number: "10",
-    category: "Bank Account Creation",
-    title: "Stripe & Global Payment Gateways",
-    tagline: "Accept 135+ currencies worldwide with a verified Stripe gateway",
-    description: "Verified international Stripe setup, US LLC document verification, and automated 2-day payouts.",
-    image: "/images/stripe-account-setup.jpg",
-    icon: CreditCard,
-    highlight: "135+ Currencies",
-    tags: ["Verified Stripe", "US LLC Ready", "Automated Payouts"],
-    capabilities: ["Global payment processing", "Chargeback protection", "Multi-currency bank linking"],
-  },
-  {
-    id: "trademark-filing",
-    slug: "trademark-registration",
-    number: "11",
-    category: "US Corporate",
-    title: "US Trademark Filing",
-    tagline: "Protect your brand name, logo, and Amazon rights in the USA",
-    description: "Comprehensive USPTO conflict clearance search and attorney-backed trademark application.",
-    image: "/images/trademark-brand-registry.jpg",
-    icon: ShieldCheck,
-    highlight: "USPTO Compliant",
-    tags: ["USPTO Filing", "Name & Logo", "IP Rights"],
-    capabilities: ["Comprehensive conflict search", "Class selection & filing", "Office action guidance"],
-  },
-  {
-    id: "conversion-audit",
-    slug: "listing-conversion-audit",
-    number: "12",
-    category: "Digital Growth",
-    title: "Listing CRO Audit",
-    tagline: "Deep audit of images, titles, bullets, and customer funnel",
-    description: "Data-driven conversion rate optimization audit pinpointing exactly where you are losing sales.",
-    image: "/images/amazon-product-hunting.jpg",
-    icon: TrendingUp,
-    highlight: "Data-Driven",
-    tags: ["CRO Analysis", "Funnel Diagnosis", "Revenue Lift"],
-    capabilities: ["Listing teardown report", "Competitor gap analysis", "Immediate action plan"],
-  },
-];
-
-// Single Parallax Card Presentation
-function ParallaxCardItem({
-  service,
-  onSelect,
-}: {
-  service: ParallaxServiceItem;
-  onSelect?: (name: string) => void;
-}) {
-  const Icon = service.icon;
+function PillarCard({ service }: { service: CoreServicePillar }) {
+  const Icon = ICON_MAP[service.slug] || Briefcase;
 
   return (
-    <div className="group relative rounded-3xl bg-white border border-purple-100/90 shadow-[0_12px_35px_rgba(124,58,237,0.07)] hover:border-purple-300 hover:shadow-[0_22px_55px_rgba(124,58,237,0.16)] transition-all duration-300 overflow-hidden flex flex-col justify-between">
+    <Link
+      href={`/services/${service.slug}`}
+      className="group relative flex flex-col justify-between h-full rounded-2xl sm:rounded-3xl bg-white border border-purple-100 shadow-[0_10px_30px_rgba(124,58,237,0.06)] hover:border-purple-300 hover:shadow-[0_20px_45px_rgba(124,58,237,0.14)] transition-all duration-300 overflow-hidden"
+    >
       <div>
-        {/* Card Top Image Banner */}
+        {/* Image Banner */}
         <div className="relative aspect-[16/10] w-full overflow-hidden bg-purple-50">
           <Image
             src={service.image}
             alt={service.title}
             fill
-            className="object-cover group-hover:scale-106 transition-transform duration-700 ease-out"
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+            className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent pointer-events-none" />
 
-          {/* Top Badges */}
           <div className="absolute top-3 left-3 right-3 flex items-center justify-between pointer-events-none">
             <span className="font-mono text-xs font-bold text-white bg-black/75 px-2.5 py-0.5 rounded-full border border-white/20">
               {service.number}
             </span>
-            <span className="text-[11px] font-mono font-bold text-purple-100 bg-purple-600 px-2.5 py-0.5 rounded-full border border-purple-400/40 shadow-sm">
+            <span className="text-[10px] font-mono font-bold text-purple-100 bg-purple-600 px-2.5 py-0.5 rounded-full border border-purple-400/40 shadow-sm">
               {service.highlight}
             </span>
           </div>
 
-          <div className="absolute bottom-3 left-3 flex items-center gap-2 pointer-events-none">
+          <div className="absolute bottom-3 left-3 pointer-events-none">
             <span className="text-[10px] font-mono uppercase tracking-widest text-purple-200 bg-black/75 px-2.5 py-0.5 rounded-full border border-white/20">
               {service.category}
             </span>
           </div>
         </div>
 
-        {/* Card Body */}
-        <div className="p-3 xs:p-4 sm:p-6">
+        {/* Body */}
+        <div className="p-5 sm:p-6">
           <div className="flex items-center gap-3 mb-2.5">
             <div className="w-9 h-9 rounded-xl bg-purple-50 border border-purple-200 flex items-center justify-center text-purple-700 group-hover:bg-purple-600 group-hover:text-white transition-colors duration-300 shrink-0">
               <Icon className="w-4 h-4" />
             </div>
-            <h3 className="font-display font-bold text-xs xs:text-sm sm:text-xl text-[#0f0f17] group-hover:text-purple-700 transition-colors leading-tight break-words">
+            <h3 className="font-display font-bold text-lg sm:text-xl text-[#0f0f17] group-hover:text-purple-700 transition-colors leading-tight">
               {service.title}
             </h3>
           </div>
 
-          <p className="text-slate-600 text-[11px] sm:text-sm leading-relaxed mb-2 sm:mb-4 line-clamp-2 sm:line-clamp-none font-light">
+          <p className="text-slate-600 text-xs sm:text-sm leading-relaxed mb-4 font-light">
             {service.tagline}
           </p>
 
-          {/* Capabilities */}
-          <div className="hidden sm:block space-y-1.5 mb-4">
+          <div className="space-y-1.5 mb-4">
             {service.capabilities.slice(0, 3).map((cap, i) => (
-              <div key={i} className="flex items-start gap-1.5 text-[11px] sm:text-xs text-slate-700">
+              <div
+                key={i}
+                className="flex items-start gap-2 text-xs text-slate-700"
+              >
                 <CheckCircle2 className="w-3.5 h-3.5 text-purple-600 shrink-0 mt-0.5" />
-                <span className="line-clamp-1">{cap}</span>
+                <span>{cap}</span>
               </div>
             ))}
           </div>
 
-          {/* Tags */}
-          <div className="flex flex-wrap gap-1 pt-3 border-t border-purple-100">
-            {service.tags.slice(0, 3).map((tag, i) => (
+          <div className="flex flex-wrap gap-1.5 pt-3 border-t border-purple-100">
+            {service.tags.map((tag) => (
               <span
-                key={i}
+                key={tag}
                 className="text-[10px] font-mono text-purple-700 bg-purple-50 px-2 py-0.5 rounded-md border border-purple-100"
               >
                 {tag}
@@ -297,89 +102,97 @@ function ParallaxCardItem({
         </div>
       </div>
 
-      {/* Card Action Footer */}
-      <div className="p-3 xs:p-4 sm:p-6 pt-0 flex flex-col xs:flex-row items-stretch xs:items-center justify-between gap-1.5 xs:gap-2">
-        <div className="flex items-center gap-2">
-          <span className="font-display font-black text-sm sm:text-base text-purple-700">
-            {getServicePrice(service.slug).formatted}
-          </span>
-          <Link
-            href={`/services/${service.slug}`}
-            className="text-xs font-semibold text-slate-600 hover:text-purple-900 flex items-center gap-0.5 group/link"
-          >
-            <span>Details</span>
-            <ArrowUpRight className="w-3 h-3 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform" />
-          </Link>
+      {/* Action Footer — Clean Explore CTA, NO price, NO Pay Now */}
+      <div className="p-5 sm:p-6 pt-0">
+        <div className="w-full py-2.5 px-4 rounded-full bg-purple-600 group-hover:bg-purple-700 text-white font-display font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all">
+          <span>Explore Service</span>
+          <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
         </div>
-
-        <PayNowButton
-          serviceSlug={service.slug}
-          serviceTitle={service.title}
-          iconSize="w-3 h-3"
-          className="inline-flex items-center justify-center gap-1 px-3.5 py-1.5 rounded-full bg-purple-600 hover:bg-purple-700 disabled:opacity-70 text-white font-semibold text-xs tracking-wide transition-all shadow-sm cursor-pointer"
-        />
       </div>
-    </div>
+    </Link>
   );
 }
 
-// Single Parallax Column Component with exact Olivier Larose kinematics
-function ParallaxColumn({
-  services,
+function DesktopParallaxColumn({
+  items,
   y,
-  topClass,
-  visibilityClass = "flex",
-  onSelect,
 }: {
-  services: ParallaxServiceItem[];
-  y: any;
-  topClass: string;
-  visibilityClass?: string;
-  onSelect?: (name: string) => void;
+  items: CoreServicePillar[];
+  y: MotionValue<number>;
 }) {
   return (
     <motion.div
-      className={`relative ${visibilityClass} h-full w-[calc(50%-6px)] sm:w-1/2 lg:w-1/4 shrink-0 flex-col gap-4 sm:gap-8 ${topClass} will-change-transform transform-gpu`}
+      className="flex flex-col gap-7 w-1/3 min-w-0 will-change-transform transform-gpu"
       style={{ y }}
     >
-      {services.map((service) => (
+      {items.map((service) => (
         <div key={service.id} className="relative w-full">
-          <ParallaxCardItem service={service} onSelect={onSelect} />
+          <PillarCard service={service} />
         </div>
       ))}
     </motion.div>
   );
 }
 
-// ── MAIN SKIPER30 / OLIVER PARALLAX COMPONENT ──
+function MobileAnimatedCard({
+  service,
+  index,
+}: {
+  service: CoreServicePillar;
+  index: number;
+}) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{
+        duration: 0.55,
+        delay: (index % 2) * 0.08,
+        ease: [0.22, 1, 0.36, 1],
+      }}
+      className="will-change-transform"
+    >
+      <PillarCard service={service} />
+    </motion.div>
+  );
+}
+
 export function Skiper30({
-  services = defaultParallaxServices,
   onSelectService,
 }: {
-  services?: ParallaxServiceItem[];
   onSelectService?: (name: string) => void;
 }) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [dimension, setDimension] = useState({ width: 0, height: 0 });
+  void onSelectService;
+  const desktopContainerRef = useRef<HTMLDivElement>(null);
+  const [isDesktop, setIsDesktop] = useState(false);
+  const [stableHeight, setStableHeight] = useState(900);
 
-  // Scroll Progress mapped through container
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start end", "end start"],
-  });
-
-  const { height } = dimension;
-
-  // Exact Olivier Larose differential parallax multipliers
-  const y1 = useTransform(scrollYProgress, [0, 1], [0, height * 1.8]);
-  const y2 = useTransform(scrollYProgress, [0, 1], [0, height * 3.1]);
-  const y3 = useTransform(scrollYProgress, [0, 1], [0, height * 1.2]);
-  const y4 = useTransform(scrollYProgress, [0, 1], [0, height * 2.8]);
-
-  // Lenis Smooth Scroll Integration
   useEffect(() => {
+    let lastWidth = window.innerWidth;
+
+    const updateLayout = () => {
+      const w = window.innerWidth;
+      setIsDesktop(w >= 1024 && window.matchMedia("(pointer: fine)").matches);
+      // Only update height on initial load or when width changes (prevents mobile URL-bar resize jitter)
+      if (w !== lastWidth || stableHeight === 900) {
+        lastWidth = w;
+        setStableHeight(window.innerHeight);
+      }
+    };
+
+    updateLayout();
+    window.addEventListener("resize", updateLayout);
+    return () => window.removeEventListener("resize", updateLayout);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Only enable Lenis smooth scroll on desktop fine-pointer devices (never fights touch momentum on mobile)
+  useEffect(() => {
+    if (!isDesktop) return;
+
     let lenis: Lenis | null = null;
-    let rafId: number;
+    let rafId = 0;
 
     try {
       lenis = new Lenis({
@@ -394,73 +207,60 @@ export function Skiper30({
       };
 
       rafId = requestAnimationFrame(raf);
-    } catch (e) {
+    } catch {
       // Graceful fallback
     }
 
-    const resize = () => {
-      setDimension({ width: window.innerWidth, height: window.innerHeight });
-    };
-
-    window.addEventListener("resize", resize);
-    resize();
-
     return () => {
-      window.removeEventListener("resize", resize);
-      cancelAnimationFrame(rafId);
+      if (rafId) cancelAnimationFrame(rafId);
       lenis?.destroy();
     };
-  }, []);
+  }, [isDesktop]);
 
-  // Split services into 4 columns (3 cards per column)
-  const col1 = services.slice(0, 3);
-  const col2 = services.slice(3, 6);
-  const col3 = services.slice(6, 9);
-  const col4 = services.slice(9, 12);
+  const { scrollYProgress } = useScroll({
+    target: desktopContainerRef,
+    offset: ["start end", "end start"],
+  });
+
+  // Balanced Olivier Larose differential parallax travel on desktop:
+  // Keeps all 6 cards immediately visible with zero empty top gap and zero clipping
+  const travel = Math.min(85, Math.max(55, Math.round(stableHeight * 0.085)));
+  const y1 = useTransform(scrollYProgress, [0, 1], [-travel, travel]);
+  const y2 = useTransform(scrollYProgress, [0, 1], [travel * 1.25, -travel * 1.25]);
+  const y3 = useTransform(scrollYProgress, [0, 1], [-travel * 0.85, travel * 0.85]);
+
+  const col1 = CORE_SERVICES.slice(0, 2);
+  const col2 = CORE_SERVICES.slice(2, 4);
+  const col3 = CORE_SERVICES.slice(4, 6);
 
   return (
     <div className="relative w-full rounded-3xl border border-purple-100/90 bg-gradient-to-b from-purple-50/40 via-white to-purple-50/30 shadow-[0_20px_60px_rgba(124,58,237,0.08)] overflow-hidden">
-      {/* Background ambient lighting */}
-      <div className="absolute top-1/4 -left-32 w-[500px] h-[500px] rounded-full bg-purple-200/30 blur-[130px] pointer-events-none" />
-      <div className="absolute bottom-1/4 -right-32 w-[500px] h-[500px] rounded-full bg-violet-200/30 blur-[130px] pointer-events-none" />
+      {/* Ambient lighting */}
+      <div className="absolute top-1/4 -left-32 w-[460px] h-[460px] rounded-full bg-purple-200/30 blur-[130px] pointer-events-none" />
+      <div className="absolute bottom-1/4 -right-32 w-[460px] h-[460px] rounded-full bg-violet-200/30 blur-[130px] pointer-events-none" />
 
-      {/* Floating subtle indicator badge */}
-      <div className="absolute top-4 left-1/2 -translate-x-1/2 z-30 pointer-events-none flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-purple-200 text-purple-700 text-xs font-mono font-semibold shadow-sm">
-        <span>SCROLL TO EXPLORE PARALLAX GALLERY</span>
+      {/* Signature floating indicator badge */}
+      <div className="relative z-30 flex justify-center pt-5 sm:pt-6 pointer-events-none">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-purple-200 text-purple-700 text-[11px] sm:text-xs font-mono font-semibold shadow-sm">
+          <span>SCROLL TO EXPLORE PARALLAX GALLERY</span>
+        </div>
       </div>
 
-      {/* Parallax Container with Olivier Larose kinematics */}
+      {/* Mobile & Tablet (< 1024px): Smooth GPU scroll-reveal cards — zero shake, zero clipping */}
+      <div className="lg:hidden relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 p-4 sm:p-6 pt-5">
+        {CORE_SERVICES.map((service, index) => (
+          <MobileAnimatedCard key={service.id} service={service} index={index} />
+        ))}
+      </div>
+
+      {/* Desktop (>= 1024px): Signature 3-column differential parallax gallery */}
       <div
-        ref={containerRef}
-        className="relative box-border flex h-[210vh] md:h-[235vh] gap-3 sm:gap-6 md:gap-8 overflow-hidden p-2.5 sm:p-6 md:p-8 pt-14 sm:pt-20"
+        ref={desktopContainerRef}
+        className="hidden lg:flex relative z-10 gap-7 px-8 pt-14 pb-20 items-start"
       >
-        {/* ── 4 PARALLAX COLUMNS WITH CARD CONTENT ── */}
-        <ParallaxColumn
-          services={col1}
-          y={y1}
-          topClass="-top-[35%] sm:-top-[42%]"
-          onSelect={onSelectService}
-        />
-        <ParallaxColumn
-          services={col2}
-          y={y2}
-          topClass="-top-[75%] sm:-top-[85%]"
-          onSelect={onSelectService}
-        />
-        <ParallaxColumn
-          services={col3}
-          y={y3}
-          topClass="-top-[30%] sm:-top-[38%]"
-          visibilityClass="hidden sm:flex"
-          onSelect={onSelectService}
-        />
-        <ParallaxColumn
-          services={col4}
-          y={y4}
-          topClass="-top-[60%] sm:-top-[70%]"
-          visibilityClass="hidden lg:flex"
-          onSelect={onSelectService}
-        />
+        <DesktopParallaxColumn items={col1} y={y1} />
+        <DesktopParallaxColumn items={col2} y={y2} />
+        <DesktopParallaxColumn items={col3} y={y3} />
       </div>
     </div>
   );

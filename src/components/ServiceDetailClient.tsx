@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ServiceDetail, servicesData } from "@/data/servicesData";
-import { getServicePrice } from "@/data/servicePricing";
 import PayNowButton from "@/components/PayNowButton";
 import CustomCursor from "@/components/ui/CustomCursor";
 import QuoteModal from "@/components/QuoteModal";
@@ -80,12 +79,19 @@ export default function ServiceDetailClient({ service }: ServiceDetailClientProp
             </p>
 
             {/* Action Buttons */}
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3.5">
+              <PayNowButton
+                serviceSlug={service.slug}
+                serviceTitle={service.title}
+                label="Proceed to Checkout"
+                iconSize="w-4 h-4"
+                className="w-full sm:w-auto px-8 py-4 rounded-xl bg-purple-600 hover:bg-purple-700 disabled:opacity-70 text-white font-display font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition-all shadow-[0_8px_25px_rgba(124,58,237,0.35)] hover:scale-105 cursor-pointer"
+              />
               <a
                 href="https://wa.me/923322568950?text=Hi%20Xonehub%2C%20I%20want%20to%20create%20and%20verify%20my%20Amazon%20Seller%20Central%20account."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto px-8 py-4 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-display font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition-all shadow-[0_8px_25px_rgba(124,58,237,0.35)] hover:scale-105"
+                className="w-full sm:w-auto px-7 py-4 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-800 font-display font-bold text-sm sm:text-base border border-purple-200 flex items-center justify-center gap-2 transition-all"
               >
                 <span>Start Account Setup</span>
                 <ArrowUpRight className="w-4 h-4" />
@@ -398,15 +404,24 @@ export default function ServiceDetailClient({ service }: ServiceDetailClientProp
                 </div>
               </div>
 
-              <a
-                href="https://wa.me/923322568950?text=Hi%20Xonehub%2C%20I%20want%20to%20get%20started%20and%20verify%20my%20Amazon%20Seller%20Central%20account."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-9 py-4 rounded-xl bg-purple-500 hover:bg-purple-400 text-white font-display font-bold text-base transition-all shadow-[0_0_30px_rgba(124,58,237,0.4)] hover:scale-105"
-              >
-                <span>Get Started on WhatsApp</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </a>
+              <div className="flex flex-wrap items-center justify-center gap-3">
+                <PayNowButton
+                  serviceSlug={service.slug}
+                  serviceTitle={service.title}
+                  label="Proceed to Checkout"
+                  iconSize="w-4 h-4"
+                  className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-purple-500 hover:bg-purple-400 disabled:opacity-70 text-white font-display font-bold text-base transition-all shadow-[0_0_30px_rgba(124,58,237,0.4)] hover:scale-105 cursor-pointer"
+                />
+                <a
+                  href="https://wa.me/923322568950?text=Hi%20Xonehub%2C%20I%20want%20to%20get%20started%20and%20verify%20my%20Amazon%20Seller%20Central%20account."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-display font-bold text-base transition-all"
+                >
+                  <span>Get Started on WhatsApp</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </a>
+              </div>
             </div>
           </div>
         </section>
@@ -492,12 +507,19 @@ export default function ServiceDetailClient({ service }: ServiceDetailClientProp
             </p>
 
             {/* Action Button */}
-            <div className="flex items-center justify-center">
+            <div className="flex flex-wrap items-center justify-center gap-3.5">
+              <PayNowButton
+                serviceSlug={service.slug}
+                serviceTitle={service.title}
+                label="Proceed to Checkout"
+                iconSize="w-4 h-4"
+                className="px-8 py-4 rounded-full bg-purple-600 hover:bg-purple-700 disabled:opacity-70 text-white font-display font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition-all shadow-[0_8px_25px_rgba(124,58,237,0.35)] hover:scale-105 cursor-pointer"
+              />
               <a
                 href="https://wa.me/923322568950?text=Hi%20Xonehub%2C%20I%20need%20brand%20approvals%20and%20ungating%20for%20my%20Amazon%20account."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-9 py-4 rounded-full bg-purple-600 hover:bg-purple-700 text-white font-display font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition-all shadow-[0_8px_25px_rgba(124,58,237,0.35)] hover:scale-105"
+                className="px-8 py-4 rounded-full bg-purple-50 hover:bg-purple-100 border border-purple-200 text-purple-800 font-display font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition-all"
               >
                 <span>Contact on WhatsApp</span>
                 <ArrowUpRight className="w-4 h-4" />
@@ -862,15 +884,24 @@ export default function ServiceDetailClient({ service }: ServiceDetailClientProp
               <p className="text-slate-600 text-sm sm:text-base font-light max-w-xl mx-auto mb-6">
                 Contact us on WhatsApp now. Tell us which brands you want and we will start your paperwork today.
               </p>
-              <a
-                href="https://wa.me/923322568950?text=Hi%20Xonehub%2C%20I%20need%20brand%20approvals%20and%20ungating%20for%20my%20Amazon%20account."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-purple-600 hover:bg-purple-700 text-white font-display font-bold text-sm shadow-[0_8px_25px_rgba(124,58,237,0.35)] transition-all"
-              >
-                <span>Contact on WhatsApp</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </a>
+              <div className="flex flex-wrap items-center justify-center gap-3.5">
+                <PayNowButton
+                  serviceSlug={service.slug}
+                  serviceTitle={service.title}
+                  label="Proceed to Checkout"
+                  iconSize="w-4 h-4"
+                  className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-purple-600 hover:bg-purple-700 disabled:opacity-70 text-white font-display font-bold text-sm shadow-[0_8px_25px_rgba(124,58,237,0.35)] transition-all cursor-pointer"
+                />
+                <a
+                  href="https://wa.me/923322568950?text=Hi%20Xonehub%2C%20I%20need%20brand%20approvals%20and%20ungating%20for%20my%20Amazon%20account."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-white hover:bg-purple-50 border border-purple-200 text-purple-800 font-display font-bold text-sm transition-all"
+                >
+                  <span>Contact on WhatsApp</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </a>
+              </div>
             </div>
           </div>
         </section>
@@ -918,12 +949,19 @@ export default function ServiceDetailClient({ service }: ServiceDetailClientProp
             </p>
 
             {/* Action Buttons */}
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3.5">
+              <PayNowButton
+                serviceSlug={service.slug}
+                serviceTitle={service.title}
+                label="Proceed to Checkout"
+                iconSize="w-4 h-4"
+                className="w-full sm:w-auto px-8 py-4 rounded-xl bg-purple-600 hover:bg-purple-700 disabled:opacity-70 text-white font-display font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition-all shadow-[0_8px_25px_rgba(124,58,237,0.35)] hover:scale-105 cursor-pointer"
+              />
               <a
                 href="https://wa.me/923322568950?text=Hi%20Xonehub%2C%20I%20want%20to%20form%20my%20Wyoming%20LLC."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto px-8 py-4 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-display font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition-all shadow-[0_8px_25px_rgba(124,58,237,0.35)] hover:scale-105"
+                className="w-full sm:w-auto px-7 py-4 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-800 border border-purple-200 font-display font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition-all"
               >
                 <span>Form My Wyoming LLC →</span>
               </a>
@@ -1113,15 +1151,24 @@ export default function ServiceDetailClient({ service }: ServiceDetailClientProp
                 ))}
               </div>
 
-              <a
-                href="https://wa.me/923322568950?text=Hi%20Xonehub%2C%20I%20want%20to%20start%20my%20Wyoming%20LLC%20formation."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-9 py-4 rounded-xl bg-purple-500 hover:bg-purple-400 text-white font-display font-bold text-base transition-all shadow-[0_0_30px_rgba(124,58,237,0.4)] hover:scale-105"
-              >
-                <span>Start Wyoming LLC Formation</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </a>
+              <div className="flex flex-wrap items-center justify-center gap-3">
+                <PayNowButton
+                  serviceSlug={service.slug}
+                  serviceTitle={service.title}
+                  label="Proceed to Checkout"
+                  iconSize="w-4 h-4"
+                  className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-purple-500 hover:bg-purple-400 disabled:opacity-70 text-white font-display font-bold text-base transition-all shadow-[0_0_30px_rgba(124,58,237,0.4)] hover:scale-105 cursor-pointer"
+                />
+                <a
+                  href="https://wa.me/923322568950?text=Hi%20Xonehub%2C%20I%20want%20to%20start%20my%20Wyoming%20LLC%20formation."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-display font-bold text-base transition-all"
+                >
+                  <span>Start Wyoming LLC Formation</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </a>
+              </div>
             </div>
           </div>
         </section>
@@ -1207,12 +1254,19 @@ export default function ServiceDetailClient({ service }: ServiceDetailClientProp
             </p>
 
             {/* Action Button */}
-            <div className="flex items-center justify-center mb-10">
+            <div className="flex flex-wrap items-center justify-center gap-3.5 mb-10">
+              <PayNowButton
+                serviceSlug={service.slug}
+                serviceTitle={service.title}
+                label="Proceed to Checkout"
+                iconSize="w-4 h-4"
+                className="px-8 py-4 rounded-xl bg-purple-600 hover:bg-purple-700 disabled:opacity-70 text-white font-display font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition-all shadow-[0_8px_25px_rgba(124,58,237,0.35)] hover:scale-105 cursor-pointer"
+              />
               <a
                 href="https://wa.me/923322568950?text=Hi%20Xonehub%2C%20I%20want%20to%20start%20my%20Florida%20LLC."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-9 py-4 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-display font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition-all shadow-[0_8px_25px_rgba(124,58,237,0.35)] hover:scale-105"
+                className="px-8 py-4 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-200 text-purple-800 font-display font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition-all"
               >
                 <span>Start Florida LLC Formation</span>
                 <ArrowUpRight className="w-4 h-4" />
@@ -1357,15 +1411,24 @@ export default function ServiceDetailClient({ service }: ServiceDetailClientProp
                 ))}
               </div>
 
-              <a
-                href="https://wa.me/923322568950?text=Hi%20Xonehub%2C%20I%20want%20to%20start%20my%20Florida%20LLC%20package."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-9 py-4 rounded-xl bg-purple-500 hover:bg-purple-400 text-white font-display font-bold text-base transition-all shadow-[0_0_30px_rgba(124,58,237,0.4)] hover:scale-105"
-              >
-                <span>Start Florida LLC Formation</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </a>
+              <div className="flex flex-wrap items-center justify-center gap-3">
+                <PayNowButton
+                  serviceSlug={service.slug}
+                  serviceTitle={service.title}
+                  label="Proceed to Checkout"
+                  iconSize="w-4 h-4"
+                  className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-purple-500 hover:bg-purple-400 disabled:opacity-70 text-white font-display font-bold text-base transition-all shadow-[0_0_30px_rgba(124,58,237,0.4)] hover:scale-105 cursor-pointer"
+                />
+                <a
+                  href="https://wa.me/923322568950?text=Hi%20Xonehub%2C%20I%20want%20to%20start%20my%20Florida%20LLC%20package."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-display font-bold text-base transition-all"
+                >
+                  <span>Start Florida LLC Formation</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </a>
+              </div>
             </div>
           </div>
         </section>
@@ -1501,12 +1564,19 @@ export default function ServiceDetailClient({ service }: ServiceDetailClientProp
             </p>
 
             {/* Action Button */}
-            <div className="flex items-center justify-center">
+            <div className="flex flex-wrap items-center justify-center gap-3.5">
+              <PayNowButton
+                serviceSlug={service.slug}
+                serviceTitle={service.title}
+                label="Proceed to Checkout"
+                iconSize="w-4 h-4"
+                className="px-8 py-4 rounded-xl bg-purple-600 hover:bg-purple-700 disabled:opacity-70 text-white font-display font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition-all shadow-[0_8px_25px_rgba(124,58,237,0.35)] hover:scale-105 cursor-pointer"
+              />
               <a
                 href="https://wa.me/923322568950?text=Hi%20Xonehub%2C%20I%20want%20to%20start%20my%20Texas%20LLC."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-9 py-4 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-display font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition-all shadow-[0_8px_25px_rgba(124,58,237,0.35)] hover:scale-105"
+                className="px-8 py-4 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-200 text-purple-800 font-display font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition-all"
               >
                 <span>Start Texas LLC Formation</span>
                 <ArrowUpRight className="w-4 h-4" />
@@ -1619,15 +1689,24 @@ export default function ServiceDetailClient({ service }: ServiceDetailClientProp
                 ))}
               </div>
 
-              <a
-                href="https://wa.me/923322568950?text=Hi%20Xonehub%2C%20I%20want%20to%20start%20my%20Texas%20LLC%20package."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-9 py-4 rounded-xl bg-purple-500 hover:bg-purple-400 text-white font-display font-bold text-base transition-all shadow-[0_0_30px_rgba(124,58,237,0.4)] hover:scale-105"
-              >
-                <span>Start Texas LLC Formation</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </a>
+              <div className="flex flex-wrap items-center justify-center gap-3">
+                <PayNowButton
+                  serviceSlug={service.slug}
+                  serviceTitle={service.title}
+                  label="Proceed to Checkout"
+                  iconSize="w-4 h-4"
+                  className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-purple-500 hover:bg-purple-400 disabled:opacity-70 text-white font-display font-bold text-base transition-all shadow-[0_0_30px_rgba(124,58,237,0.4)] hover:scale-105 cursor-pointer"
+                />
+                <a
+                  href="https://wa.me/923322568950?text=Hi%20Xonehub%2C%20I%20want%20to%20start%20my%20Texas%20LLC%20package."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-display font-bold text-base transition-all"
+                >
+                  <span>Start Texas LLC Formation</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </a>
+              </div>
             </div>
           </div>
         </section>
@@ -1743,7 +1822,7 @@ export default function ServiceDetailClient({ service }: ServiceDetailClientProp
                 <PayNowButton
                   serviceSlug={service.slug}
                   serviceTitle={service.title}
-                  label={`Pay Now (${getServicePrice(service.slug).formatted})`}
+                  label="Proceed to Checkout"
                   iconSize="w-4 h-4"
                   className="inline-flex items-center gap-2 px-7 py-4 rounded-full bg-purple-600 hover:bg-purple-700 disabled:opacity-70 text-white font-display font-bold text-sm shadow-[0_8px_25px_rgba(124,58,237,0.35)] hover:shadow-[0_12px_35px_rgba(124,58,237,0.5)] transition-all cursor-pointer"
                 />
@@ -1909,15 +1988,24 @@ export default function ServiceDetailClient({ service }: ServiceDetailClientProp
                     </div>
                     <h4 className="font-display font-bold text-base text-[#0f0f17] mb-1">Logo Trademark</h4>
                     <p className="text-xs text-slate-600 mb-4 font-light">Official USPTO filing fee included. Serial number in 2–3 days for Amazon Brand Registry.</p>
-                    <a
-                      href="https://wa.me/923322568950?text=Hi%20Xonehub%2C%20I%20want%20to%20start%20the%20Logo%20Trademark%20package."
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-full py-3 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-display font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all"
-                    >
-                      <span>Get Started on WhatsApp</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </a>
+                    <div className="space-y-2">
+                      <PayNowButton
+                        serviceSlug={service.slug}
+                        serviceTitle={service.title}
+                        label="Proceed to Checkout"
+                        iconSize="w-3.5 h-3.5"
+                        className="w-full py-3 rounded-xl bg-purple-600 hover:bg-purple-700 disabled:opacity-70 text-white font-display font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all cursor-pointer"
+                      />
+                      <a
+                        href="https://wa.me/923322568950?text=Hi%20Xonehub%2C%20I%20want%20to%20start%20the%20Logo%20Trademark%20package."
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full py-2.5 rounded-xl bg-white hover:bg-purple-50 border border-purple-200 text-purple-700 font-display font-bold text-xs flex items-center justify-center gap-1.5 transition-all"
+                      >
+                        <span>Get Started on WhatsApp</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </a>
+                    </div>
                   </div>
 
                   <div className="p-6 rounded-2xl bg-[#faf8ff] border border-purple-200 shadow-sm">
@@ -1929,15 +2017,24 @@ export default function ServiceDetailClient({ service }: ServiceDetailClientProp
                     </div>
                     <h4 className="font-display font-bold text-base text-[#0f0f17] mb-1">Wordmark Trademark</h4>
                     <p className="text-xs text-slate-600 mb-4 font-light">Official USPTO filing fee included. Brand name protection + instant Amazon Brand Registry access.</p>
-                    <a
-                      href="https://wa.me/923322568950?text=Hi%20Xonehub%2C%20I%20want%20to%20start%20the%20Wordmark%20Trademark%20package."
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-full py-3 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-display font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all"
-                    >
-                      <span>Get Started on WhatsApp</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </a>
+                    <div className="space-y-2">
+                      <PayNowButton
+                        serviceSlug={service.slug}
+                        serviceTitle={service.title}
+                        label="Proceed to Checkout"
+                        iconSize="w-3.5 h-3.5"
+                        className="w-full py-3 rounded-xl bg-purple-600 hover:bg-purple-700 disabled:opacity-70 text-white font-display font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all cursor-pointer"
+                      />
+                      <a
+                        href="https://wa.me/923322568950?text=Hi%20Xonehub%2C%20I%20want%20to%20start%20the%20Wordmark%20Trademark%20package."
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full py-2.5 rounded-xl bg-white hover:bg-purple-50 border border-purple-200 text-purple-700 font-display font-bold text-xs flex items-center justify-center gap-1.5 transition-all"
+                      >
+                        <span>Get Started on WhatsApp</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </a>
+                    </div>
                   </div>
                 </div>
               ) : (
@@ -1969,7 +2066,7 @@ export default function ServiceDetailClient({ service }: ServiceDetailClientProp
                     <PayNowButton
                       serviceSlug={service.slug}
                       serviceTitle={service.title}
-                      label={`Pay Now — ${getServicePrice(service.slug).formatted}`}
+                      label="Proceed to Checkout"
                       iconSize="w-4 h-4"
                       className="w-full py-3.5 rounded-xl bg-purple-500 hover:bg-purple-400 disabled:opacity-70 text-white font-display font-bold text-sm flex items-center justify-center gap-2 shadow-[0_4px_20px_rgba(124,58,237,0.4)] transition-all hover:scale-[1.02] cursor-pointer"
                     />

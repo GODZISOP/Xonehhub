@@ -9,7 +9,6 @@ import {
   Menu,
   X,
   Layers,
-  Phone,
   Mail,
   MessageCircle,
   ChevronDown,
@@ -18,7 +17,6 @@ import {
   Package,
   Briefcase,
   FileCheck2,
-  Tag,
   Building2,
   CreditCard,
   Landmark,
@@ -28,53 +26,38 @@ interface NavbarProps {
   onOpenQuote: () => void;
 }
 
-const SERVICES_DROPDOWN = [
-  {
-    category: "Amazon Growth",
-    color: "text-orange-600",
-    dot: "bg-orange-500",
-    items: [
-      { label: "Amazon Account Setup", href: "/services/amazon-account-creation", icon: ShoppingCart },
-      { label: "Amazon PPC Ads", href: "/services/amazon-ppc-management", icon: BarChart3 },
-      { label: "FBA Store (Hands-Free)", href: "/services/fba-store-automation", icon: Package },
-      { label: "Product Hunting", href: "/services/amazon-product-hunting", icon: Briefcase },
-      { label: "A+ Content & EBC", href: "/services/a-plus-content", icon: FileCheck2 },
-      { label: "Brand Approvals", href: "/services/brand-approvals", icon: Tag },
-      { label: "Wholesale Management", href: "/services/amazon-wholesale-fba", icon: ShoppingCart },
-      { label: "Private Label", href: "/services/amazon-private-label", icon: Package },
-      { label: "Trademark & Brand Registry", href: "/services/trademark-brand-registry", icon: FileCheck2 },
-    ],
-  },
-  {
-    category: "US Corporate",
-    color: "text-blue-600",
-    dot: "bg-blue-500",
-    items: [
-      { label: "Wyoming LLC", href: "/services/wyoming-llc", icon: Building2 },
-      { label: "Florida LLC", href: "/services/florida-llc", icon: Building2 },
-      { label: "Texas LLC", href: "/services/texas-llc", icon: Building2 },
-    ],
-  },
-  {
-    category: "Bank Account Creation",
-    color: "text-emerald-600",
-    dot: "bg-emerald-500",
-    items: [
-      { label: "Stripe Account", href: "/services/stripe-account-setup", icon: CreditCard },
-      { label: "Wise Account", href: "/services/wise-account-setup", icon: CreditCard },
-      { label: "Payoneer Account", href: "/services/payoneer-account-setup", icon: CreditCard },
-      { label: "Airwallex Account", href: "/services/airwallex-account-setup", icon: CreditCard },
-      { label: "Chase Bank Setup", href: "/services/chase-bank-setup", icon: Landmark },
-      { label: "Bank of America", href: "/services/bank-of-america-setup", icon: Landmark },
-    ],
-  },
+const BANK_ITEMS = [
+  { label: "Stripe Account", href: "/services/stripe-account-setup", icon: CreditCard },
+  { label: "Wise Account", href: "/services/wise-account-setup", icon: CreditCard },
+  { label: "Payoneer Account", href: "/services/payoneer-account-setup", icon: CreditCard },
+  { label: "Airwallex Account", href: "/services/airwallex-account-setup", icon: CreditCard },
+  { label: "Chase Bank Setup", href: "/services/chase-bank-setup", icon: Landmark },
+  { label: "Bank of America", href: "/services/bank-of-america-setup", icon: Landmark },
+];
+
+const LLC_ITEMS = [
+  { label: "Wyoming LLC", href: "/services/wyoming-llc", icon: Building2 },
+  { label: "Florida LLC", href: "/services/florida-llc", icon: Building2 },
+  { label: "Texas LLC", href: "/services/texas-llc", icon: Building2 },
+];
+
+const PRIVATE_LABEL_ITEMS = [
+  { label: "A+ Content & EBC", href: "/services/a-plus-content", icon: FileCheck2 },
+  { label: "Amazon PPC Advertising", href: "/services/amazon-ppc-management", icon: BarChart3 },
+  { label: "Product Hunting & Sourcing", href: "/services/amazon-product-hunting", icon: Briefcase },
 ];
 
 export default function Navbar({ onOpenQuote }: NavbarProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false);
+  const [openDesktopAccordion, setOpenDesktopAccordion] = useState<string | null>(null);
+  const [openPrivateLabelDesktop, setOpenPrivateLabelDesktop] = useState(false);
+
   const [mobileServicesOpen, setMobileServicesOpen] = useState(true);
+  const [openMobileGroup, setOpenMobileGroup] = useState<string | null>(null);
+  const [openPrivateLabelMobile, setOpenPrivateLabelMobile] = useState(false);
+
   const dropdownTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -83,7 +66,6 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Lock body scroll when mobile menu is open
   useEffect(() => {
     if (mobileMenuOpen) {
       document.body.style.overflow = "hidden";
@@ -91,7 +73,10 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
       document.body.style.overflow = "unset";
     }
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMobileMenuOpen(false);
+      if (e.key === "Escape") {
+        setMobileMenuOpen(false);
+        setServicesDropdownOpen(false);
+      }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => {
@@ -106,15 +91,32 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
   };
 
   const closeDropdown = () => {
-    dropdownTimeout.current = setTimeout(() => setServicesDropdownOpen(false), 120);
+    dropdownTimeout.current = setTimeout(() => {
+      setServicesDropdownOpen(false);
+    }, 150);
   };
 
-  const pageLinks = [
-    { label: "Home", href: "/" },
-    { label: "About Us", href: "/about" },
-    { label: "Contact Us", href: "/contact" },
-    { label: "Privacy Policy", href: "/privacy-policy" },
-  ];
+  const closeAllDesktop = () => {
+    setServicesDropdownOpen(false);
+    setOpenDesktopAccordion(null);
+    setOpenPrivateLabelDesktop(false);
+  };
+
+  const toggleDesktopGroup = (key: string) => {
+    setOpenDesktopAccordion((prev) => {
+      const next = prev === key ? null : key;
+      if (next !== "account-management") setOpenPrivateLabelDesktop(false);
+      return next;
+    });
+  };
+
+  const toggleMobileGroup = (key: string) => {
+    setOpenMobileGroup((prev) => {
+      const next = prev === key ? null : key;
+      if (next !== "account-management") setOpenPrivateLabelMobile(false);
+      return next;
+    });
+  };
 
   return (
     <>
@@ -126,8 +128,12 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 flex items-center justify-between gap-3">
-          {/* ── Logo (Without background) ── */}
-          <Link href="/" className="group flex items-center select-none shrink-0 transition-transform duration-300 hover:scale-105" aria-label="XoneHub Home">
+          {/* ── Logo ── */}
+          <Link
+            href="/"
+            className="group flex items-center select-none shrink-0 transition-transform duration-300 hover:scale-105"
+            aria-label="XoneHub Home"
+          >
             <Image
               src="/logo-horizontal.png"
               alt="XoneHub"
@@ -138,9 +144,8 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
             />
           </Link>
 
-          {/* ── Desktop Nav (lg:flex) ── */}
+          {/* ── Desktop Nav ── */}
           <nav className="hidden lg:flex items-center gap-1 px-3 py-1.5 rounded-full border border-purple-100 bg-white/80 backdrop-blur-md shadow-sm">
-            {/* Home */}
             <Link
               href="/"
               className="px-3.5 py-2 text-xs font-semibold uppercase tracking-wider text-slate-600 hover:text-purple-700 hover:bg-purple-50/60 rounded-full transition-all"
@@ -148,7 +153,7 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
               Home
             </Link>
 
-            {/* Services Dropdown */}
+            {/* ── Services 2-Column Nested Accordion Dropdown ── */}
             <div
               className="relative"
               onMouseEnter={openDropdown}
@@ -166,48 +171,265 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
                 />
               </Link>
 
-              {/* Mega Dropdown Panel */}
               {servicesDropdownOpen && (
                 <div
-                  className="absolute top-full left-1/2 -translate-x-1/2 mt-3 w-[640px] p-5 rounded-2xl bg-white border border-purple-100 shadow-[0_20px_60px_rgba(124,58,237,0.15)] z-50 grid grid-cols-3 gap-5"
+                  className="absolute top-full left-1/2 -translate-x-1/2 mt-3 w-[600px] p-4 rounded-2xl bg-white/95 backdrop-blur-xl border border-purple-100 shadow-[0_24px_64px_rgba(124,58,237,0.16)] z-50"
                   onMouseEnter={openDropdown}
                   onMouseLeave={closeDropdown}
                 >
-                  {SERVICES_DROPDOWN.map((group) => (
-                    <div key={group.category}>
-                      <div className="flex items-center gap-1.5 mb-3">
-                        <span className={`w-2 h-2 rounded-full ${group.dot}`} />
-                        <span className={`text-[10px] font-mono font-bold uppercase tracking-widest ${group.color}`}>
-                          {group.category}
-                        </span>
-                      </div>
-                      <div className="space-y-0.5">
-                        {group.items.map((item) => {
-                          const Icon = item.icon;
-                          return (
+                  <div className="grid grid-cols-2 gap-2.5 items-start">
+                    {/* ── LEFT COLUMN (3 items) ── */}
+                    <div className="space-y-1">
+                      {/* 1. Amazon Account Creation */}
+                      <Link
+                        href="/services/amazon-account-creation"
+                        onClick={closeAllDesktop}
+                        className="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:text-purple-700 hover:bg-purple-50 transition-all group/row"
+                      >
+                        <span>Amazon Account Creation</span>
+                        <ArrowUpRight className="w-3.5 h-3.5 text-purple-500 opacity-0 group-hover/row:opacity-100 transition-opacity" />
+                      </Link>
+
+                      {/* 2. Bank Account Creation (Accordion) */}
+                      <div className="rounded-xl transition-colors">
+                        <button
+                          type="button"
+                          onClick={() => toggleDesktopGroup("bank")}
+                          className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all ${
+                            openDesktopAccordion === "bank"
+                              ? "bg-purple-50 text-purple-800"
+                              : "text-slate-700 hover:text-purple-700 hover:bg-purple-50/70"
+                          }`}
+                        >
+                          <span>Bank Account Creation</span>
+                          <ChevronDown
+                            className={`w-4 h-4 transition-transform duration-200 ${
+                              openDesktopAccordion === "bank"
+                                ? "rotate-180 text-purple-600"
+                                : "text-slate-400"
+                            }`}
+                          />
+                        </button>
+
+                        {openDesktopAccordion === "bank" && (
+                          <div className="mt-1.5 ml-1 p-2 rounded-xl bg-slate-50 border border-purple-100 space-y-0.5">
+                            {BANK_ITEMS.map((item) => {
+                              const Icon = item.icon;
+                              return (
+                                <Link
+                                  key={item.href}
+                                  href={item.href}
+                                  onClick={closeAllDesktop}
+                                  className="flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium text-slate-700 hover:text-purple-700 hover:bg-white transition-all"
+                                >
+                                  <Icon className="w-3.5 h-3.5 text-purple-500 shrink-0" />
+                                  <span>{item.label}</span>
+                                </Link>
+                              );
+                            })}
                             <Link
-                              key={item.href}
-                              href={item.href}
-                              onClick={() => setServicesDropdownOpen(false)}
-                              className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-medium text-slate-700 hover:text-purple-700 hover:bg-purple-50 transition-all group/item"
+                              href="/services/bank-account-creation"
+                              onClick={closeAllDesktop}
+                              className="flex items-center justify-between px-3 py-2 mt-1 border-t border-slate-200 text-[11px] font-semibold text-purple-700 hover:text-purple-900"
                             >
-                              <Icon className="w-3.5 h-3.5 text-slate-400 group-hover/item:text-purple-600 shrink-0" />
-                              <span>{item.label}</span>
+                              <span>View Bank Account Creation Overview</span>
+                              <ArrowUpRight className="w-3 h-3" />
                             </Link>
-                          );
-                        })}
+                          </div>
+                        )}
+                      </div>
+
+                      {/* 3. LLC Formation (Accordion) */}
+                      <div className="rounded-xl transition-colors">
+                        <button
+                          type="button"
+                          onClick={() => toggleDesktopGroup("llc")}
+                          className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all ${
+                            openDesktopAccordion === "llc"
+                              ? "bg-purple-50 text-purple-800"
+                              : "text-slate-700 hover:text-purple-700 hover:bg-purple-50/70"
+                          }`}
+                        >
+                          <span>LLC Formation</span>
+                          <ChevronDown
+                            className={`w-4 h-4 transition-transform duration-200 ${
+                              openDesktopAccordion === "llc"
+                                ? "rotate-180 text-purple-600"
+                                : "text-slate-400"
+                            }`}
+                          />
+                        </button>
+
+                        {openDesktopAccordion === "llc" && (
+                          <div className="mt-1.5 ml-1 p-2 rounded-xl bg-slate-50 border border-purple-100 space-y-0.5">
+                            {LLC_ITEMS.map((item) => {
+                              const Icon = item.icon;
+                              return (
+                                <Link
+                                  key={item.href}
+                                  href={item.href}
+                                  onClick={closeAllDesktop}
+                                  className="flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium text-slate-700 hover:text-purple-700 hover:bg-white transition-all"
+                                >
+                                  <Icon className="w-3.5 h-3.5 text-purple-500 shrink-0" />
+                                  <span>{item.label}</span>
+                                </Link>
+                              );
+                            })}
+                            <Link
+                              href="/services/llc-formation"
+                              onClick={closeAllDesktop}
+                              className="flex items-center justify-between px-3 py-2 mt-1 border-t border-slate-200 text-[11px] font-semibold text-purple-700 hover:text-purple-900"
+                            >
+                              <span>View LLC Formation Overview</span>
+                              <ArrowUpRight className="w-3 h-3" />
+                            </Link>
+                          </div>
+                        )}
                       </div>
                     </div>
-                  ))}
+
+                    {/* ── RIGHT COLUMN (3 items) ── */}
+                    <div className="space-y-1">
+                      {/* 4. Account Management (Nested Accordion) */}
+                      <div className="rounded-xl transition-colors">
+                        <button
+                          type="button"
+                          onClick={() => toggleDesktopGroup("account-management")}
+                          className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all ${
+                            openDesktopAccordion === "account-management"
+                              ? "bg-purple-50 text-purple-800"
+                              : "text-slate-700 hover:text-purple-700 hover:bg-purple-50/70"
+                          }`}
+                        >
+                          <span>Account Management</span>
+                          <ChevronDown
+                            className={`w-4 h-4 transition-transform duration-200 ${
+                              openDesktopAccordion === "account-management"
+                                ? "rotate-180 text-purple-600"
+                                : "text-slate-400"
+                            }`}
+                          />
+                        </button>
+
+                        {openDesktopAccordion === "account-management" && (
+                          <div className="mt-1.5 mr-1 p-2 rounded-xl bg-slate-50 border border-purple-100 space-y-1">
+                            <Link
+                              href="/services/amazon-wholesale-fba"
+                              onClick={closeAllDesktop}
+                              className="flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium text-slate-700 hover:text-purple-700 hover:bg-white transition-all"
+                            >
+                              <ShoppingCart className="w-3.5 h-3.5 text-purple-500 shrink-0" />
+                              <span>Wholesale Account Management</span>
+                            </Link>
+
+                            {/* Nested: Private Label Management */}
+                            <div>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setOpenPrivateLabelDesktop((prev) => !prev)
+                                }
+                                className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold transition-all ${
+                                  openPrivateLabelDesktop
+                                    ? "bg-white text-purple-800 shadow-xs border border-purple-100"
+                                    : "text-slate-700 hover:text-purple-700 hover:bg-white"
+                                }`}
+                              >
+                                <span className="flex items-center gap-2">
+                                  <Package className="w-3.5 h-3.5 text-purple-500 shrink-0" />
+                                  <span>Private Label Management</span>
+                                </span>
+                                <ChevronDown
+                                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                                    openPrivateLabelDesktop
+                                      ? "rotate-180 text-purple-600"
+                                      : "text-slate-400"
+                                  }`}
+                                />
+                              </button>
+
+                              {openPrivateLabelDesktop && (
+                                <div className="mt-1 ml-2 p-2 rounded-lg bg-white border border-purple-100 space-y-0.5">
+                                  {PRIVATE_LABEL_ITEMS.map((sub) => {
+                                    const Icon = sub.icon;
+                                    return (
+                                      <Link
+                                        key={sub.href}
+                                        href={sub.href}
+                                        onClick={closeAllDesktop}
+                                        className="flex items-center gap-2 px-2.5 py-1.5 rounded-md text-xs font-medium text-slate-600 hover:text-purple-700 hover:bg-purple-50 transition-all"
+                                      >
+                                        <Icon className="w-3 h-3 text-purple-500 shrink-0" />
+                                        <span>{sub.label}</span>
+                                      </Link>
+                                    );
+                                  })}
+                                  <Link
+                                    href="/services/amazon-private-label"
+                                    onClick={closeAllDesktop}
+                                    className="flex items-center justify-between px-2.5 py-1.5 mt-1 border-t border-slate-100 text-[11px] font-semibold text-purple-700 hover:text-purple-900"
+                                  >
+                                    <span>Private Label Overview</span>
+                                    <ArrowUpRight className="w-3 h-3" />
+                                  </Link>
+                                  <Link
+                                    href="/services/fba-store-automation"
+                                    onClick={closeAllDesktop}
+                                    className="flex items-center justify-between px-2.5 py-1.5 text-[11px] font-medium text-slate-600 hover:text-purple-700"
+                                  >
+                                    <span>FBA Store Automation</span>
+                                    <ArrowUpRight className="w-3 h-3" />
+                                  </Link>
+                                </div>
+                              )}
+                            </div>
+
+                            <Link
+                              href="/services/account-management"
+                              onClick={closeAllDesktop}
+                              className="flex items-center justify-between px-3 py-1.5 mt-1 border-t border-slate-200 text-[11px] font-semibold text-purple-700 hover:text-purple-900"
+                            >
+                              <span>View Account Management Overview</span>
+                              <ArrowUpRight className="w-3 h-3" />
+                            </Link>
+                          </div>
+                        )}
+                      </div>
+
+                      {/* 5. Brand Approval */}
+                      <Link
+                        href="/services/brand-approvals"
+                        onClick={closeAllDesktop}
+                        className="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:text-purple-700 hover:bg-purple-50 transition-all group/row"
+                      >
+                        <span>Brand Approval</span>
+                        <ArrowUpRight className="w-3.5 h-3.5 text-purple-500 opacity-0 group-hover/row:opacity-100 transition-opacity" />
+                      </Link>
+
+                      {/* 6. Trademark & Brand Registry */}
+                      <Link
+                        href="/services/trademark-brand-registry"
+                        onClick={closeAllDesktop}
+                        className="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:text-purple-700 hover:bg-purple-50 transition-all group/row"
+                      >
+                        <span>Trademark &amp; Brand Registry</span>
+                        <ArrowUpRight className="w-3.5 h-3.5 text-purple-500 opacity-0 group-hover/row:opacity-100 transition-opacity" />
+                      </Link>
+                    </div>
+                  </div>
+
                   {/* Footer strip */}
-                  <div className="col-span-3 pt-3 border-t border-purple-100 flex items-center justify-between">
-                    <span className="text-xs text-slate-400 font-mono">15 services total</span>
+                  <div className="mt-3 pt-3 border-t border-purple-100 flex items-center justify-between px-1">
+                    <span className="text-xs text-slate-400 font-mono">
+                      6 core services
+                    </span>
                     <Link
                       href="/services"
-                      onClick={() => setServicesDropdownOpen(false)}
+                      onClick={closeAllDesktop}
                       className="text-xs font-semibold text-purple-700 hover:text-purple-900 flex items-center gap-1 transition-colors"
                     >
-                      <span>View all services</span>
+                      <span>Explore All Services</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </Link>
                   </div>
@@ -215,7 +437,6 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
               )}
             </div>
 
-            {/* About Us */}
             <Link
               href="/about"
               className="px-3.5 py-2 text-xs font-semibold uppercase tracking-wider text-slate-600 hover:text-purple-700 hover:bg-purple-50/60 rounded-full transition-all"
@@ -223,7 +444,6 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
               About Us
             </Link>
 
-            {/* Contact */}
             <Link
               href="/contact"
               className="px-3.5 py-2 text-xs font-semibold uppercase tracking-wider text-slate-600 hover:text-purple-700 hover:bg-purple-50/60 rounded-full transition-all"
@@ -231,7 +451,6 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
               Contact
             </Link>
 
-            {/* Privacy Policy */}
             <Link
               href="/privacy-policy"
               className="px-3.5 py-2 text-xs font-semibold uppercase tracking-wider text-slate-600 hover:text-purple-700 hover:bg-purple-50/60 rounded-full transition-all"
@@ -242,7 +461,6 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
 
           {/* ── Right Side Actions ── */}
           <div className="flex items-center gap-2 sm:gap-3">
-            {/* Desktop Contact Us CTA */}
             <MagneticButton onClick={onOpenQuote} dataCursor="Talk">
               <button className="hidden sm:flex relative group overflow-hidden px-5 md:px-6 py-2 sm:py-2.5 rounded-full bg-gradient-to-r from-purple-600 via-indigo-600 to-purple-700 text-white font-medium text-xs md:text-sm tracking-wide shadow-[0_4px_20px_rgba(124,58,237,0.35)] hover:shadow-[0_6px_25px_rgba(124,58,237,0.5)] transition-all duration-300 items-center gap-2">
                 <span className="relative z-10 flex items-center gap-1.5 font-display font-semibold">
@@ -252,7 +470,6 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
               </button>
             </MagneticButton>
 
-            {/* Quick WhatsApp button for mobile screens */}
             <a
               href="https://wa.me/923322568950"
               target="_blank"
@@ -263,13 +480,16 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
               <MessageCircle className="w-4 h-4 text-emerald-600" />
             </a>
 
-            {/* Mobile Hamburger Menu Toggle Button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="lg:hidden p-2 rounded-xl border border-purple-200 bg-white text-slate-700 hover:text-purple-700 active:scale-95 transition-all shadow-sm"
               aria-label="Toggle navigation menu"
             >
-              {mobileMenuOpen ? <X className="w-5 h-5 text-purple-700" /> : <Menu className="w-5 h-5" />}
+              {mobileMenuOpen ? (
+                <X className="w-5 h-5 text-purple-700" />
+              ) : (
+                <Menu className="w-5 h-5" />
+              )}
             </button>
           </div>
         </div>
@@ -278,25 +498,34 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
       {/* ── Mobile Navigation Drawer ── */}
       <div
         className={`fixed inset-0 z-50 lg:hidden transition-all duration-300 ${
-          mobileMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+          mobileMenuOpen
+            ? "opacity-100 pointer-events-auto"
+            : "opacity-0 pointer-events-none"
         }`}
       >
-        {/* Backdrop overlay */}
         <div
           className="absolute inset-0 bg-black/50 backdrop-blur-sm"
           onClick={() => setMobileMenuOpen(false)}
         />
 
-        {/* Drawer slide-in panel */}
         <div
           className={`absolute top-0 right-0 bottom-0 w-[88%] max-w-sm bg-white border-l border-purple-100 flex flex-col shadow-2xl transition-transform duration-300 ease-out ${
             mobileMenuOpen ? "translate-x-0" : "translate-x-full"
           }`}
         >
-          {/* Drawer Header */}
           <div className="flex items-center justify-between p-4 sm:p-5 border-b border-purple-100">
-            <Link href="/" onClick={() => setMobileMenuOpen(false)} aria-label="XoneHub Home">
-              <Image src="/logo-horizontal.png" alt="XoneHub" width={150} height={36} className="h-8 w-auto object-contain" />
+            <Link
+              href="/"
+              onClick={() => setMobileMenuOpen(false)}
+              aria-label="XoneHub Home"
+            >
+              <Image
+                src="/logo-horizontal.png"
+                alt="XoneHub"
+                width={150}
+                height={36}
+                className="h-8 w-auto object-contain"
+              />
             </Link>
             <button
               onClick={() => setMobileMenuOpen(false)}
@@ -307,9 +536,7 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
             </button>
           </div>
 
-          {/* Drawer Body — Scrollable with all links & services */}
           <div className="flex-1 overflow-y-auto py-4 px-4 space-y-1">
-            {/* Home */}
             <Link
               href="/"
               onClick={() => setMobileMenuOpen(false)}
@@ -318,7 +545,7 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
               <span>Home</span>
             </Link>
 
-            {/* Services Accordion */}
+            {/* Mirrored 6-Item Nested Services Accordion */}
             <div className="rounded-2xl border border-purple-100/80 bg-purple-50/40 p-2">
               <button
                 onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
@@ -326,51 +553,221 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
               >
                 <div className="flex items-center gap-2">
                   <Layers className="w-4 h-4 text-purple-600" />
-                  <span>All Services (15)</span>
+                  <span>Services (6)</span>
                 </div>
                 <ChevronDown
                   className={`w-4 h-4 transition-transform duration-200 ${
-                    mobileServicesOpen ? "rotate-180 text-purple-600" : "text-slate-400"
+                    mobileServicesOpen
+                      ? "rotate-180 text-purple-600"
+                      : "text-slate-400"
                   }`}
                 />
               </button>
 
               {mobileServicesOpen && (
-                <div className="mt-2 space-y-3 pt-2 border-t border-purple-100">
-                  {SERVICES_DROPDOWN.map((group) => (
-                    <div key={group.category} className="space-y-1">
-                      <div className="flex items-center gap-1.5 px-3 py-1">
-                        <span className={`w-1.5 h-1.5 rounded-full ${group.dot}`} />
-                        <span className={`text-[10px] font-mono font-bold uppercase tracking-widest ${group.color}`}>
-                          {group.category}
-                        </span>
-                      </div>
-                      <div className="space-y-0.5">
-                        {group.items.map((item) => {
-                          const Icon = item.icon;
-                          return (
+                <div className="mt-2 space-y-1 pt-2 border-t border-purple-100">
+                  {/* 1. Amazon Account Creation */}
+                  <Link
+                    href="/services/amazon-account-creation"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-center justify-between py-2.5 px-3 rounded-xl text-sm font-medium text-slate-800 hover:text-purple-700 hover:bg-white transition-all"
+                  >
+                    <span>Amazon Account Creation</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 text-purple-500" />
+                  </Link>
+
+                  {/* 2. Account Management (Nested Accordion) */}
+                  <div className="rounded-xl">
+                    <button
+                      type="button"
+                      onClick={() => toggleMobileGroup("account-management")}
+                      className="w-full flex items-center justify-between py-2.5 px-3 rounded-xl text-sm font-medium text-slate-800 hover:text-purple-700 hover:bg-white transition-all"
+                    >
+                      <span>Account Management</span>
+                      <ChevronDown
+                        className={`w-4 h-4 transition-transform duration-200 ${
+                          openMobileGroup === "account-management"
+                            ? "rotate-180 text-purple-600"
+                            : "text-slate-400"
+                        }`}
+                      />
+                    </button>
+                    {openMobileGroup === "account-management" && (
+                      <div className="mt-1 ml-2 p-2 rounded-xl bg-white border border-purple-100 space-y-1">
+                        <Link
+                          href="/services/amazon-wholesale-fba"
+                          onClick={() => setMobileMenuOpen(false)}
+                          className="flex items-center gap-2 py-2 px-3 rounded-lg text-xs font-medium text-slate-700 hover:text-purple-700 hover:bg-purple-50"
+                        >
+                          <ShoppingCart className="w-3.5 h-3.5 text-purple-500 shrink-0" />
+                          <span>Wholesale Account Management</span>
+                        </Link>
+
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setOpenPrivateLabelMobile((prev) => !prev)
+                          }
+                          className="w-full flex items-center justify-between py-2 px-3 rounded-lg text-xs font-semibold text-slate-700 hover:text-purple-700 hover:bg-purple-50"
+                        >
+                          <span className="flex items-center gap-2">
+                            <Package className="w-3.5 h-3.5 text-purple-500 shrink-0" />
+                            <span>Private Label Management</span>
+                          </span>
+                          <ChevronDown
+                            className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                              openPrivateLabelMobile
+                                ? "rotate-180 text-purple-600"
+                                : "text-slate-400"
+                            }`}
+                          />
+                        </button>
+
+                        {openPrivateLabelMobile && (
+                          <div className="ml-3 pl-2 border-l-2 border-purple-100 space-y-0.5">
+                            {PRIVATE_LABEL_ITEMS.map((sub) => (
+                              <Link
+                                key={sub.href}
+                                href={sub.href}
+                                onClick={() => setMobileMenuOpen(false)}
+                                className="block py-1.5 px-2.5 rounded-md text-xs text-slate-600 hover:text-purple-700 hover:bg-purple-50"
+                              >
+                                {sub.label}
+                              </Link>
+                            ))}
                             <Link
-                              key={item.href}
-                              href={item.href}
+                              href="/services/amazon-private-label"
                               onClick={() => setMobileMenuOpen(false)}
-                              className="flex items-center gap-2.5 py-2 px-3 rounded-xl text-xs font-medium text-slate-700 hover:text-purple-700 hover:bg-white transition-all"
+                              className="block py-1.5 px-2.5 rounded-md text-xs font-semibold text-purple-700"
                             >
-                              <Icon className="w-3.5 h-3.5 text-purple-500 shrink-0" />
-                              <span>{item.label}</span>
+                              Private Label Overview →
                             </Link>
-                          );
-                        })}
+                            <Link
+                              href="/services/fba-store-automation"
+                              onClick={() => setMobileMenuOpen(false)}
+                              className="block py-1.5 px-2.5 rounded-md text-xs text-slate-600 hover:text-purple-700"
+                            >
+                              FBA Store Automation →
+                            </Link>
+                          </div>
+                        )}
+
+                        <Link
+                          href="/services/account-management"
+                          onClick={() => setMobileMenuOpen(false)}
+                          className="block py-1.5 px-3 border-t border-slate-100 text-[11px] font-semibold text-purple-700"
+                        >
+                          View Account Management Overview →
+                        </Link>
                       </div>
-                    </div>
-                  ))}
+                    )}
+                  </div>
+
+                  {/* 3. Bank Account Creation */}
+                  <div className="rounded-xl">
+                    <button
+                      type="button"
+                      onClick={() => toggleMobileGroup("bank")}
+                      className="w-full flex items-center justify-between py-2.5 px-3 rounded-xl text-sm font-medium text-slate-800 hover:text-purple-700 hover:bg-white transition-all"
+                    >
+                      <span>Bank Account Creation</span>
+                      <ChevronDown
+                        className={`w-4 h-4 transition-transform duration-200 ${
+                          openMobileGroup === "bank"
+                            ? "rotate-180 text-purple-600"
+                            : "text-slate-400"
+                        }`}
+                      />
+                    </button>
+                    {openMobileGroup === "bank" && (
+                      <div className="mt-1 ml-2 p-2 rounded-xl bg-white border border-purple-100 space-y-0.5">
+                        {BANK_ITEMS.map((item) => (
+                          <Link
+                            key={item.href}
+                            href={item.href}
+                            onClick={() => setMobileMenuOpen(false)}
+                            className="block py-1.5 px-3 rounded-lg text-xs font-medium text-slate-700 hover:text-purple-700 hover:bg-purple-50"
+                          >
+                            {item.label}
+                          </Link>
+                        ))}
+                        <Link
+                          href="/services/bank-account-creation"
+                          onClick={() => setMobileMenuOpen(false)}
+                          className="block py-1.5 px-3 border-t border-slate-100 text-[11px] font-semibold text-purple-700"
+                        >
+                          View Bank Account Creation Overview →
+                        </Link>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* 4. LLC Formation */}
+                  <div className="rounded-xl">
+                    <button
+                      type="button"
+                      onClick={() => toggleMobileGroup("llc")}
+                      className="w-full flex items-center justify-between py-2.5 px-3 rounded-xl text-sm font-medium text-slate-800 hover:text-purple-700 hover:bg-white transition-all"
+                    >
+                      <span>LLC Formation</span>
+                      <ChevronDown
+                        className={`w-4 h-4 transition-transform duration-200 ${
+                          openMobileGroup === "llc"
+                            ? "rotate-180 text-purple-600"
+                            : "text-slate-400"
+                        }`}
+                      />
+                    </button>
+                    {openMobileGroup === "llc" && (
+                      <div className="mt-1 ml-2 p-2 rounded-xl bg-white border border-purple-100 space-y-0.5">
+                        {LLC_ITEMS.map((item) => (
+                          <Link
+                            key={item.href}
+                            href={item.href}
+                            onClick={() => setMobileMenuOpen(false)}
+                            className="block py-1.5 px-3 rounded-lg text-xs font-medium text-slate-700 hover:text-purple-700 hover:bg-purple-50"
+                          >
+                            {item.label}
+                          </Link>
+                        ))}
+                        <Link
+                          href="/services/llc-formation"
+                          onClick={() => setMobileMenuOpen(false)}
+                          className="block py-1.5 px-3 border-t border-slate-100 text-[11px] font-semibold text-purple-700"
+                        >
+                          View LLC Formation Overview →
+                        </Link>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* 5. Brand Approval */}
+                  <Link
+                    href="/services/brand-approvals"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-center justify-between py-2.5 px-3 rounded-xl text-sm font-medium text-slate-800 hover:text-purple-700 hover:bg-white transition-all"
+                  >
+                    <span>Brand Approval</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 text-purple-500" />
+                  </Link>
+
+                  {/* 6. Trademark & Brand Registry */}
+                  <Link
+                    href="/services/trademark-brand-registry"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-center justify-between py-2.5 px-3 rounded-xl text-sm font-medium text-slate-800 hover:text-purple-700 hover:bg-white transition-all"
+                  >
+                    <span>Trademark &amp; Brand Registry</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 text-purple-500" />
+                  </Link>
 
                   <div className="pt-2">
                     <Link
                       href="/services"
                       onClick={() => setMobileMenuOpen(false)}
-                      className="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-purple-600 text-white font-mono text-xs font-bold hover:bg-purple-700 transition-colors shadow-sm"
+                      className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-purple-600 text-white font-mono text-xs font-bold hover:bg-purple-700 transition-colors shadow-sm"
                     >
-                      <span>Explore All Services Page</span>
+                      <span>Explore All Services</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </Link>
                   </div>
@@ -378,7 +775,6 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
               )}
             </div>
 
-            {/* Other Dedicated Pages */}
             <Link
               href="/about"
               onClick={() => setMobileMenuOpen(false)}
@@ -404,7 +800,6 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
             </Link>
           </div>
 
-          {/* Drawer Footer CTA */}
           <div className="border-t border-purple-100 p-4 sm:p-5 space-y-3 bg-slate-50">
             <button
               onClick={() => {
